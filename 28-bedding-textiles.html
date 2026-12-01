@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLOUD &amp; THREAD — Bedding You Notice at 7am</title>
+<meta name="description" content="Cloud & Thread makes washed European linen and long-staple cotton bedding. Free swatches, 100-night trial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--mist:#eef2f6;--white:#fdfdfd;--sky:#c7d7e5;--navy:#2c3a4a;--navy2:#1e2a36;--stone:#8fa3b4;--dim:#80909d;--line:#dbe3ea;--warm:#e8ded1}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--mist);color:var(--navy);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Gilda Display',serif;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+.wrap{max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--stone)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(253,253,253,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Gilda Display',serif;font-size:1.15rem;letter-spacing:.22em}
+.links{display:flex;gap:28px}
+.links a{font-size:.7rem;color:#4a5a68;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--navy);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:14px;align-items:center;font-size:.68rem}
+.navr .bag{border:1px solid var(--navy);padding:9px 16px;border-radius:99px;transition:.25s}
+.navr .bag:hover{background:var(--navy);color:var(--white)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--navy);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(104px,12vw,144px) 0 clamp(30px,5vw,50px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(circle,rgba(199,215,229,.8),transparent 66%);top:-14%;right:-8%;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,5vw,58px);align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.8vw,5.2rem);margin-top:16px}
+.hero h1 em{font-style:italic;color:var(--stone)}
+.hero p{max-width:38ch;color:#4a5a68;margin:20px 0 26px;font-size:.96rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--navy);color:var(--white);padding:15px 26px;border-radius:99px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;transition:.3s;border:1px solid var(--navy);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--stone);border-color:var(--stone)}
+.btn.o{background:none;color:var(--navy);border-color:#c2d1de}
+.btn.o:hover{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.vis{position:relative}
+.vis .bed{aspect-ratio:4/4.2;overflow:hidden;border-radius:8px;background:var(--warm)}
+.vis .bed img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+.vis:hover .bed img{transform:scale(1.04)}
+.vis .chip{position:absolute;bottom:-12px;left:-10px;background:var(--white);border:1px solid var(--line);border-radius:99px;padding:11px 18px;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 16px 32px -28px rgba(44,58,74,.5)}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--white)}
+.strip div{padding:18px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Gilda Display',serif;font-size:1rem;display:block}
+.strip small{font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+/* sections */
+section{padding:clamp(52px,7vw,92px) 0}
+.head{max-width:580px;margin:0 auto clamp(30px,4vw,46px);text-align:center}
+.head h2{font-size:clamp(1.9rem,4.4vw,3rem);margin:12px 0}
+.head p{color:#5c6b78;font-size:.9rem}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,24px)}
+.set{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.set:hover{transform:translateY(-5px);box-shadow:0 26px 44px -38px rgba(44,58,74,.45)}
+.set .ph{aspect-ratio:4/3.4;overflow:hidden;background:#e6edf3}
+.set .ph img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.set:hover .ph img{transform:scale(1.05)}
+.set .b{padding:18px;flex:1;display:flex;flex-direction:column}
+.set h3{font-size:1.2rem}
+.set .sub{font-size:.66rem;color:var(--dim);margin:4px 0 12px}
+.swatches{display:flex;gap:5px;margin-bottom:14px}
+.swatches span{width:22px;height:22px;border-radius:50%;border:1px solid rgba(44,58,74,.12);cursor:pointer;transition:.2s}
+.swatches span:hover,.swatches span.on{box-shadow:0 0 0 2px var(--navy)}
+.set .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.set .pr{font-size:.9rem;font-weight:500}
+.set .add{background:none;border:0;font-family:'DM Sans',sans-serif;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--stone);cursor:pointer;border-bottom:1px solid #cbd8e3;padding-bottom:2px}
+.set .add:hover{color:var(--navy)}
+/* fabric */
+.fabric{background:var(--navy);color:#eaf0f6}
+.fabric .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.fabric h2{color:#f4f8fb;font-size:clamp(1.8rem,4.2vw,2.9rem)}
+.fabric p{color:#b8c8d6;font-size:.9rem;margin-top:14px;max-width:40ch}
+.compare{margin-top:22px;border-top:1px solid rgba(234,240,246,.2)}
+.compare div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(234,240,246,.2);font-size:.8rem;color:#cdd9e3}
+.compare b{color:#f4f8fb;font-weight:400}
+.fabric .pic{aspect-ratio:4/3;overflow:hidden;border-radius:8px}
+.fabric .pic img{width:100%;height:100%;object-fit:cover}
+/* night */
+.night{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,56px);align-items:center}
+.night h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:14px}
+.night p{color:#5c6b78;font-size:.9rem;max-width:36ch}
+.timeline{margin-top:20px}
+.tl{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl b{font-family:'Gilda Display',serif;font-size:.9rem;color:var(--stone);min-width:54px}
+.tl span{font-size:.82rem;color:#4a5a68}
+.night .pic{aspect-ratio:1/1;overflow:hidden;border-radius:8px}
+.night .pic img{width:100%;height:100%;object-fit:cover}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:1px solid var(--stone);padding-top:15px}
+.rev .st{color:var(--stone);letter-spacing:2px;font-size:.8rem}
+.rev p{font-size:.86rem;color:#4a5a68;margin:8px 0 10px}
+.rev b{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+/* cta */
+.final{text-align:center;background:var(--white);border-block:1px solid var(--line)}
+.final h2{font-size:clamp(1.9rem,4.8vw,3.2rem);max-width:18ch;margin:0 auto 14px}
+.final p{color:#5c6b78;max-width:44ch;margin:0 auto 22px;font-size:.9rem}
+.form{display:flex;max-width:430px;margin:0 auto;border-bottom:1px solid var(--navy)}
+.form input{flex:1;background:none;border:0;padding:12px 2px;font-family:'DM Sans',sans-serif;font-size:.86rem;outline:none}
+.form button{background:none;border:0;font-family:'DM Sans',sans-serif;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:12px 2px;color:var(--stone)}
+.msg{font-size:.66rem;color:var(--dim);margin-top:10px}
+footer{padding:36px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:10px;font-weight:500}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.76rem;color:#4a5a68}
+footer a:hover{color:var(--navy)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.58rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--white);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:98px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Gilda Display',serif;font-size:1.7rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--navy);color:var(--white);border-radius:99px;padding:12px 20px;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:430px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .fabric .in,.night{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.5rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">CLOUD &amp; THREAD</a>
+    <nav class="links"><a href="#shop">Bedding</a><a href="#fabric">Fabric</a><a href="#night">A night in</a><a href="#reviews">Reviews</a></nav>
+    <div class="navr"><a href="#" class="hide">Swatches</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Bedding</a><a href="#fabric">Fabric</a><a href="#night">A night in</a><a href="#reviews">Reviews</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Washed linen · 100-night trial</div>
+      <h1 class="rev-in" style="margin-top:14px">The part of<br>the day you<br><em>look forward to.</em></h1>
+      <p class="rev-in">Stone-washed European linen and long-staple cotton, cut generously and pre-shrunk. It gets softer every wash and never needs ironing.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Shop bedding →</a><a href="#" class="btn o">Order free swatches</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="bed"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80" alt="Linen bedding in a calm bedroom" width="900" height="945"></div>
+      <div class="chip">Linen · Fog</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="strip rev-in">
+      <div><b>100 nights</b><small>Try it, then decide</small></div>
+      <div><b>Stone-washed</b><small>Soft on arrival</small></div>
+      <div><b>OEKO-TEX</b><small>No harmful dyes</small></div>
+      <div><b>Free returns</b><small>Donated, not binned</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">The collection</div><h2>Three fabrics,<br>four sizes.</h2><p>Linen if you sleep warm, cotton if you sleep cold, a blend if you cannot decide.</p></div>
+    <div class="grid">
+      <article class="set rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80" alt="Linen duvet set" loading="lazy"></div><div class="b"><h3>Linen Set</h3><div class="sub">Duvet + 2 pillowcases · 100% flax</div><div class="swatches"><span class="on" style="background:#cfd8e0"></span><span style="background:#e8ded1"></span><span style="background:#b8c4b0"></span></div><div class="foot"><span class="pr">from €185</span><button class="add" data-n="Linen Set">Add</button></div></div></article>
+      <article class="set rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80" alt="Cotton percale set" loading="lazy"></div><div class="b"><h3>Percale Set</h3><div class="sub">Duvet + 2 pillowcases · 300 tc</div><div class="swatches"><span class="on" style="background:#fdfcf8"></span><span style="background:#dce4e8"></span><span style="background:#c9d3c2"></span></div><div class="foot"><span class="pr">from €145</span><button class="add" data-n="Percale Set">Add</button></div></div></article>
+      <article class="set rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80" alt="Linen cotton blend set" loading="lazy"></div><div class="b"><h3>Linen Blend</h3><div class="sub">Duvet + 2 pillowcases · 55/45</div><div class="swatches"><span class="on" style="background:#d7cfc3"></span><span style="background:#aebfcb"></span><span style="background:#9fae9a"></span></div><div class="foot"><span class="pr">from €165</span><button class="add" data-n="Linen Blend">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="fabric" id="fabric">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:#a9bccb">The fabric</div>
+      <h2 style="margin-top:10px">Why linen<br>sleeps cooler.</h2>
+      <p>Flax fibre is hollow and conducts heat away from the body. It also absorbs up to 20% of its weight in moisture before feeling damp — which is why it never feels clammy at 3am.</p>
+      <div class="compare">
+        <div><span>Breathability</span><b>Linen, highest</b></div>
+        <div><span>Softens over time</span><b>Yes, every wash</b></div>
+        <div><span>Ironing needed</span><b>None</b></div>
+        <div><span>Shrinkage</span><b>Pre-shrunk 6%</b></div>
+        <div><span>Origin</span><b>Normandy flax</b></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80" alt="Linen texture close up" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="night">
+  <div class="wrap night">
+    <div class="rev-in">
+      <div class="tag">A night in linen</div>
+      <h2>What it feels like<br>over eight hours.</h2>
+      <p>Not a marketing claim — this is the sequence most of our testers describe after the first week.</p>
+      <div class="timeline">
+        <div class="tl"><b>23:00</b><span>Cool to the touch, slightly crisp. Noticeably heavier than cotton.</span></div>
+        <div class="tl"><b>01:00</b><span>No clammy patch at the back of the neck, which is the usual complaint.</span></div>
+        <div class="tl"><b>04:00</b><span>Still dry. Linen has moved the moisture away from you.</span></div>
+        <div class="tl"><b>07:00</b><span>Warm but not hot. You will not want to get out.</span></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" alt="Bed made with linen sheets" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">Reviews</div><h2>Seven years of sleeping.</h2></div>
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Third summer with the same linen set. It has gone from crisp to something like an old shirt.”</p><b>— Marit, Bergen</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“I run hot and my partner runs cold. Linen is the first thing we have both been happy with.”</p><b>— Adam, Bristol</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“Beautiful, but the duvet cover is generous — check your tog before ordering.”</p><b>— Léa, Lyon</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">Free swatches, posted</div>
+    <h2 style="margin-top:12px">Feel it before<br>you commit.</h2>
+    <p>Five fabric swatches in an envelope, free. Most people order within the week — but there is no rush.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Send swatches</button></form>
+    <div class="msg" id="msg">Arrives in 2–3 days, plastic free.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem">CLOUD &amp; THREAD</div><p>Washed linen bedding from Copenhagen. Made in Lithuania, slept on everywhere.</p></div>
+      <div><h4>Bedding</h4><ul><li><a href="#shop">Linen</a></li><li><a href="#shop">Percale</a></li><li><a href="#shop">Blend</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#fabric">Fabric</a></li><li><a href="#night">A night in</a></li><li><a href="#">Care</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Swatches</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Cloud &amp; Thread ApS</span><span>Copenhagen · Sleep cooler</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 22);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag');
+  let n = 0, t;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added to bag';
+    toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1700);
+  }));
+  document.querySelectorAll('.swatches span').forEach(sp => sp.addEventListener('click', () => {
+    sp.parentNode.querySelectorAll('span').forEach(x => x.classList.remove('on'));
+    sp.classList.add('on');
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Swatches are on their way.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

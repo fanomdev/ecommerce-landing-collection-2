@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA — The Phone That Stops Asking</title>
+<meta name="description" content="NOVA One: a 6.3-inch OLED phone with a three-day battery, seven years of updates and no bloatware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Work+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--void:#06070d;--deep:#0b0d18;--lav:#7c5cff;--cy:#33e1ff;--white:#eef1f8;--dim:#8b90a6;--line:rgba(124,92,255,.24)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--white);font-family:'Work Sans',sans-serif;font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif;font-weight:300;line-height:1.02;letter-spacing:-.035em}
+h1 b,h2 b,h3 b{font-weight:600}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cy);font-weight:500}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(6,7,13,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{font-family:'Outfit',sans-serif;font-weight:600;font-size:1.15rem;letter-spacing:.36em}
+.links{display:flex;gap:30px}
+.links a{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#c2c6d6;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--cy);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;align-items:center;gap:12px}
+.buy{background:var(--white);color:var(--void);padding:11px 20px;border-radius:99px;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:.25s}
+.buy:hover{background:var(--lav);color:#fff}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--white);transition:.3s}
+.burger i:first-child{top:6px}.burger i:last-child{bottom:6px}
+/* hero */
+.hero{position:relative;padding:120px 0 60px;overflow:hidden}
+.aura{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.a1{width:520px;height:520px;background:rgba(124,92,255,.28);top:-120px;right:0}
+.a2{width:380px;height:380px;background:rgba(51,225,255,.16);bottom:-100px;left:-60px}
+.hero .in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,50px);align-items:center;min-height:min(82vh,760px)}
+.hero h1{font-size:clamp(2.9rem,6.8vw,5.6rem);margin-top:20px}
+.hero h1 span{background:linear-gradient(100deg,var(--lav),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:38ch;color:#b3b8ca;margin:22px 0 30px;font-size:.96rem}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{background:linear-gradient(100deg,var(--lav),#a17cff);color:#fff;padding:16px 30px;border-radius:99px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:.3s;border:0;cursor:pointer;display:inline-flex;gap:9px;align-items:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px -18px rgba(124,92,255,.8)}
+.btn.o{background:none;border:1px solid rgba(255,255,255,.22);color:var(--white)}
+.btn.o:hover{border-color:var(--cy);color:var(--cy);box-shadow:none}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:26px;color:var(--dim);font-size:.8rem}
+.price b{font-family:'Outfit',sans-serif;font-size:1.5rem;color:var(--white);font-weight:500}
+/* phone */
+.phone{position:relative;display:grid;place-items:center;padding:20px 0}
+.device{position:relative;width:min(300px,72vw);aspect-ratio:9/19;border-radius:44px;background:linear-gradient(160deg,#2a2e3d,#0c0e16 40%,#1a1d28);border:1px solid rgba(255,255,255,.14);box-shadow:0 50px 90px -40px rgba(0,0,0,.9),inset 0 0 0 6px #05060a;padding:10px;overflow:hidden;transform:rotate(-3deg)}
+.screen{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;background:#0a0c14}
+.screen img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(124,92,255,.35),transparent 45%,rgba(51,225,255,.22))}
+.island{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:78px;height:22px;background:#04050a;border-radius:99px;z-index:2}
+.glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 38%);pointer-events:none}
+.orbit{position:absolute;border:1px solid rgba(124,92,255,.25);border-radius:50%;pointer-events:none}
+.o1{width:420px;height:420px;animation:spin 40s linear infinite}
+.o2{width:540px;height:540px;border-color:rgba(51,225,255,.14);animation:spin 70s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.callout{position:absolute;background:rgba(11,13,24,.8);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 13px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#cdd2e2}
+.c1{top:14%;left:-4%}
+.c2{bottom:20%;right:-6%}
+/* specs strip */
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08);border-block:1px solid rgba(255,255,255,.08);margin-top:20px}
+.specs div{background:var(--void);padding:24px 18px}
+.specs b{font-family:'Outfit',sans-serif;font-weight:500;font-size:clamp(1.5rem,3vw,2.1rem);display:block;line-height:1;background:linear-gradient(100deg,#fff,#9fb3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.specs small{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:block;margin-top:8px}
+/* sections */
+section{padding:clamp(56px,8vw,100px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:42px}
+.head h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.head p{max-width:34ch;color:#a6abbf;font-size:.86rem}
+/* feature cards */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px;background:linear-gradient(170deg,rgba(255,255,255,.04),transparent);transition:.35s;position:relative;overflow:hidden}
+.feat:hover{border-color:rgba(124,92,255,.5);transform:translateY(-4px)}
+.feat .ic{width:42px;height:42px;border-radius:12px;background:rgba(124,92,255,.16);display:grid;place-items:center;margin-bottom:18px;font-size:1.1rem}
+.feat h3{font-size:1.25rem;margin-bottom:9px;font-weight:500}
+.feat p{font-size:.84rem;color:#a6abbf}
+.feat .num{position:absolute;top:18px;right:20px;font-size:.58rem;letter-spacing:.2em;color:#4d5470}
+/* camera demo */
+.cam{background:var(--deep);border-block:1px solid rgba(255,255,255,.07)}
+.cam .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center}
+.cam h2{font-size:clamp(2rem,4.6vw,3.2rem);margin:14px 0 18px}
+.cam p{color:#a6abbf;font-size:.92rem;margin-bottom:22px;max-width:42ch}
+.zoombar{display:flex;gap:8px;margin-bottom:18px}
+.zbtn{border:1px solid rgba(255,255,255,.18);background:none;color:#c2c6d6;border-radius:99px;padding:8px 16px;font-family:'Work Sans',sans-serif;font-size:.66rem;letter-spacing:.1em;cursor:pointer;transition:.25s}
+.zbtn.on{background:var(--cy);color:#04121a;border-color:var(--cy);font-weight:600}
+.camshot{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(255,255,255,.12)}
+.camshot img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.camshot .lbl{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:7px 12px;border-radius:8px;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase}
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.tbl th,.tbl td{text-align:left;padding:15px 12px;border-bottom:1px solid rgba(255,255,255,.09)}
+.tbl th{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.tbl td:first-child{color:#a6abbf}
+.tbl tr:hover td{background:rgba(124,92,255,.05)}
+.tbl .hi{color:var(--cy)}
+/* commitment */
+.commit{background:linear-gradient(160deg,rgba(124,92,255,.14),transparent 60%);border-block:1px solid rgba(255,255,255,.08)}
+.commit .in{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(26px,5vw,60px);align-items:center}
+.commit h2{font-size:clamp(1.9rem,4.2vw,2.9rem)}
+.commit p{color:#a6abbf;font-size:.92rem;margin-top:16px;max-width:44ch}
+.timeline{margin-top:26px;border-left:1px solid rgba(255,255,255,.14);padding-left:20px;display:grid;gap:16px}
+.timeline div{position:relative;font-size:.82rem;color:#c2c6d6}
+.timeline div::before{content:"";position:absolute;left:-25px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--cy)}
+.timeline b{color:var(--white);font-weight:500}
+.quote{border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px;background:rgba(255,255,255,.03);font-family:'Outfit',sans-serif;font-size:1.15rem;line-height:1.5;font-weight:300}
+.quote small{display:block;margin-top:16px;font-family:'Work Sans',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+/* cta */
+.final{text-align:center}
+.final h2{font-size:clamp(2.2rem,5.4vw,4rem);margin-bottom:16px}
+.final p{color:#a6abbf;max-width:44ch;margin:0 auto 30px;font-size:.94rem}
+footer{padding:44px 0 26px;border-top:1px solid rgba(255,255,255,.08)}
+footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:30px}
+footer .b{font-family:'Outfit',sans-serif;letter-spacing:.36em;font-weight:600;font-size:.95rem}
+footer p{color:var(--dim);font-size:.76rem;margin-top:10px;max-width:26ch}
+footer ul{list-style:none;display:grid;gap:7px;font-size:.78rem;color:#a6abbf}
+footer h4{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);margin-bottom:10px;font-weight:500}
+footer a:hover{color:var(--white)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-size:.62rem;color:#5c6178;letter-spacing:.1em}
+.sheet{position:fixed;inset:0;background:var(--void);z-index:70;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Outfit',sans-serif;font-size:2rem;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.sheet .x{position:absolute;top:24px;right:24px;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,160%);background:var(--white);color:var(--void);border-radius:99px;padding:13px 22px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev{opacity:0;transform:translateY(24px);transition:.95s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr;min-height:0}
+  .phone{order:-1}
+  .specs{grid-template-columns:1fr 1fr}
+  .feats{grid-template-columns:1fr}
+  .cam .in{grid-template-columns:1fr}
+  .commit .in{grid-template-columns:1fr}
+  footer .cols{gap:24px}
+}
+@media(max-width:560px){
+  .hero h1{font-size:2.7rem}
+  .callout{display:none}
+  .o1,.o2{display:none}
+  .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">NOVA</a>
+    <nav class="links"><a href="#features">Why Nova</a><a href="#camera">Camera</a><a href="#specs">Specs</a><a href="#promise">Promise</a></nav>
+    <div class="navr"><a href="#" class="hide" style="font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#c2c6d6">Compare</a><a href="#buy" class="buy">Buy — €749</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#features">Why Nova</a><a href="#camera">Camera</a><a href="#specs">Specs</a><a href="#promise">Promise</a>
+</nav>
+
+<section class="hero">
+  <span class="aura a1" aria-hidden="true"></span><span class="aura a2" aria-hidden="true"></span>
+  <div class="wrap in">
+    <div>
+      <div class="tag rev">Nova One · Available now</div>
+      <h1 class="rev">The phone<br>that <span>stops</span><br>asking.</h1>
+      <p class="rev">No bloatware, no preinstalled nonsense, no ads in your settings. A clean 6.3" OLED, a battery that lasts three days, and seven years of updates.</p>
+      <div class="btnrow rev"><button class="btn" id="addBtn">Buy Nova One →</button><a href="#features" class="btn o">See what's inside</a></div>
+      <div class="price rev"><b>€749</b> or €31/month for 24 months · free returns for 30 days</div>
+    </div>
+    <div class="phone rev">
+      <div class="orbit o1" aria-hidden="true"></div>
+      <div class="orbit o2" aria-hidden="true"></div>
+      <div class="device"><div class="island"></div><div class="screen"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80" alt="Nova One smartphone" width="700" height="1400"></div><div class="glare"></div></div>
+      <div class="callout c1">Titanium frame</div>
+      <div class="callout c2">6.3" OLED · 120 Hz</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="specs">
+      <div><b>3 days</b><small>Real-world battery</small></div>
+      <div><b>7 yrs</b><small>Software updates</small></div>
+      <div><b>50 MP</b><small>Main sensor</small></div>
+      <div><b>184 g</b><small>In the hand</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">Why people switch</div><h2 style="margin-top:12px">Four things,<br>done properly.</h2></div><p>We did not add a gimmick. We removed the things that make a phone annoying at 11pm.</p></div>
+    <div class="feats">
+      <div class="feat rev"><span class="num">01</span><div class="ic">◐</div><h3>Battery that means it</h3><p>A 5,400 mAh silicon-carbon cell and an efficient screen. Three days of real use, two if you film a lot.</p></div>
+      <div class="feat rev"><span class="num">02</span><div class="ic">✦</div><h3>Nothing preinstalled</h3><p>Eleven apps, all of which you would install anyway. No duplicate calendar, no shopping app you cannot delete.</p></div>
+      <div class="feat rev"><span class="num">03</span><div class="ic">◈</div><h3>Seven years of updates</h3><p>Security patches until 2033, and the same interface throughout. No surprise redesigns halfway through ownership.</p></div>
+      <div class="feat rev"><span class="num">04</span><div class="ic">◎</div><h3>Repairable by design</h3><p>Six screws, two pull tabs, and a battery you can change at home. Parts sold at cost for the first five years.</p></div>
+      <div class="feat rev"><span class="num">05</span><div class="ic">◇</div><h3>Quiet by default</h3><p>Notifications arrive in batches, not one at a time. Focus mode is on when you unbox it, not buried in settings.</p></div>
+      <div class="feat rev"><span class="num">06</span><div class="ic">◉</div><h3>Actually small</h3><p>6.3 inches, 71 mm wide, 184 grams. It fits a jacket pocket and one hand, which is the entire point.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cam" id="camera">
+  <div class="wrap in">
+    <div class="rev">
+      <div class="tag">The camera</div>
+      <h2>Three lenses.<br>One honest photo.</h2>
+      <p>No aggressive sharpening, no skin smoothing you did not ask for. Tap a focal length and see the framing change — this is the same sensor stack, cropped optically and digitally.</p>
+      <div class="zoombar" id="zoombar">
+        <button class="zbtn on" data-z="0.6">0.6×</button>
+        <button class="zbtn" data-z="1">1×</button>
+        <button class="zbtn" data-z="2">2×</button>
+        <button class="zbtn" data-z="5">5×</button>
+      </div>
+      <p style="font-size:.76rem;color:#8b90a6">50 MP main · 12 MP ultra-wide · 12 MP 5× periscope · 8K video at 30 fps</p>
+    </div>
+    <div class="camshot rev">
+      <img id="camImg" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" alt="Photo sample taken on Nova One" loading="lazy">
+      <div class="lbl" id="camLbl">1× · Main sensor</div>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">The details</div><h2 style="margin-top:12px">Full specifications.</h2></div><p>Nothing hidden behind an asterisk. If a number is a lab result, we say so.</p></div>
+    <div class="rev">
+      <table class="tbl">
+        <thead><tr><th>Specification</th><th>Nova One</th><th>Typical flagship</th></tr></thead>
+        <tbody>
+          <tr><td>Display</td><td class="hi">6.3" LTPO OLED, 120 Hz</td><td>6.7" OLED</td></tr>
+          <tr><td>Brightness (peak)</td><td class="hi">2,600 nits</td><td>2,000 nits</td></tr>
+          <tr><td>Battery</td><td class="hi">5,400 mAh Si/C</td><td>4,800 mAh</td></tr>
+          <tr><td>Charging</td><td class="hi">80 W wired · 30 W wireless</td><td>45 W</td></tr>
+          <tr><td>Weight</td><td class="hi">184 g</td><td>221 g</td></tr>
+          <tr><td>Updates</td><td class="hi">7 years, day-one</td><td>4 years</td></tr>
+          <tr><td>Battery replacement</td><td class="hi">User-serviceable</td><td>Service centre</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="commit" id="promise">
+  <div class="wrap in">
+    <div class="rev">
+      <div class="tag">The long game</div>
+      <h2 style="margin-top:12px">Buy once.<br>Keep it seven years.</h2>
+      <p>A phone is a seven-year object pretending to be a two-year one. We build it for the seven, sell the parts at cost, and publish the repair manual on day one.</p>
+      <div class="timeline">
+        <div><b>Year 0</b> — You unbox it with 11 apps and no account nagging.</div>
+        <div><b>Year 2</b> — New battery, €39, fitted in 20 minutes at home.</div>
+        <div><b>Year 5</b> — Parts still sold at cost. Updates still arriving.</div>
+        <div><b>Year 7</b> — Final security patch, and a trade-in credit for whatever is next.</div>
+      </div>
+    </div>
+    <div class="rev">
+      <div class="quote">“The most radical thing about this phone is how little it wants from you.”<small>— The Verge, review</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="buy">
+  <div class="wrap rev">
+    <div class="tag">In stock, ships in 48h</div>
+    <h2 style="margin-top:14px">One phone.<br>Three colours.</h2>
+    <p>Midnight, Fog and Moss. 256 GB as standard, 512 GB for €80 more. 30-day returns, no questions.</p>
+    <div class="btnrow" style="justify-content:center"><button class="btn" id="buyBtn">Buy Nova One — €749</button><a href="#specs" class="btn o">Compare specs</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="b">NOVA</div><p>Consumer electronics without the noise. Designed in Copenhagen, assembled in Vietnam.</p></div>
+      <div><h4>Product</h4><ul><li><a href="#features">Nova One</a></li><li><a href="#specs">Specs</a></li><li><a href="#camera">Camera</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#promise">Repairs</a></li><li><a href="#">Warranty</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#promise">Our promise</a></li><li><a href="#">Impact</a></li><li><a href="#">Press</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Nova Devices ApS</span><span>Copenhagen · Built to be kept</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'); let t;
+  function flash(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 2000); }
+  document.getElementById('addBtn').addEventListener('click', () => flash('Nova One added to bag'));
+  document.getElementById('buyBtn').addEventListener('click', () => flash('Nova One (256 GB) added to bag'));
+
+  // camera zoom
+  const camImg = document.getElementById('camImg'), camLbl = document.getElementById('camLbl');
+  const zooms = {'0.6': {scale:1, label:'0.6× · Ultra-wide'}, '1': {scale:1.15, label:'1× · Main sensor'}, '2': {scale:1.45, label:'2× · Main, cropped'}, '5': {scale:2.1, label:'5× · Periscope'}};
+  document.querySelectorAll('.zbtn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.zbtn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const z = zooms[b.dataset.z];
+    camImg.style.transform = 'scale(' + z.scale + ')';
+    camLbl.textContent = z.label;
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev').forEach(x => io.observe(x));
+})();
+</script>
+</body>
+</html>

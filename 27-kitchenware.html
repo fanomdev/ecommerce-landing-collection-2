@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE — Kitchen Tools for Daily Cooking</title>
+<meta name="description" content="FORGE makes cast iron, carbon steel and stoneware for everyday cooking. Seasoned at the foundry, guaranteed for life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--flour:#f4ece3;--paper:#fdf8f2;--iron:#2b2320;--iron2:#3a2f29;--rust:#b4502e;--rust-d:#8c3a1f;--sage:#7d8a6a;--dim:#8a7b6e;--line:#e3d6c7}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--flour);color:var(--iron);font-family:'Source Sans 3',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Libre Baskerville',serif;font-weight:400;line-height:1.12;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--rust-d)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rust);font-weight:600}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(253,248,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Libre Baskerville',serif;font-size:1.15rem;letter-spacing:.28em}
+.links{display:flex;gap:26px}
+.links a{font-size:.72rem;font-weight:500;color:#5b4a3e;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--rust);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:14px;align-items:center;font-size:.7rem}
+.navr .bag{border:1px solid var(--iron);padding:9px 16px;transition:.25s}
+.navr .bag:hover{background:var(--iron);color:var(--paper)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1.5px;background:var(--iron);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(100px,11vw,136px) 0 clamp(28px,4vw,46px)}
+.hero .in{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,5vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.6vw,4.9rem);margin-top:16px}
+.hero p{max-width:38ch;color:#5c4b3f;margin:20px 0 26px;font-size:.96rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--iron);color:var(--paper);padding:15px 26px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;transition:.3s;border:1px solid var(--iron);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--rust);border-color:var(--rust)}
+.btn.o{background:none;color:var(--iron);border-color:#c9b8a6}
+.btn.o:hover{background:var(--iron);color:var(--paper);border-color:var(--iron)}
+.vis{position:relative}
+.vis .pan{aspect-ratio:4/3.6;overflow:hidden;border-radius:6px;background:#e2d3c1}
+.vis .pan img{width:100%;height:100%;object-fit:cover;transition:1.1s}
+.vis:hover .pan img{transform:scale(1.04)}
+.vis .stamp{position:absolute;right:-12px;bottom:-14px;background:var(--rust);color:#fff;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font-family:'Libre Baskerville',serif;font-size:.62rem;line-height:1.4;transform:rotate(-8deg);padding:10px}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--paper)}
+.strip div{padding:18px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Libre Baskerville',serif;font-size:1rem;display:block}
+.strip small{font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+/* sections */
+section{padding:clamp(50px,7vw,90px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:32px}
+.head h2{font-size:clamp(1.8rem,4.2vw,2.9rem)}
+.head p{max-width:32ch;color:var(--dim);font-size:.84rem}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,24px)}
+.tool{background:var(--paper);border:1px solid var(--line);transition:.3s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.tool:hover{transform:translateY(-5px);box-shadow:0 24px 40px -36px rgba(43,35,32,.5)}
+.tool .ph{aspect-ratio:1/1;overflow:hidden;background:#e9dcc9}
+.tool .ph img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.tool:hover .ph img{transform:scale(1.05)}
+.tool .flag{position:absolute;top:10px;left:10px;background:var(--paper);padding:3px 9px;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust-d);font-weight:600}
+.tool .b{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.tool h3{font-size:1.12rem}
+.tool .sub{font-size:.66rem;color:var(--dim);margin:4px 0 12px}
+.tool .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px}
+.tool .pr{font-weight:600;font-size:.9rem}
+.tool .add{background:none;border:0;font-family:'Source Sans 3',sans-serif;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--rust);cursor:pointer;border-bottom:1px solid #dcc0a9;padding-bottom:2px}
+.tool .add:hover{color:var(--iron)}
+/* cast iron */
+.iron{background:var(--iron);color:#f1e7dc}
+.iron .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.iron h2{color:#f6eee5;font-size:clamp(1.8rem,4.2vw,2.9rem)}
+.iron p{color:#c6b6a7;font-size:.9rem;margin-top:14px;max-width:40ch}
+.iron .pic{aspect-ratio:1/1;overflow:hidden;border:1px solid rgba(241,231,220,.2)}
+.iron .pic img{width:100%;height:100%;object-fit:cover}
+.season{display:grid;gap:1px;background:rgba(241,231,220,.18);margin-top:22px}
+.season div{background:var(--iron);padding:13px 15px;display:flex;gap:14px;align-items:baseline}
+.season b{font-family:'Libre Baskerville',serif;font-size:.86rem;color:#d98a63;min-width:24px}
+.season span{font-size:.8rem;color:#d5c6b8}
+/* recipe */
+.recipe{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,56px);align-items:center;background:var(--paper);border:1px solid var(--line);padding:clamp(20px,3.4vw,36px)}
+.recipe h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin-bottom:10px}
+.recipe p{font-size:.84rem;color:var(--dim);margin-bottom:16px}
+.recipe ul{list-style:none;display:grid;gap:7px}
+.recipe li{display:flex;gap:10px;font-size:.82rem;color:var(--iron2);padding-bottom:7px;border-bottom:1px solid var(--line)}
+.recipe li span{color:var(--rust);font-weight:600;font-size:.7rem;padding-top:2px}
+.recipe .pic{aspect-ratio:1/1;overflow:hidden}
+.recipe .pic img{width:100%;height:100%;object-fit:cover}
+/* care */
+.care{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.c{border-top:2px solid var(--rust);padding-top:14px}
+.c .n{font-family:'Libre Baskerville',serif;font-size:1.3rem;color:var(--rust);line-height:1}
+.c h3{font-size:1.02rem;margin:8px 0 6px}
+.c p{font-size:.8rem;color:var(--dim)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--paper);border:1px solid var(--line);padding:20px}
+.rev .st{color:var(--rust);letter-spacing:2px;font-size:.8rem}
+.rev p{font-size:.84rem;color:var(--iron2);margin:8px 0 10px}
+.rev b{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+/* cta */
+.final{text-align:center;background:var(--paper);border-block:1px solid var(--line)}
+.final h2{font-size:clamp(1.9rem,4.8vw,3.2rem);max-width:18ch;margin:0 auto 14px}
+.final p{color:var(--dim);max-width:44ch;margin:0 auto 22px;font-size:.88rem}
+.form{display:flex;max-width:430px;margin:0 auto;border-bottom:1px solid var(--iron)}
+.form input{flex:1;background:none;border:0;padding:12px 2px;font-family:'Source Sans 3',sans-serif;font-size:.86rem;outline:none}
+.form button{background:none;border:0;font-family:'Source Sans 3',sans-serif;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;cursor:pointer;padding:12px 2px;color:var(--rust)}
+.msg{font-size:.66rem;color:var(--dim);margin-top:10px}
+footer{padding:36px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:10px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.76rem;color:#5b4a3e}
+footer a:hover{color:var(--rust)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.58rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:98px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Libre Baskerville',serif;font-size:1.6rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--iron);color:var(--paper);padding:12px 20px;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.85s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:430px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .iron .in,.recipe{grid-template-columns:1fr}
+  .care{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.4rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+  .vis .stamp{width:84px;height:84px;font-size:.54rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">FORGE</a>
+    <nav class="links"><a href="#shop">Kitchen</a><a href="#iron">Cast iron</a><a href="#recipe">Recipe</a><a href="#care">Care</a></nav>
+    <div class="navr"><a href="#" class="hide">Stockists</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Kitchen</a><a href="#iron">Cast iron</a><a href="#recipe">Recipe</a><a href="#care">Care</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Seasoned at the foundry</div>
+      <h1 class="rev-in" style="margin-top:14px">Pans that get<br>better every<br><em>Sunday.</em></h1>
+      <p class="rev-in">Cast iron, carbon steel and stoneware for the food you actually cook. Pre-seasoned so you can use it tonight, and guaranteed for as long as you have a hob.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Shop the kitchen →</a><a href="#iron" class="btn o">Why cast iron</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="pan"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Cast iron pan on a stove" width="900" height="810"></div>
+      <div class="stamp">Seasoned,<br>ready to<br>cook</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="strip rev-in">
+      <div><b>Lifetime</b><small>Warranty on iron</small></div>
+      <div><b>Pre-seasoned</b><small>Cook tonight</small></div>
+      <div><b>Recycled iron</b><small>70% post-industrial</small></div>
+      <div><b>Free re-season</b><small>Send it back any time</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">The kitchen</div><h2 style="margin-top:10px">Six tools,<br>nothing decorative.</h2></div><p>Everything here earns its cupboard space. If it does not get used weekly, we stop making it.</p></div>
+    <div class="grid">
+      <article class="tool rev-in"><div class="ph"><span class="flag">Best seller</span><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=80" alt="Cast iron skillet" loading="lazy"></div><div class="b"><h3>No.8 Skillet</h3><div class="sub">Cast iron · 26 cm</div><div class="foot"><span class="pr">€72</span><button class="add" data-n="No.8 Skillet">Add</button></div></div></article>
+      <article class="tool rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=600&q=80" alt="Carbon steel pan" loading="lazy"></div><div class="b"><h3>Carbon Pan</h3><div class="sub">Carbon steel · 28 cm</div><div class="foot"><span class="pr">€58</span><button class="add" data-n="Carbon Pan">Add</button></div></div></article>
+      <article class="tool rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&q=80" alt="Stoneware baking dish" loading="lazy"></div><div class="b"><h3>Stoneware Dish</h3><div class="sub">Glazed · 32 × 22 cm</div><div class="foot"><span class="pr">€46</span><button class="add" data-n="Stoneware Dish">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="iron" id="iron">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:#d98a63">Cast iron</div>
+      <h2 style="margin-top:10px">Non-stick,<br>without a coating.</h2>
+      <p>The seasoning is polymerised oil, not a synthetic layer. It cannot flake off because it is not on top of the metal — it is the metal's surface.</p>
+      <div class="season">
+        <div><b>1</b><span>Warm the pan slowly. Iron takes a minute, not five seconds.</span></div>
+        <div><b>2</b><span>Use a little fat. Less than you think, more than a non-stick pan.</span></div>
+        <div><b>3</b><span>Wipe while warm, never soak. Water is the only thing that hurts it.</span></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=800&q=80" alt="Cast iron cookware collection" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="recipe">
+  <div class="wrap">
+    <div class="recipe rev-in">
+      <div>
+        <div class="tag">Cook this first</div>
+        <h2 style="margin-top:8px">Sunday potatoes</h2>
+        <p>Four ingredients, one pan, forty minutes. The recipe we send with every skillet because it teaches the pan what it is for.</p>
+        <ul>
+          <li><span>01</span>700 g waxy potatoes, halved and parboiled for 8 minutes.</li>
+          <li><span>02</span>Drain, shake in the colander until the edges rough up.</li>
+          <li><span>03</span>Heat the skillet with 3 tbsp olive oil until it shimmers.</li>
+          <li><span>04</span>Roast 35 min at 220 °C, turning twice, salt at the end.</li>
+        </ul>
+      </div>
+      <div class="pic"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80" alt="Roast potatoes in a pan" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="care" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">Care</div><h2 style="margin-top:10px">Three rules.</h2></div></div>
+    <div class="care">
+      <div class="c rev-in"><div class="n">01</div><h3>Never soak it</h3><p>Wipe with a warm cloth and a little salt. If something sticks, simmer water in the pan for two minutes — that is the only exception.</p></div>
+      <div class="c rev-in"><div class="n">02</div><h3>Dry it on the hob</h3><p>Thirty seconds of low heat after washing. Rust is a drying problem, not a soap problem.</p></div>
+      <div class="c rev-in"><div class="n">03</div><h3>Oil it thinly</h3><p>A smear, then wipe it off with a paper towel. Too much oil goes sticky, which is worse than none.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Inherited my grandmother's pan and bought this one to match. Both cook identically, which says everything.”</p><b>— Tomas, Ghent</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Sent mine back for re-seasoning after two years of heavy use. Came back like new, free.”</p><b>— Ruth, Leeds</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“Heavy, obviously. That is the point, but lift it with two hands the first time.”</p><b>— Piet, Delft</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">One email a month</div>
+    <h2 style="margin-top:10px">A recipe,<br>and a pan tip.</h2>
+    <p>One seasonal recipe written for cast iron, plus one thing we learned in the test kitchen. That is the whole email.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Join</button></form>
+    <div class="msg" id="msg">No discount codes, no urgency. Just dinner.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem">FORGE</div><p>Cast iron and stoneware from Sheffield. Seasoned, guaranteed, repairable.</p></div>
+      <div><h4>Kitchen</h4><ul><li><a href="#shop">Skillets</a></li><li><a href="#shop">Bakeware</a></li><li><a href="#shop">Carbon steel</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#iron">Cast iron</a></li><li><a href="#care">Care</a></li><li><a href="#recipe">Recipes</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Re-seasoning</a></li><li><a href="#">Warranty</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Forge Cookware Ltd</span><span>Sheffield · Made to be inherited</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 22);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag');
+  let n = 0, t;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added to bag';
+    toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1700);
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Subscribed. Sunday potatoes arrive on Thursday.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

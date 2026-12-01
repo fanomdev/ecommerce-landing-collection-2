@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVERCLOCK — Gaming Gear With an Edge</title>
+<meta name="description" content="OVERCLOCK builds tournament-grade gaming mice, keyboards and headsets. 8,000 Hz polling, hot-swap switches, two-year warranty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090c;--panel:#0f1117;--mag:#ff2d78;--cy:#00f0ff;--violet:#8b5cf6;--white:#e8ecf4;--dim:#8a90a3;--line:#1e2230;--glow:var(--cy)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Chakra Petch',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Russo One',sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.tag{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--glow);font-weight:600}
+/* top bar */
+.top{background:linear-gradient(90deg,var(--mag),var(--violet),var(--cy));color:#06070a;padding:6px 0;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;overflow:hidden}
+.top .t{display:flex;width:max-content;animation:mv 26s linear infinite}
+.top span{padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.top span::after{content:"▮";opacity:.5}
+@keyframes mv{to{transform:translateX(-50%)}}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(8,9,12,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Russo One',sans-serif;font-size:1.15rem;letter-spacing:.06em;display:flex;align-items:center;gap:9px}
+.logo .mk{width:22px;height:22px;background:var(--mag);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font-size:.6rem;color:#06070a}
+.links{display:flex;gap:26px}
+.links a{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#b9bfd0;padding:6px 0;position:relative}
+.links a::before{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--glow);transition:.28s}
+.links a:hover::before{width:100%}
+.navr{display:flex;align-items:center;gap:10px}
+.cartglow{border:1px solid var(--line);padding:10px 16px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;transition:.25s;background:none;color:var(--white);cursor:pointer}
+.cartglow:hover{border-color:var(--glow);color:var(--glow);box-shadow:0 0 18px -6px var(--glow)}
+.burger{display:none;width:36px;height:34px;border:1px solid var(--line);background:none;position:relative;cursor:pointer}
+.burger i{position:absolute;left:9px;width:17px;height:2px;background:var(--white);transition:.3s}
+.burger i:first-child{top:12px}.burger i:last-child{top:19px}
+/* hero */
+.hero{position:relative;padding:clamp(34px,5vw,64px) 0 clamp(40px,5vw,64px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,45,120,.13),transparent 45%),radial-gradient(circle at 82% 40%,rgba(0,240,255,.16),transparent 55%);pointer-events:none}
+.gridlines{position:absolute;inset:0;opacity:.28;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 60% 50%,#000 20%,transparent 78%)}
+.hero .in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,48px);align-items:center;min-height:min(80vh,740px)}
+.hero h1{font-size:clamp(2.7rem,7.6vw,6rem);margin-top:18px}
+.hero h1 .out{-webkit-text-stroke:1.5px var(--white);color:transparent}
+.hero h1 .acc{color:var(--mag)}
+.hero p{max-width:40ch;color:#a8aec0;margin:22px 0 28px;font-size:.94rem}
+.cta{display:flex;gap:11px;flex-wrap:wrap}
+.btn{background:var(--mag);color:#fff;border:0;padding:16px 28px;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:.25s}
+.btn:hover{background:#ff5a95;box-shadow:0 0 30px -8px var(--mag)}
+.btn.o{background:none;border:1px solid var(--line);color:var(--white)}
+.btn.o:hover{border-color:var(--glow);color:var(--glow);background:none}
+.hero-vis{position:relative}
+.hero-vis .frame{position:relative;clip-path:polygon(0 0,100% 8%,100% 100%,0 92%);overflow:hidden;background:var(--panel)}
+.hero-vis img{width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.12) saturate(1.05)}
+.hero-vis .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(139,92,246,.28),transparent 50%)}
+.hud{position:absolute;bottom:6%;left:-3%;background:rgba(8,9,12,.85);border:1px solid var(--line);padding:14px 18px;backdrop-filter:blur(8px);border-left:3px solid var(--cy)}
+.hud b{font-family:'Russo One',sans-serif;font-size:1.5rem;color:var(--cy);display:block;line-height:1}
+.hud span{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+/* control panel */
+.panel{border-block:1px solid var(--line);background:var(--panel);padding:14px 0;position:relative;z-index:2}
+.panel .in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.panel .lbl{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.swatches{display:flex;gap:8px}
+.sw{width:26px;height:26px;border:1px solid var(--line);cursor:pointer;transition:.2s;position:relative}
+.sw.on{box-shadow:0 0 0 2px var(--white)}
+.toggles{display:flex;gap:14px;align-items:center}
+.tg{display:flex;align-items:center;gap:7px;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:#b9bfd0;cursor:pointer;user-select:none}
+.tg .rail{width:34px;height:16px;background:#1a1e2a;border:1px solid var(--line);border-radius:99px;position:relative;transition:.25s}
+.tg .rail::after{content:"";position:absolute;left:2px;top:1px;width:12px;height:12px;border-radius:50%;background:#5a6076;transition:.25s}
+.tg.on .rail{background:rgba(0,240,255,.2);border-color:var(--glow)}
+.tg.on .rail::after{left:18px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+/* sections */
+section{padding:clamp(52px,7vw,92px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.head h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}
+.head p{max-width:34ch;color:var(--dim);font-size:.84rem}
+/* gear grid */
+.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.item{background:var(--panel);border:1px solid var(--line);position:relative;transition:.3s;overflow:hidden}
+.item:hover{border-color:rgba(0,240,255,.45);transform:translateY(-4px);box-shadow:0 26px 50px -34px rgba(0,240,255,.5)}
+.item .ph{position:relative;aspect-ratio:4/3.4;overflow:hidden}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:.7s;filter:saturate(.95)}
+.item:hover .ph img{transform:scale(1.06)}
+.item .flag{position:absolute;top:0;left:0;background:var(--mag);color:#fff;font-size:.52rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px}
+.item .b{padding:16px 16px 18px}
+.item h3{font-size:1rem;letter-spacing:.02em}
+.item .cat{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:5px 0 12px}
+.specsmini{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sm{font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:3px 7px;color:#a8aec0}
+.item .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.item .pr{font-family:'Russo One',sans-serif;font-size:.94rem;color:var(--cy)}
+.item .add{background:none;border:1px solid var(--line);color:var(--white);width:30px;height:30px;font-size:1rem;cursor:pointer;transition:.2s;line-height:1}
+.item:hover .add{border-color:var(--glow);color:var(--glow)}
+.item .add:hover{background:var(--glow);color:#06070a}
+/* setup builder */
+.build{background:var(--panel);border-block:1px solid var(--line)}
+.build .in{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,5vw,60px);align-items:center}
+.build h2{font-size:clamp(1.9rem,4.4vw,3.1rem);margin:12px 0 16px}
+.build p{color:#a8aec0;font-size:.9rem;max-width:40ch}
+.buildlist{display:grid;gap:10px;margin:24px 0}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);padding:12px 14px;cursor:pointer;transition:.25s;background:none;color:inherit;width:100%;text-align:left;font-family:'Chakra Petch',sans-serif}
+.brow:hover{border-color:rgba(0,240,255,.4)}
+.brow.on{border-color:var(--glow);background:rgba(0,240,255,.06)}
+.brow .nm{font-size:.78rem;font-weight:600;letter-spacing:.04em}
+.brow .dp{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.brow .tick{width:18px;height:18px;border:1px solid var(--line);display:grid;place-items:center;font-size:.6rem;color:var(--glow)}
+.brow.on .tick{border-color:var(--glow);background:rgba(0,240,255,.16)}
+.total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.total b{font-family:'Russo One',sans-serif;font-size:1.6rem;color:var(--white)}
+.total span{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.build img{width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.08)}
+.build .imgwrap{position:relative;border:1px solid var(--line)}
+.build .imgwrap::after{content:"REC";position:absolute;top:10px;right:12px;font-size:.55rem;letter-spacing:.2em;color:var(--mag);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stats div{background:var(--bg);padding:24px 16px;text-align:center}
+.stats b{font-family:'Russo One',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);display:block;color:var(--glow);line-height:1}
+.stats small{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:block;margin-top:8px}
+/* teams */
+.teams{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.team{border:1px solid var(--line);padding:7px 12px;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:#a8aec0}
+/* faq */
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;background:none;border:0;color:var(--white);font-family:'Chakra Petch',sans-serif;font-size:.9rem;font-weight:600;text-align:left;padding:18px 0;display:flex;justify-content:space-between;gap:16px;cursor:pointer;letter-spacing:.02em}
+.q button span{color:var(--glow);font-size:1rem}
+.q .a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:#a8aec0;font-size:.84rem}
+.q .a p{padding-bottom:18px;max-width:70ch}
+.q.open .a{max-height:200px}
+/* cta */
+.final{background:linear-gradient(120deg,rgba(255,45,120,.14),rgba(0,240,255,.1));border-block:1px solid var(--line);text-align:center}
+.final h2{font-size:clamp(2rem,5vw,3.6rem);margin-bottom:14px}
+.final p{color:#a8aec0;max-width:44ch;margin:0 auto 26px;font-size:.9rem}
+/* footer */
+footer{padding:40px 0 24px}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:26px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+footer p{color:var(--dim);font-size:.76rem;margin-top:10px;max-width:26ch}
+footer h4{font-size:.54rem;letter-spacing:.2em;color:var(--glow);margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.78rem;color:#a8aec0}
+footer a:hover{color:var(--white)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-size:.6rem;color:#5a6076;letter-spacing:.1em;text-transform:uppercase}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:70;transform:translateX(100%);transition:transform .42s cubic-bezier(.7,0,.2,1);padding:96px 24px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Russo One',sans-serif;font-size:1.5rem;text-transform:uppercase;padding:14px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:22px;right:22px;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--glow);color:#06070a;padding:13px 18px;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;z-index:100;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transform:translateY(200%);transition:.35s}
+.toast.show{transform:none}
+.rev{opacity:0;transform:translateY(20px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .hero-vis{order:-1;max-width:480px}
+  .gear{grid-template-columns:1fr 1fr}
+  .build .in{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .gear{grid-template-columns:1fr}
+  .hero h1{font-size:2.6rem}
+  footer .cols{grid-template-columns:1fr}
+  .panel .in{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="top" aria-hidden="true"><div class="t">
+  <span>Free shipping over €99</span><span>8,000 Hz polling</span><span>2-year warranty</span><span>Tournament tested</span>
+  <span>Free shipping over €99</span><span>8,000 Hz polling</span><span>2-year warranty</span><span>Tournament tested</span>
+</div></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><span class="mk">O</span>OVERCLOCK</a>
+    <nav class="links"><a href="#gear">Gear</a><a href="#build">Build a setup</a><a href="#events">Esports</a><a href="#faq">Support</a></nav>
+    <div class="navr">
+      <button class="cartglow" id="cart">Cart (0)</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#gear">Gear</a><a href="#build">Build a setup</a><a href="#events">Esports</a><a href="#faq">Support</a>
+</nav>
+
+<section class="hero">
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="wrap in">
+    <div>
+      <div class="tag rev">Season 09 · Latency is a choice</div>
+      <h1 class="rev">Play<br><span class="out">faster</span><br><span class="acc">than you think.</span></h1>
+      <p class="rev">Mice with 8,000 Hz polling, keyboards with hot-swap switches, and headsets that do not lie about footsteps. Built with pro teams, sold without the markup.</p>
+      <div class="cta rev"><a href="#gear" class="btn">Shop the gear →</a><a href="#build" class="btn o">Build a setup</a></div>
+    </div>
+    <div class="hero-vis rev">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" alt="Gaming setup with keyboard and mouse" width="900" height="900"></div>
+      <div class="hud"><b>0.125 ms</b><span>Click latency</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="panel">
+  <div class="wrap in">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <span class="lbl">Theme</span>
+      <div class="swatches" id="swatches">
+        <span class="sw on" style="background:#00f0ff" data-c="0,240,255"></span>
+        <span class="sw" style="background:#ff2d78" data-c="255,45,120"></span>
+        <span class="sw" style="background:#8b5cf6" data-c="139,92,246"></span>
+        <span class="sw" style="background:#ccff00" data-c="204,255,0"></span>
+      </div>
+    </div>
+    <div class="toggles">
+      <div class="tg on" data-t="glow"><span class="rail"></span>Glow</div>
+      <div class="tg on" data-t="motion"><span class="rail"></span>Motion</div>
+    </div>
+  </div>
+</div>
+
+<section id="gear">
+  <div class="wrap">
+    <div class="head"><div><div class="tag" style="margin-bottom:10px">The lineup</div><h2>Six pieces.<br>No filler.</h2></div><p>Every product exists because a pro player asked for it. Nothing here is a colour variant of something else.</p></div>
+    <div class="gear">
+      <article class="item rev"><div class="ph"><span class="flag">Pro pick</span><img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=80" alt="OVERCLOCK gaming mouse" loading="lazy"></div><div class="b"><h3>Vector 8K</h3><div class="cat">Wireless mouse</div><div class="specsmini"><span class="sm">54 g</span><span class="sm">8K Hz</span><span class="sm">32K DPI</span></div><div class="row"><span class="pr">€129</span><button class="add" data-n="Vector 8K" aria-label="Add Vector 8K">+</button></div></div></article>
+      <article class="item rev"><div class="ph"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80" alt="OVERCLOCK mechanical keyboard" loading="lazy"></div><div class="b"><h3>Rift 75</h3><div class="cat">Mechanical keyboard</div><div class="specsmini"><span class="sm">Hot-swap</span><span class="sm">75%</span><span class="sm">8K Hz</span></div><div class="row"><span class="pr">€159</span><button class="add" data-n="Rift 75" aria-label="Add Rift 75">+</button></div></div></article>
+      <article class="item rev"><div class="ph"><span class="flag">New</span><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80" alt="OVERCLOCK gaming headset" loading="lazy"></div><div class="b"><h3>Pulse Pro</h3><div class="cat">Wireless headset</div><div class="specsmini"><span class="sm">50 mm</span><span class="sm">2.4 GHz</span><span class="sm">48 h</span></div><div class="row"><span class="pr">€179</span><button class="add" data-n="Pulse Pro" aria-label="Add Pulse Pro">+</button></div></div></article>
+      <article class="item rev"><div class="ph"><img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=700&q=80" alt="OVERCLOCK desk mat" loading="lazy"></div><div class="b"><h3>Deck XL</h3><div class="cat">Desk mat</div><div class="specsmini"><span class="sm">900×400</span><span class="sm">Stitched</span></div><div class="row"><span class="pr">€39</span><button class="add" data-n="Deck XL" aria-label="Add Deck XL">+</button></div></div></article>
+      <article class="item rev"><div class="ph"><img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80" alt="OVERCLOCK streaming microphone" loading="lazy"></div><div class="b"><h3>Cast USB</h3><div class="cat">Streaming mic</div><div class="specsmini"><span class="sm">24-bit</span><span class="sm">Cardioid</span></div><div class="row"><span class="pr">€99</span><button class="add" data-n="Cast USB" aria-label="Add Cast USB">+</button></div></div></article>
+      <article class="item rev"><div class="ph"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=80" alt="OVERCLOCK controller" loading="lazy"></div><div class="b"><h3>Arc Controller</h3><div class="cat">Pro controller</div><div class="specsmini"><span class="sm">Hall sticks</span><span class="sm">2 paddles</span></div><div class="row"><span class="pr">€89</span><button class="add" data-n="Arc Controller" aria-label="Add Arc Controller">+</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="build">
+  <div class="wrap in">
+    <div class="rev">
+      <div class="tag">Setup builder</div>
+      <h2>Build it,<br>see the total.</h2>
+      <p>Pick what you actually need. We will bundle it, ship it together, and knock 10% off when you take three or more pieces.</p>
+      <div class="buildlist" id="buildlist">
+        <button class="brow on" data-p="129"><div><div class="nm">Vector 8K mouse</div><div class="dp">54 g · 8K polling</div></div><div style="display:flex;align-items:center;gap:12px"><span style="font-size:.78rem;color:var(--cy)">€129</span><span class="tick">✓</span></div></button>
+        <button class="brow on" data-p="159"><div><div class="nm">Rift 75 keyboard</div><div class="dp">Hot-swap · 75%</div></div><div style="display:flex;align-items:center;gap:12px"><span style="font-size:.78rem;color:var(--cy)">€159</span><span class="tick">✓</span></div></button>
+        <button class="brow" data-p="179"><div><div class="nm">Pulse Pro headset</div><div class="dp">50 mm · 48 h battery</div></div><div style="display:flex;align-items:center;gap:12px"><span style="font-size:.78rem;color:var(--cy)">€179</span><span class="tick">✓</span></div></button>
+        <button class="brow" data-p="39"><div><div class="nm">Deck XL mat</div><div class="dp">900×400 · stitched</div></div><div style="display:flex;align-items:center;gap:12px"><span style="font-size:.78rem;color:var(--cy)">€39</span><span class="tick">✓</span></div></button>
+      </div>
+      <div class="total"><div><span>Bundle total</span><b id="total">€288</b></div><button class="btn" id="buildBtn">Add bundle</button></div>
+      <div style="font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:10px" id="discount">10% off applied at 3+ items</div>
+    </div>
+    <div class="imgwrap rev"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" alt="Complete gaming setup" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">Esports</div><h2>Trusted at<br>the highest ping.</h2></div><p>Three tiers of competitive play, one set of hardware requirements. We sponsor the teams that actually test it.</p></div>
+    <div class="stats rev">
+      <div><b>14</b><small>Partner teams</small></div>
+      <div><b>0.125ms</b><small>Click latency</small></div>
+      <div><b>8K</b><small>Polling rate</small></div>
+      <div><b>2yr</b><small>Warranty</small></div>
+    </div>
+    <div class="teams rev">
+      <span class="team">Vanta Esports</span><span class="team">Nova Nine</span><span class="team">Redshift</span><span class="team">Halcyon</span><span class="team">Zero Latency</span><span class="team">Kite Collective</span>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">Support</div><h2>Straight answers.</h2></div></div>
+    <div class="faq rev" id="faq">
+      <div class="q"><button>Is 8,000 Hz polling actually noticeable? <span>+</span></button><div class="a"><p>Above 1,000 Hz the gains are small but real, mostly in cursor smoothness on high-refresh displays. We ship it because our pros asked for it, not because it will make you a better player overnight.</p></div></div>
+      <div class="q"><button>Do the keyboards work on Mac and console? <span>+</span></button><div class="a"><p>Yes. Rift 75 supports macOS, Windows, PS5 and Xbox with a switch on the base. Switches are hot-swap, so you can change feel without a soldering iron.</p></div></div>
+      <div class="q"><button>What does the warranty cover? <span>+</span></button><div class="a"><p>Two years on electronics, five on switches and shells. If a switch fails, we send a replacement set rather than asking you to return the whole board.</p></div></div>
+      <div class="q"><button>Can I return an opened product? <span>+</span></button><div class="a"><p>Yes, 30 days, opened or not, as long as all the parts are in the box. We clean and resell returns rather than scrapping them.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev">
+    <div class="tag">Drop 09 · limited stock</div>
+    <h2 style="margin-top:12px">Your reaction time<br>deserves better hardware.</h2>
+    <p>Free shipping over €99. 30-day returns. Spare parts kept in stock for five years.</p>
+    <a href="#gear" class="btn">Shop the drop →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="logo" style="font-size:1rem"><span class="mk">O</span>OVERCLOCK</div><p>Competitive gaming hardware from Rotterdam. Tested by people who play for a living.</p></div>
+      <div><h4>Gear</h4><ul><li><a href="#gear">Mice</a></li><li><a href="#gear">Keyboards</a></li><li><a href="#gear">Audio</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#">Firmware</a></li><li><a href="#">Warranty</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="#events">Esports</a></li><li><a href="#">Discord</a></li><li><a href="#">Twitch</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Overclock B.V.</span><span>Rotterdam · Play faster</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added</div>
+
+<script>
+(function(){
+  'use strict';
+  // theme swatches
+  const root = document.documentElement;
+  document.querySelectorAll('.sw').forEach(s => s.addEventListener('click', () => {
+    document.querySelectorAll('.sw').forEach(x => x.classList.remove('on'));
+    s.classList.add('on');
+    root.style.setProperty('--glow', 'rgb(' + s.dataset.c + ')');
+    root.style.setProperty('--cy', 'rgb(' + s.dataset.c + ')');
+  }));
+  document.querySelectorAll('.tg').forEach(t => t.addEventListener('click', () => {
+    t.classList.toggle('on');
+    if (t.dataset.t === 'motion') document.body.classList.toggle('no-motion', !t.classList.contains('on'));
+  }));
+
+  // menu
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  // cart
+  const toast = document.getElementById('toast'), cart = document.getElementById('cart');
+  let n = 0, t;
+  function flash(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1800); }
+  document.querySelectorAll('.item .add').forEach(b => b.addEventListener('click', () => {
+    n++; cart.textContent = 'Cart (' + n + ')';
+    flash(b.dataset.n + ' added to cart');
+  }));
+
+  // builder
+  const rows = document.querySelectorAll('.brow');
+  const totalEl = document.getElementById('total'), discEl = document.getElementById('discount');
+  function recalc(){
+    let sum = 0, count = 0;
+    rows.forEach(r => {
+      if (r.classList.contains('on')) { sum += Number(r.dataset.p); count++; }
+    });
+    const discount = count >= 3 ? Math.round(sum * 0.1) : 0;
+    totalEl.textContent = '€' + (sum - discount);
+    discEl.textContent = count >= 3 ? '10% bundle discount applied — you save €' + discount : (count ? 'Add ' + (3 - count) + ' more for 10% off' : 'Nothing selected');
+  }
+  rows.forEach(r => r.addEventListener('click', () => { r.classList.toggle('on'); recalc(); }));
+  recalc();
+  document.getElementById('buildBtn').addEventListener('click', () => {
+    const on = [...rows].filter(r => r.classList.contains('on')).length;
+    flash(on ? 'Bundle of ' + on + ' added — ' + totalEl.textContent : 'Pick at least one item first');
+  });
+
+  // faq
+  document.querySelectorAll('.q button').forEach(b => b.addEventListener('click', () => {
+    const q = b.parentElement;
+    document.querySelectorAll('.q').forEach(o => { if (o !== q) o.classList.remove('open'); });
+    q.classList.toggle('open');
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev').forEach(x => io.observe(x));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALO — Lighting for the Evening</title>
+<meta name="description" content="HALO makes dimmable, warm-toned pendant and table lighting in brass and opal glass. Designed for after dark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0c0b09;--night2:#141210;--brass:#b98a3e;--brass-lt:#e2b877;--warm:#ffce7a;--cream:#f2ece2;--dim:#968c7d;--line:#2a251f}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font-family:'Inter',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .6s}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Prata',serif;font-weight:400;line-height:1.1;letter-spacing:.005em}
+.wrap{max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.56rem;letter-spacing:.34em;text-transform:uppercase;color:var(--brass)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(12,11,9,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Prata',serif;font-size:1.15rem;letter-spacing:.4em}
+.links{display:flex;gap:28px}
+.links a{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:#c5bcae;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:1px;background:var(--brass);transform:translateX(-50%);transition:.35s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:16px;align-items:center;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--cream);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;padding:120px 0 60px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:76vw;height:76vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,122,.3),rgba(255,206,122,.08) 42%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-52%);transition:.6s;filter:blur(6px)}
+.hero .in{position:relative;z-index:2;text-align:center}
+.hero h1{font-size:clamp(2.7rem,7.6vw,6rem);margin:22px 0 0}
+.hero h1 em{font-style:italic;color:var(--brass-lt)}
+.hero p{max-width:46ch;margin:22px auto 0;color:#b3a99b;font-size:.94rem}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{background:var(--brass);color:#1a1409;padding:15px 28px;border-radius:99px;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;transition:.3s;border:1px solid var(--brass);font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--warm);border-color:var(--warm)}
+.btn.o{background:none;color:var(--cream);border-color:rgba(242,236,226,.24)}
+.btn.o:hover{background:none;border-color:var(--brass);color:var(--brass)}
+/* pendant */
+.pendant{position:relative;width:min(300px,66vw);margin:44px auto 0;display:grid;place-items:center}
+.cord{position:absolute;top:-44vh;left:50%;width:1px;height:44vh;background:linear-gradient(rgba(185,138,62,0),rgba(185,138,62,.7))}
+.shade{width:100%;aspect-ratio:1/1;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:radial-gradient(circle at 50% 30%,#2a2419,#17130e 68%);border:1px solid rgba(185,138,62,.45);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(255,206,122,.16),inset 0 -30px 60px rgba(255,206,122,.18)}
+.shade::after{content:"";position:absolute;bottom:-14%;left:50%;transform:translateX(-50%);width:70%;height:60%;border-radius:50%;background:radial-gradient(circle,rgba(255,206,122,.85),rgba(255,206,122,.1) 62%,transparent);filter:blur(10px)}
+.shade img{width:100%;height:100%;object-fit:cover;opacity:.34;mix-blend-mode:screen}
+.tempctrl{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(20,18,16,.9);border:1px solid var(--line);padding:8px 10px;border-radius:99px;backdrop-filter:blur(8px)}
+.temp{background:none;border:0;color:#8f8678;font-family:'Inter',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:99px;cursor:pointer;transition:.2s}
+.temp.on{background:var(--brass);color:#1a1409;font-weight:500}
+.scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:.52rem;letter-spacing:.32em;text-transform:uppercase;color:#6f6659;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll::after{content:"";width:1px;height:32px;background:linear-gradient(var(--brass),transparent);animation:pl 2.2s infinite}
+@keyframes pl{0%,100%{opacity:.2;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--night2);display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:18px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Prata',serif;font-size:1rem;display:block;color:var(--brass-lt)}
+.strip small{font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+/* sections */
+section{padding:clamp(54px,8vw,96px) 0}
+.head{max-width:560px;margin:0 auto clamp(30px,4vw,46px);text-align:center}
+.head h2{font-size:clamp(1.9rem,4.4vw,3.1rem);margin:12px 0}
+.head p{color:#a79d8f;font-size:.9rem}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,24px)}
+.lamp{background:var(--night2);border:1px solid var(--line);padding:18px;transition:.4s;position:relative;overflow:hidden}
+.lamp:hover{border-color:rgba(185,138,62,.55);transform:translateY(-4px)}
+.lamp .ph{aspect-ratio:1/1.05;overflow:hidden;background:#151210;margin-bottom:16px;position:relative}
+.lamp .ph img{width:100%;height:100%;object-fit:cover;transition:1s;opacity:.92}
+.lamp:hover .ph img{transform:scale(1.05);opacity:1}
+.lamp .ph .glowdot{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:60%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,206,122,.7),transparent 70%);filter:blur(8px);opacity:.8}
+.lamp h3{font-size:1.15rem}
+.lamp .kind{font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:4px 0 14px}
+.lamp .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.lamp .pr{font-family:'Prata',serif;font-size:.95rem;color:var(--brass-lt)}
+.lamp .add{background:none;border:0;color:var(--cream);font-family:'Inter',sans-serif;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid var(--brass);padding-bottom:2px}
+.lamp .add:hover{color:var(--brass)}
+/* warmth section */
+.warm{background:linear-gradient(180deg,var(--night2),#1a1611);border-block:1px solid var(--line)}
+.warm .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.warm h2{font-size:clamp(1.9rem,4.2vw,3rem);margin-bottom:14px}
+.warm p{color:#a79d8f;font-size:.9rem;max-width:40ch;margin-bottom:18px}
+.kelvin{background:rgba(0,0,0,.3);border:1px solid var(--line);padding:20px}
+.kelvin .row{display:flex;justify-content:space-between;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+input[type=range]{width:100%;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,#ffb347,#ffd9a0,#cfe3ff,#9ec4ff);cursor:pointer;outline:none}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cream);border:2px solid var(--brass);cursor:pointer}
+.kelvin .out{display:flex;justify-content:space-between;margin-top:14px;align-items:flex-end}
+.kelvin .out b{font-family:'Prata',serif;font-size:1.3rem;color:var(--brass-lt)}
+.kelvin small{font-size:.62rem;color:var(--dim)}
+.warm .pic{aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line)}
+.warm .pic img{width:100%;height:100%;object-fit:cover}
+/* craft */
+.craft{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.craft h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:12px 0 16px}
+.craft p{color:#a79d8f;font-size:.88rem;margin-bottom:12px;max-width:42ch}
+.craft .pic{aspect-ratio:1/1;overflow:hidden}
+.craft .pic img{width:100%;height:100%;object-fit:cover}
+/* quote */
+.quote{text-align:center;padding:clamp(40px,6vw,70px) 0}
+.quote blockquote{font-family:'Prata',serif;font-size:clamp(1.2rem,3vw,1.9rem);line-height:1.5;max-width:22ch;margin:0 auto}
+.quote cite{display:block;margin-top:16px;font-size:.54rem;letter-spacing:.28em;text-transform:uppercase;color:#6f6659;font-style:normal}
+/* cta */
+.final{text-align:center;border-top:1px solid var(--line)}
+.final h2{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch;margin:0 auto 14px}
+.final p{color:#a79d8f;max-width:44ch;margin:0 auto 24px;font-size:.9rem}
+.form{display:flex;max-width:430px;margin:0 auto;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.form input{flex:1;background:none;border:0;padding:13px 16px;color:var(--cream);font-family:'Inter',sans-serif;font-size:.82rem;outline:none}
+.form button{background:var(--brass);border:0;color:#1a1409;padding:0 22px;font-family:'Inter',sans-serif;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-weight:500}
+.msg{font-size:.64rem;color:var(--dim);margin-top:10px}
+footer{padding:38px 0 22px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:26px;padding-bottom:26px}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.52rem;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin-bottom:10px;font-weight:400}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.76rem;color:#b3a99b}
+footer a:hover{color:var(--brass)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:.54rem;color:#5f574c;letter-spacing:.16em;text-transform:uppercase}
+.sheet{position:fixed;inset:0;background:var(--night);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Prata',serif;font-size:1.7rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:22px;right:24px;background:none;border:0;color:var(--cream);font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,160%);background:var(--cream);color:var(--night);padding:12px 20px;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;z-index:100;transition:.45s}
+.toast.show{transform:translate(-50%,0)}
+.rev{opacity:0;transform:translateY(20px);transition:.95s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .warm .in,.craft{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .cord{height:34vh;top:-34vh}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.5rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">HALO</a>
+    <nav class="links"><a href="#lights">Lighting</a><a href="#warmth">Warmth</a><a href="#craft">Workshop</a><a href="#visit">Visit</a></nav>
+    <div class="navr"><a href="#" class="hide">Trade</a><a href="#lights">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#lights">Lighting</a><a href="#warmth">Warmth</a><a href="#craft">Workshop</a><a href="#visit">Visit</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div class="tag rev">Lighting for after dark</div>
+    <h1 class="rev">The room<br>looks better<br><em>at 2200K.</em></h1>
+    <p class="rev">Pendants, table lamps and wall lights designed to be dimmed — warm enough to read by, low enough to fall asleep near.</p>
+    <div class="cta rev"><a href="#lights" class="btn">Shop lighting →</a><a href="#warmth" class="btn o">Find your temperature</a></div>
+    <div class="pendant rev">
+      <div class="cord" aria-hidden="true"></div>
+      <div class="shade"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80" alt="Halo pendant light" width="600" height="600"></div>
+      <div class="tempctrl" id="tempctrl">
+        <button class="temp" data-k="1800">1800K</button>
+        <button class="temp on" data-k="2200">2200K</button>
+        <button class="temp" data-k="2700">2700K</button>
+        <button class="temp" data-k="3000">3000K</button>
+      </div>
+    </div>
+    <div class="scroll">Scroll</div>
+  </div>
+</section>
+
+<div class="strip">
+  <div><b>Brass</b><small>Unlacquered, ages</small></div>
+  <div><b>Dimmable</b><small>1–100%, no flicker</small></div>
+  <div><b>Hand-blown</b><small>Opal glass, Poland</small></div>
+  <div><b>5 years</b><small>Parts and wiring</small></div>
+</div>
+
+<section id="lights">
+  <div class="wrap">
+    <div class="head rev"><div class="tag">The collection</div><h2>Six lights,<br>one atmosphere.</h2><p>Everything runs on a standard dimmable driver and a standard bulb. No app, no hub, no proprietary fitting.</p></div>
+    <div class="grid">
+      <article class="lamp rev"><div class="ph"><span class="glowdot"></span><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80" alt="Dune pendant" loading="lazy"></div><h3>Dune Pendant</h3><div class="kind">Opal glass · brass · Ø 32 cm</div><div class="foot"><span class="pr">€290</span><button class="add" data-n="Dune Pendant">Add to bag</button></div></article>
+      <article class="lamp rev"><div class="ph"><span class="glowdot"></span><img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?auto=format&fit=crop&w=600&q=80" alt="Rune table lamp" loading="lazy"></div><h3>Rune Table Lamp</h3><div class="kind">Ceramic · linen shade</div><div class="foot"><span class="pr">€180</span><button class="add" data-n="Rune Table Lamp">Add to bag</button></div></article>
+      <article class="lamp rev"><div class="ph"><span class="glowdot"></span><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Arc wall light" loading="lazy"></div><h3>Arc Wall Light</h3><div class="kind">Brass · articulating arm</div><div class="foot"><span class="pr">€240</span><button class="add" data-n="Arc Wall Light">Add to bag</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="warm" id="warmth">
+  <div class="wrap in">
+    <div class="rev">
+      <div class="tag">Temperature</div>
+      <h2 style="margin-top:10px">Warm light<br>is a decision.</h2>
+      <p>Most rooms are lit at 4000K, which is a supermarket. Drag the slider: below 2400K the room relaxes, above 3000K it gets to work.</p>
+      <p style="font-size:.78rem;color:#8f8678">Every Halo fitting is supplied with a 2200K bulb, because that is what we would use.</p>
+    </div>
+    <div class="rev">
+      <div class="kelvin">
+        <div class="row"><span>Kelvin</span><span id="kLabel">2200 K · evening</span></div>
+        <input type="range" id="kRange" min="1800" max="4000" step="100" value="2200" aria-label="Colour temperature">
+        <div class="out"><div><b id="kVal">2200K</b><small>Colour temperature</small></div><div style="text-align:right"><small>Feels like</small><b id="kMood" style="font-size:1rem">candlelight</b></div></div>
+      </div>
+      <div class="pic" style="margin-top:16px"><img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?auto=format&fit=crop&w=700&q=80" alt="Warmly lit interior corner" loading="lazy" style="aspect-ratio:16/9;object-fit:cover"></div>
+    </div>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="wrap craft">
+    <div class="pic rev"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Brass and glass lighting detail" loading="lazy"></div>
+    <div class="rev">
+      <div class="tag">The workshop</div>
+      <h2>Brass that<br>gets better.</h2>
+      <p>We leave the brass unlacquered so it darkens where you touch it. After two years a Halo light looks like it has been in the family longer than it has.</p>
+      <p>Glass is hand-blown in Poland, brass is turned in Denmark, and everything is wired to be serviced rather than replaced — the driver sits behind two screws.</p>
+      <a href="#lights" class="btn o" style="margin-top:8px">Shop the range</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="quote rev"><blockquote>“We swapped one ceiling light for three Halo lamps and the room became somewhere we actually sit.”</blockquote><cite>— Anna, Antwerp</cite></div>
+  </div>
+</section>
+
+<section class="final" id="visit">
+  <div class="wrap rev">
+    <div class="tag">Showroom · Copenhagen</div>
+    <h2 style="margin-top:12px">See it lit<br>before you buy.</h2>
+    <p>Our showroom has every fitting on a dimmer, all set to 2200K. Open Thursday to Saturday, no appointment needed.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Book a visit</button></form>
+    <div class="msg" id="msg">We will send a time and a map.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem">HALO</div><p>Warm lighting from Copenhagen. Brass, opal glass, standard fittings.</p></div>
+      <div><h4>Lighting</h4><ul><li><a href="#lights">Pendants</a></li><li><a href="#lights">Table</a></li><li><a href="#lights">Wall</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#warmth">Temperature</a></li><li><a href="#craft">Workshop</a></li><li><a href="#">Bulb guide</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li><a href="#visit">Showroom</a></li><li><a href="#">Trade</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Halo Lighting ApS</span><span>Copenhagen · After dark</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  // kelvin slider drives page glow
+  const range = document.getElementById('kRange');
+  const heroGlow = document.querySelector('.hero');
+  const moods = {1800:'candlelight', 2200:'firelight', 2400:'lamp light', 2700:'warm white', 3000:'soft white', 3500:'neutral', 4000:'daylight'};
+  function applyK(k){
+    document.getElementById('kVal').textContent = k + 'K';
+    const keys = Object.keys(moods).map(Number);
+    const closest = keys.reduce((a,b) => Math.abs(b-k) < Math.abs(a-k) ? b : a, 2200);
+    document.getElementById('kMood').textContent = moods[closest];
+    document.getElementById('kLabel').textContent = k + ' K · ' + moods[closest];
+    // shift glow colour
+    const warm = Math.max(0, Math.min(1, (4000 - k) / 2200));
+    const r = 255, g = Math.round(206 + (1-warm) * 30), b = Math.round(122 + (1-warm) * 120);
+    const glow = document.querySelector('.hero');
+    glow.style.setProperty('--gk', 'rgba(' + r + ',' + g + ',' + b + ',0.3)');
+    document.querySelector('.shade').style.boxShadow = '0 0 ' + (40 + warm*50) + 'px rgba(' + r + ',' + g + ',' + b + ',' + (0.1 + warm*0.2) + ')';
+    document.body.style.background = k > 3200 ? '#0d0c0b' : '#0c0b09';
+  }
+  range.addEventListener('input', () => applyK(Number(range.value)));
+  applyK(2200);
+
+  document.querySelectorAll('.temp').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.temp').forEach(x => x.classList.remove('on'));
+    t.classList.add('on');
+    range.value = t.dataset.k;
+    applyK(Number(t.dataset.k));
+  }));
+
+  const toast = document.getElementById('toast'); let tt;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    toast.textContent = b.dataset.n + ' added to bag';
+    toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1900);
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Booked — we will confirm Thursday–Saturday slots.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

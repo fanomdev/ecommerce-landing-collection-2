@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREENHOUSE — Plants, Pots and Tools</title>
+<meta name="description" content="Greenhouse sells houseplants, handmade pots and hand tools, with care cards written for real homes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--loam:#2a2119;--loam2:#332a20;--leaf:#3f5b3a;--leaf-lt:#8fb27a;--moss:#6e8a5a;--linen:#f2eee2;--paper:#fbf8ee;--clay:#b06a45;--dim:#8d8672;--line:#e4ddc8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--linen);color:var(--loam);font-family:'Karla',sans-serif;font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:400;line-height:1.1;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--leaf)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,42px)}
+.tag{font-size:.54rem;letter-spacing:.28em;text-transform:uppercase;color:var(--leaf);font-weight:500}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(251,248,238,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Fraunces',serif;font-size:1.2rem;letter-spacing:.12em;display:flex;align-items:center;gap:8px}
+.brand svg{width:20px;height:20px;fill:none;stroke:var(--leaf);stroke-width:1.5}
+.links{display:flex;gap:26px}
+.links a{font-size:.72rem;color:#4e4535;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--leaf);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:13px;align-items:center;font-size:.7rem}
+.navr .bag{background:var(--leaf);color:var(--linen);padding:9px 16px;border-radius:99px;font-weight:500}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--loam);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(100px,12vw,140px) 0 clamp(26px,4vw,44px)}
+.hero .in{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,5vw,54px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.6vw,5rem);margin-top:12px}
+.hero p{max-width:38ch;color:#4e4535;margin:18px 0 24px;font-size:.95rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--leaf);color:var(--linen);padding:14px 24px;border-radius:99px;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;transition:.25s;border:1px solid var(--leaf);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--clay);border-color:var(--clay)}
+.btn.o{background:none;color:var(--loam);border-color:#cfc7b0}
+.btn.o:hover{background:var(--loam);color:var(--linen);border-color:var(--loam)}
+.vis{position:relative}
+.vis .ph{aspect-ratio:4/4.3;overflow:hidden;border-radius:180px 180px 12px 12px;background:#e6e2ce}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+.vis:hover .ph img{transform:scale(1.04)}
+.vis .badge{position:absolute;bottom:14px;right:-8px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:9px 15px;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);box-shadow:0 14px 28px -26px rgba(42,33,25,.5)}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--paper)}
+.strip div{padding:16px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Fraunces',serif;font-size:1rem;display:block}
+.strip small{font-size:.53rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(46px,7vw,84px) 0}
+.head{max-width:560px;margin:0 auto clamp(26px,4vw,42px);text-align:center}
+.head h2{font-size:clamp(1.8rem,4.4vw,2.9rem);margin:10px 0}
+.head p{color:#4e4535;font-size:.9rem}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2.2vw,20px)}
+.p{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.p:hover{transform:translateY(-4px);box-shadow:0 22px 38px -34px rgba(42,33,25,.4)}
+.p .ph{aspect-ratio:1/1.05;overflow:hidden;background:#eae6d4;position:relative}
+.p .ph img{width:100%;height:100%;object-fit:cover;transition:1s}
+.p:hover .ph img{transform:scale(1.05)}
+.p .lvl{position:absolute;top:9px;left:9px;background:rgba(251,248,238,.95);border-radius:99px;padding:3px 9px;font-size:.46rem;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);font-weight:500}
+.p .b{padding:15px;flex:1;display:flex;flex-direction:column}
+.p h3{font-size:1.1rem}
+.p .lat{font-style:italic;font-size:.66rem;color:var(--dim);margin:1px 0 10px}
+.p .care{display:flex;gap:2px;margin-bottom:12px}
+.p .care i{width:8px;height:8px;border-radius:50%;background:#ddd6c2;display:block}
+.p .care i.on{background:var(--leaf-lt)}
+.p .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.p .pr{font-family:'Fraunces',serif;font-size:.95rem}
+.p .add{background:none;border:0;font-family:'Karla',sans-serif;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--leaf);cursor:pointer}
+.p .add:hover{color:var(--clay)}
+/* care */
+.care-sec{background:var(--loam);color:#ede7d6}
+.care-sec .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.care-sec h2{color:#f5f0e1;font-size:clamp(1.8rem,4.2vw,2.8rem)}
+.care-sec p{color:#c3b8a1;font-size:.9rem;margin-top:12px;max-width:38ch}
+.qs{margin-top:18px;border-top:1px solid #4a3f31}
+.qs div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #4a3f31;font-size:.78rem;color:#d0c6b0}
+.qs b{color:var(--leaf-lt);font-weight:400;font-family:'Fraunces',serif;font-size:.92rem}
+.care-sec .pic{aspect-ratio:4/4.4;overflow:hidden;border-radius:10px}
+.care-sec .pic img{width:100%;height:100%;object-fit:cover}
+/* tool */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,50px);align-items:center}
+.tools h2{font-size:clamp(1.8rem,4.2vw,2.8rem);margin-bottom:12px}
+.tools p{color:#4e4535;font-size:.9rem;max-width:40ch;margin-bottom:14px}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.k{border:1px solid var(--line);background:var(--paper);padding:12px;border-radius:8px}
+.k b{display:block;font-size:.8rem;font-weight:500}
+.k small{font-size:.62rem;color:var(--dim)}
+.tools .pic{aspect-ratio:1/1;overflow:hidden;border-radius:10px}
+.tools .pic img{width:100%;height:100%;object-fit:cover}
+/* light */
+.light{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px);align-items:center;background:var(--paper);border:1px solid var(--line);padding:clamp(18px,3vw,30px);border-radius:12px}
+.light h3{font-size:1.5rem;margin-bottom:6px}
+.light p{font-size:.8rem;color:#4e4535;margin-bottom:14px}
+.light .opts{display:flex;gap:6px;flex-wrap:wrap}
+.light .opts button{background:none;border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-family:'Karla',sans-serif;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:#4e4535}
+.light .opts button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.light .out{margin-top:12px;font-size:.78rem;color:#4e4535;min-height:42px}
+.light .out b{display:block;font-family:'Fraunces',serif;font-size:1.05rem;color:var(--leaf);margin-bottom:2px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:1px solid var(--clay);padding-top:13px}
+.rev p{font-size:.85rem;color:#4e4535;margin-bottom:8px}
+.rev b{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:var(--paper);border-block:1px solid var(--line)}
+.final h2{font-size:clamp(1.9rem,4.8vw,3.1rem);max-width:18ch;margin:0 auto 12px}
+.final p{color:#4e4535;max-width:44ch;margin:0 auto 20px;font-size:.88rem}
+.form{display:flex;max-width:420px;margin:0 auto;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--linen)}
+.form input{flex:1;background:none;border:0;padding:12px 17px;font-family:'Karla',sans-serif;font-size:.84rem;outline:none}
+.form button{background:var(--leaf);color:#fff;border:0;padding:0 19px;font-family:'Karla',sans-serif;font-size:.55rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.msg{font-size:.65rem;color:var(--dim);margin-top:10px}
+footer{padding:34px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--leaf);margin-bottom:9px;font-weight:500}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.75rem;color:#4e4535}
+footer a:hover{color:var(--leaf)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.56rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Fraunces',serif;font-size:1.6rem;padding:13px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--leaf);color:#fff;border-radius:99px;padding:12px 20px;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:420px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .care-sec .in,.tools,.light{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.3rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+  .kit{grid-template-columns:1fr}
+  .vis .ph{border-radius:120px 120px 10px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 15c0-3-2.5-5-5.5-5 0 3 2.5 5 5.5 5z"/></svg>GREENHOUSE</a>
+    <nav class="links"><a href="#shop">Plants</a><a href="#care">Care</a><a href="#tools">Tools</a><a href="#light">Light finder</a></nav>
+    <div class="navr"><a href="#" class="hide">Workshops</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Plants</a><a href="#care">Care</a><a href="#tools">Tools</a><a href="#light">Light finder</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Grown in Utrecht · Delivered by bike</div>
+      <h1 class="rev-in" style="margin-top:12px">Plants for<br>real rooms,<br><em>not photos.</em></h1>
+      <p class="rev-in">Every plant comes with a care card written for the light you actually have — not a greenhouse in Ecuador. If it dies in 60 days, we replace it.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Shop plants →</a><a href="#light" class="btn o">Check your light</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80" alt="Houseplants in a bright room" width="800" height="860"></div>
+      <div class="badge">60-day plant promise</div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(20px,3vw,30px)">
+    <div class="strip rev-in">
+      <div><b>60 days</b><small>Replace, no questions</small></div>
+      <div><b>By bike</b><small>Within Utrecht</small></div>
+      <div><b>Peat free</b><small>All our compost</small></div>
+      <div><b>Hand-thrown</b><small>Pots from Portugal</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">The collection</div><h2>Six plants that<br>forgive you.</h2><p>Chosen because they survive a north-facing flat and a forgetful owner.</p></div>
+    <div class="grid">
+      <article class="p rev-in"><div class="ph"><span class="lvl">Easy</span><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=500&q=80" alt="Monstera" loading="lazy"></div><div class="b"><h3>Monstera</h3><div class="lat">Monstera deliciosa · 60 cm</div><div class="care"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="foot"><span class="pr">€38</span><button class="add" data-n="Monstera">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="lvl">Easy</span><img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=500&q=80" alt="Snake plant" loading="lazy"></div><div class="b"><h3>Snake Plant</h3><div class="lat">Sansevieria · 45 cm</div><div class="care"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></div><div class="foot"><span class="pr">€26</span><button class="add" data-n="Snake Plant">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="lvl">Medium</span><img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=500&q=80" alt="Fiddle leaf fig" loading="lazy"></div><div class="b"><h3>Fiddle Leaf</h3><div class="lat">Ficus lyrata · 90 cm</div><div class="care"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div><div class="foot"><span class="pr">€64</span><button class="add" data-n="Fiddle Leaf">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="care-sec" id="care">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:var(--leaf-lt)">Care</div>
+      <h2 style="margin-top:8px">Three numbers,<br>that is the whole<br>care card.</h2>
+      <p>Plants die from kindness more often than neglect. Water less than you think, and check the soil before you do anything.</p>
+      <div class="qs">
+        <div><span>Water</span><b>Every 10–14 days</b></div>
+        <div><span>Light</span><b>Bright, indirect</b></div>
+        <div><span>Feed</span><b>April to September</b></div>
+        <div><span>Repot</span><b>Every 2 years</b></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=800&q=80" alt="Watering a plant" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap tools">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80" alt="Gardening tools" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Tools</div>
+      <h2 style="margin-top:8px">Four tools,<br>no plastic.</h2>
+      <p>Stainless heads, ash handles, made to be re-handled rather than replaced. The brass mister is the only one you will fight over.</p>
+      <div class="kit">
+        <div class="k"><b>Trowel</b><small>Stainless · ash · €24</small></div>
+        <div class="k"><b>Pruning snips</b><small>Bypass · 18 cm · €32</small></div>
+        <div class="k"><b>Brass mister</b><small>300 ml · €38</small></div>
+        <div class="k"><b>Soil scoop</b><small>Folded steel · €16</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="light" style="padding-top:0">
+  <div class="wrap">
+    <div class="light rev-in">
+      <div>
+        <h3>What light does the room get?</h3>
+        <p>Pick the closest. We will tell you what will actually grow there.</p>
+        <div class="opts" id="opts">
+          <button data-k="north">North</button>
+          <button data-k="east">East</button>
+          <button data-k="south">South</button>
+          <button data-k="dark">Very little</button>
+        </div>
+      </div>
+      <div class="out" id="out">Choose a direction to see a recommendation.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><p>“The care card says water every 12 days and to check the soil first. First plant I have kept alive for a year.”</p><b>— Lotte, Utrecht</b></div>
+      <div class="rev rev-in"><p>“Delivered by cargo bike, pot and all, on a Tuesday. No plastic, no polystyrene.”</p><b>— Bram, Amsterdam</b></div>
+      <div class="rev rev-in"><p>“One leaf yellowed in week three and they replaced the whole plant. I did not even ask.”</p><b>— Ines, Rotterdam</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">The plant letter</div>
+    <h2 style="margin-top:10px">What to do<br>this month.</h2>
+    <p>One email a month: what to water less, what to repot, and what is in season at the nursery.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">Monthly, seasonal, no offers.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem">GREENHOUSE</div><p>Plants, pots and tools from Utrecht. Grown here, delivered by bike.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Plants</a></li><li><a href="#tools">Tools</a></li><li><a href="#shop">Pots</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#care">Care</a></li><li><a href="#light">Light finder</a></li><li><a href="#">Repotting</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li><a href="#">Nursery</a></li><li><a href="#">Workshops</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Greenhouse Utrecht</span><span>Utrecht · Grow slowly</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+
+  const recs = {
+    north: ['Snake Plant, ZZ Plant', 'Low direct sun. These two tolerate a north window and irregular watering.'],
+    east: ['Monstera, Pothos', 'A few hours of gentle morning light. Nearly everything is happy here.'],
+    south: ['Fiddle Leaf, Cactus', 'Strong light all day. Water more often and keep leaves out of the glass.'],
+    dark: ['Snake Plant, ZZ Plant', 'Under 2 hours of indirect light. Choose these, and expect slow growth.']
+  };
+  document.querySelectorAll('#opts button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#opts button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const r = recs[b.dataset.k];
+    document.getElementById('out').innerHTML = '<b>' + r[0] + '</b>' + r[1];
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Welcome. First letter on the 1st.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

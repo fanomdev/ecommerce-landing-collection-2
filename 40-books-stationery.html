@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARGIN — Notebooks, Pens and Paper Goods</title>
+<meta name="description" content="Margin makes notebooks, fountain pens and desk paper with 100 gsm paper and lay-flat binding. Made in Portugal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f6f2e9;--paper:#fdfbf5;--ink:#1c1b18;--ink2:#3d3a33;--oxblood:#7a2f2a;--forest:#2f4436;--dim:#8a8478;--line:#e3dccc}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:'Karla',sans-serif;font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;line-height:1.14;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--oxblood)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(18px,4vw,42px)}
+.tag{font-size:.54rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oxblood)}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(253,251,245,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand{font-family:'Playfair Display',serif;font-size:1.2rem;letter-spacing:.22em}
+.links{display:flex;gap:28px}
+.links a{font-size:.72rem;letter-spacing:.02em;color:#4a463d;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--oxblood);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:14px;align-items:center;font-size:.7rem}
+.navr .bag{border:1px solid #cfc7b4;padding:9px 16px;transition:.25s}
+.navr .bag:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(104px,12vw,144px) 0 clamp(28px,4vw,46px)}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,5vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.6rem);margin-top:14px}
+.hero p{max-width:40ch;color:#4a463d;margin:18px 0 24px;font-size:.95rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--oxblood);color:var(--paper);padding:14px 24px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:.25s;border:1px solid var(--oxblood);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.o{background:none;color:var(--ink);border-color:#cfc7b4}
+.btn.o:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vis{position:relative}
+.vis .ph{aspect-ratio:4/4.6;overflow:hidden;background:#eae4d4}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+.vis:hover .ph img{transform:scale(1.04)}
+.vis .q{position:absolute;bottom:16px;right:-10px;background:var(--paper);border:1px solid var(--line);padding:11px 15px;font-family:'Playfair Display',serif;font-style:italic;font-size:.82rem;color:var(--oxblood);box-shadow:0 14px 30px -26px rgba(28,27,24,.5)}
+/* rule */
+.rule{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);background:var(--paper)}
+section{padding:clamp(48px,7vw,88px) 0}
+.head{max-width:560px;margin:0 auto clamp(28px,4vw,44px);text-align:center}
+.head h2{font-size:clamp(1.9rem,4.4vw,3rem);margin:10px 0}
+.head p{color:#4a463d;font-size:.9rem}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,24px)}
+.p{background:var(--paper);border:1px solid var(--line);transition:.3s;display:flex;flex-direction:column}
+.p:hover{transform:translateY(-4px);box-shadow:0 24px 42px -38px rgba(28,27,24,.4)}
+.p .ph{aspect-ratio:1/1;overflow:hidden;background:#efe9da;position:relative}
+.p .ph img{width:100%;height:100%;object-fit:cover;transition:1s}
+.p:hover .ph img{transform:scale(1.04)}
+.p .tag2{position:absolute;top:9px;left:9px;background:var(--paper);padding:3px 9px;font-size:.46rem;letter-spacing:.16em;text-transform:uppercase;color:var(--forest)}
+.p .b{padding:16px;flex:1;display:flex;flex-direction:column}
+.p h3{font-size:1.15rem}
+.p .sub{font-size:.66rem;color:var(--dim);margin:3px 0 12px}
+.p .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px}
+.p .pr{font-family:'Playfair Display',serif;font-size:.98rem}
+.p .add{background:none;border:0;font-family:'Karla',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--oxblood);cursor:pointer}
+.p .add:hover{color:var(--ink)}
+/* paper section */
+.paper{background:var(--forest);color:#eef0e6}
+.paper .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,56px);align-items:center}
+.paper h2{color:#f4f6ec;font-size:clamp(1.8rem,4.2vw,2.9rem)}
+.paper p{color:#bac5b6;font-size:.9rem;margin-top:12px;max-width:38ch}
+.swatches{margin-top:20px;border-top:1px solid rgba(238,240,230,.2)}
+.swatches div{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(238,240,230,.2);font-size:.78rem;color:#cfd8c8}
+.sw{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.swatches .l{display:flex;gap:11px;align-items:center}
+.paper .pic{aspect-ratio:4/4.4;overflow:hidden;background:#3a5040}
+.paper .pic img{width:100%;height:100%;object-fit:cover}
+/* writing test */
+.test{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.test h2{font-size:clamp(1.8rem,4.2vw,2.8rem);margin-bottom:12px}
+.test p{color:#4a463d;font-size:.9rem;max-width:40ch;margin-bottom:16px}
+.demo{border:1px solid var(--line);background:var(--paper);padding:16px}
+.demo .line{height:26px;border-bottom:1px solid #e8e2d2;display:flex;align-items:center;font-family:'Playfair Display',serif;font-size:1.05rem;color:#2b2a25;letter-spacing:.01em}
+.demo .fx{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.demo .fx button{background:none;border:1px solid var(--line);font-family:'Karla',sans-serif;font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;cursor:pointer;color:#4a463d}
+.demo .fx button:hover{border-color:var(--oxblood);color:var(--oxblood)}
+.demo small{display:block;margin-top:10px;font-size:.6rem;color:var(--dim)}
+.test .pic{aspect-ratio:1/1.15;overflow:hidden}
+.test .pic img{width:100%;height:100%;object-fit:cover}
+/* desk */
+.desk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.d{background:var(--paper);border:1px solid var(--line);padding:15px}
+.d .n{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--oxblood);line-height:1}
+.d h3{font-family:'Karla',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:0;margin:8px 0 3px}
+.d p{font-size:.72rem;color:var(--dim)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:1px solid var(--oxblood);padding-top:14px}
+.rev p{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--ink2);margin-bottom:9px}
+.rev b{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:var(--paper);border-block:1px solid var(--line)}
+.final h2{font-size:clamp(1.9rem,4.8vw,3.2rem);max-width:18ch;margin:0 auto 12px}
+.final p{color:#4a463d;max-width:44ch;margin:0 auto 20px;font-size:.9rem}
+.form{display:flex;max-width:420px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.form input{flex:1;background:none;border:0;padding:11px 2px;font-family:'Karla',sans-serif;font-size:.86rem;outline:none}
+.form button{background:none;border:0;font-family:'Karla',sans-serif;font-size:.56rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:11px 2px;color:var(--oxblood)}
+.msg{font-size:.66rem;color:var(--dim);margin-top:10px}
+footer{padding:36px 0 20px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:24px;padding-bottom:24px}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oxblood);margin-bottom:10px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.76rem;color:#4a463d}
+footer a:hover{color:var(--oxblood)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:.58rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Playfair Display',serif;font-size:1.6rem;padding:13px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:var(--paper);padding:12px 20px;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.95s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:420px}
+  .grid{grid-template-columns:1fr 1fr}
+  .paper .in,.test{grid-template-columns:1fr}
+  .desk{grid-template-columns:1fr 1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.3rem}
+  footer .cols{grid-template-columns:1fr}
+  .desk{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">MARGIN</a>
+    <nav class="links"><a href="#shop">Notebooks</a><a href="#paper">Paper</a><a href="#test">Write test</a><a href="#desk">Desk</a></nav>
+    <div class="navr"><a href="#" class="hide">Stockists</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Notebooks</a><a href="#paper">Paper</a><a href="#test">Write test</a><a href="#desk">Desk</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">100 gsm · Lay-flat · Portugal</div>
+      <h1 class="rev-in" style="margin-top:14px">Paper worth<br>slowing down<br><em>for.</em></h1>
+      <p class="rev-in">Notebooks that lie flat, take fountain ink without bleeding, and have a margin wide enough for notes about the notes.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Shop notebooks →</a><a href="#test" class="btn o">Try the paper</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=800&q=80" alt="Notebook and pen on a desk" width="800" height="920"></div>
+      <div class="q">“The paper is the product.”</div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(20px,3vw,30px)">
+    <div class="rule rev-in">
+      <span>100 gsm, acid free</span><span>Lay-flat binding</span><span>Sewn in Portugal</span><span>Refillable covers</span><span>Fountain-pen safe</span>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">Notebooks</div><h2>Three formats,<br>one paper.</h2><p>Ruled, dotted or plain. The only difference is what is printed on it.</p></div>
+    <div class="grid">
+      <article class="p rev-in"><div class="ph"><span class="tag2">A5 · 192 pp</span><img src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=500&q=80" alt="Ruled notebook" loading="lazy"></div><div class="b"><h3>The Daily</h3><div class="sub">Ruled · 6 mm · ribbon marker</div><div class="foot"><span class="pr">€22</span><button class="add" data-n="The Daily">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="tag2">A5 · 192 pp</span><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=500&q=80" alt="Dotted notebook" loading="lazy"></div><div class="b"><h3>The Grid</h3><div class="sub">5 mm dot · numbered pages</div><div class="foot"><span class="pr">€22</span><button class="add" data-n="The Grid">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="tag2">B5 · 160 pp</span><img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=500&q=80" alt="Plain notebook" loading="lazy"></div><div class="b"><h3>The Studio</h3><div class="sub">Plain · larger page for drawing</div><div class="foot"><span class="pr">€26</span><button class="add" data-n="The Studio">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="paper">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:#b9c9b3">Paper</div>
+      <h2 style="margin-top:8px">Why 100 gsm<br>changes things.</h2>
+      <p>Standard notebook paper is 70–80 gsm. At 100 gsm the sheet does not ghost, fountain ink dries on the surface, and an eraser does not pill the page.</p>
+      <div class="swatches">
+        <div><span class="l"><span class="sw" style="background:#fdfbf5"></span>Ivory</span><span>Warm, easy on the eye</span></div>
+        <div><span class="l"><span class="sw" style="background:#f4f6f2"></span>Cool white</span><span>Sharpest contrast</span></div>
+        <div><span class="l"><span class="sw" style="background:#efe4c9"></span>Kraft</span><span>For pencil and charcoal</span></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80" alt="Paper texture" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="test">
+  <div class="wrap test">
+    <div class="rev-in">
+      <div class="tag">Write test</div>
+      <h2 style="margin-top:8px">See the line<br>before you buy.</h2>
+      <p>Choose a hand and a nib. This is the same paper, rendered with the line weights the nibs actually produce.</p>
+      <div class="demo">
+        <div class="fx" id="fx">
+          <button data-f="cursive">Cursive</button>
+          <button data-f="print">Print</button>
+          <button data-f="loose">Loose</button>
+        </div>
+        <div class="line" id="line1">The quick brown fox jumps over the lazy dog.</div>
+        <div class="line" id="line2">0123456789 · a margin is a place to think</div>
+        <div class="line" id="line3">Field notes, 14 November, 07:40</div>
+        <small>Rendered in Playfair Display at 1.05 rem. The paper is ivory, 100 gsm.</small>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="Writing with a fountain pen" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="desk" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">Desk</div><h2>Four things<br>beside the notebook.</h2></div>
+    <div class="desk">
+      <div class="d rev-in"><div class="n">01</div><h3>Fountain pen</h3><p>Steel nib, converter included. €68</p></div>
+      <div class="d rev-in"><div class="n">02</div><h3>Brass ruler</h3><p>15 cm, etched markings. €18</p></div>
+      <div class="d rev-in"><div class="n">03</div><h3>Book weight</h3><p>Keeps a page flat without a hand. €24</p></div>
+      <div class="d rev-in"><div class="n">04</div><h3>Ink, 30 ml</h3><p>Six colours, iron gall free. €14</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><p>“I have used the same cover for three years and replaced the insert four times. That is the whole pitch.”</p><b>— Clara, Lisbon</b></div>
+      <div class="rev rev-in"><p>“No bleed with a medium nib and a wet ink. I stopped testing other notebooks.”</p><b>— Tom, Leeds</b></div>
+      <div class="rev rev-in"><p>“The lay-flat binding is the quiet hero. Writing in the gutter is finally possible.”</p><b>— Ruth, Dublin</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">Letters, on paper</div>
+    <h2 style="margin-top:10px">Four letters<br>a year.</h2>
+    <p>New editions, restocks and a short note on something we are using. Printed, when we can.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">No offers. Just paper.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem">MARGIN</div><p>Notebooks and desk goods from Porto. 100 gsm paper, refillable covers.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Notebooks</a></li><li><a href="#desk">Desk</a></li><li><a href="#shop">Refills</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#paper">Paper</a></li><li><a href="#test">Write test</a></li><li><a href="#">Binding</a></li></ul></div>
+      <div><h4>Trade</h4><ul><li><a href="#">Stockists</a></li><li><a href="#">Wholesale</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Margin Paper Co.</span><span>Porto · Write slowly</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 22);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+  const styles = {cursive:{ff:"'Playfair Display',serif",it:'italic',ls:'.01em'}, print:{ff:"'Karla',sans-serif",it:'normal',ls:'0'}, loose:{ff:"'Playfair Display',serif",it:'normal',ls:'.06em'}};
+  document.querySelectorAll('#fx button').forEach(b => b.addEventListener('click', () => {
+    const s = styles[b.dataset.f];
+    ['line1','line2','line3'].forEach(id => {
+      const el = document.getElementById(id);
+      el.style.fontFamily = s.ff; el.style.fontStyle = s.it; el.style.letterSpacing = s.ls;
+    });
+  }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Subscribed. Next letter is in spring.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

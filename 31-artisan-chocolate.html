@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORIGEN — Single Origin Chocolate</title>
+<meta name="description" content="Origen makes two-ingredient chocolate from single estates, stone-ground for 72 hours. Bars, subscriptions and tasting sets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cocoa:#241309;--cocoa2:#2f1a0d;--gold:#c99a4e;--gold-lt:#e6c68d;--cream:#f7efe4;--paper:#fdf8f0;--coral:#c4562f;--dim:#a08a75;--line:rgba(201,154,78,.2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cocoa);color:var(--cream);font-family:'Inter',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.06;letter-spacing:-.005em}
+h1 em,h2 em{font-style:italic;color:var(--gold-lt)}
+.wrap{max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.55rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(36,19,9,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'DM Serif Display',serif;font-size:1.2rem;letter-spacing:.28em}
+.links{display:flex;gap:28px}
+.links a{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#cfbba4;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:14px;align-items:center;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--cream);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{position:relative;padding:clamp(104px,12vw,146px) 0 clamp(30px,5vw,52px);overflow:hidden}
+.hero::before{content:"";position:absolute;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(201,154,78,.16),transparent 62%);top:-20%;right:-16%;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,7.6vw,6rem);margin-top:16px}
+.hero p{max-width:36ch;color:#c6b29c;margin:20px 0 26px;font-size:.95rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--gold);color:#231408;padding:15px 26px;border-radius:99px;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;transition:.3s;border:1px solid var(--gold);font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--gold-lt);border-color:var(--gold-lt)}
+.btn.o{background:none;color:var(--cream);border-color:rgba(247,239,228,.24)}
+.btn.o:hover{border-color:var(--gold);color:var(--gold);background:none}
+/* bar stack */
+.bars{position:relative;display:grid;place-items:center;gap:0;min-height:420px}
+.barstack{position:relative;width:min(280px,64vw);height:min(340px,80vw)}
+.bar{position:absolute;inset:0;border-radius:4px;background:linear-gradient(150deg,#3a2210,#25150a);border:1px solid rgba(201,154,78,.4);box-shadow:0 30px 50px -30px #000;transition:.5s;overflow:hidden;padding:22px}
+.bar:nth-child(2){transform:rotate(-7deg) translate(-24px,12px) scale(.96);z-index:1}
+.bar:nth-child(3){transform:rotate(6deg) translate(26px,22px) scale(.93);z-index:0}
+.barstack:hover .bar:nth-child(2){transform:rotate(-12deg) translate(-40px,4px) scale(.96)}
+.barstack:hover .bar:nth-child(3){transform:rotate(11deg) translate(42px,16px) scale(.93)}
+.bar .wrapf{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(201,154,78,.35);padding:16px}
+.bar .pct{font-family:'DM Serif Display',serif;font-size:2.4rem;line-height:1;color:var(--gold-lt)}
+.bar .nm{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:#d8c3aa}
+.bar .org{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--cream);margin-top:6px}
+.bar .squares{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:10px}
+.bar .squares i{height:14px;background:rgba(201,154,78,.3);display:block}
+.bars .note{position:absolute;bottom:2%;right:0;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--cocoa2);display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:16px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'DM Serif Display',serif;font-size:1.05rem;display:block;color:var(--gold-lt)}
+.strip small{font-size:.53rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(50px,7vw,88px) 0}
+.head{max-width:580px;margin:0 auto clamp(28px,4vw,44px);text-align:center}
+.head h2{font-size:clamp(1.9rem,4.4vw,3rem);margin:12px 0}
+.head p{color:#b8a48e;font-size:.9rem}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,24px)}
+.choc{background:var(--cocoa2);border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.choc:hover{transform:translateY(-5px);border-color:rgba(201,154,78,.5);box-shadow:0 26px 44px -34px #000}
+.choc .ph{aspect-ratio:1/1;overflow:hidden;position:relative}
+.choc .ph img{width:100%;height:100%;object-fit:cover;transition:1s;opacity:.92}
+.choc:hover .ph img{transform:scale(1.05);opacity:1}
+.choc .pct{position:absolute;top:10px;left:10px;background:rgba(36,19,9,.85);border:1px solid var(--line);padding:3px 8px;font-size:.52rem;letter-spacing:.1em;color:var(--gold-lt)}
+.choc .b{padding:16px;flex:1;display:flex;flex-direction:column}
+.choc h3{font-size:1.25rem}
+.choc .org{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:3px 0 10px}
+.choc .notes{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.choc .notes span{font-size:.5rem;letter-spacing:.1em;border:1px solid var(--line);padding:3px 7px;color:#d3bfa7}
+.choc .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px}
+.choc .pr{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--gold-lt)}
+.choc .add{background:none;border:0;color:var(--cream);font-family:'Inter',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid var(--gold);padding-bottom:2px}
+.choc .add:hover{color:var(--gold)}
+/* process */
+.proc{background:var(--cocoa2);border-block:1px solid var(--line)}
+.proc .in{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,5vw,60px);align-items:center}
+.proc h2{font-size:clamp(1.9rem,4.2vw,3rem);margin-bottom:14px}
+.proc p{color:#b8a48e;font-size:.9rem;max-width:38ch;margin-bottom:16px}
+.steps{counter-reset:s}
+.steps div{counter-increment:s;display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps div::before{content:counter(s,decimal-leading-zero);font-family:'DM Serif Display',serif;font-size:.95rem;color:var(--gold)}
+.steps h3{font-size:.98rem;font-family:'Inter',sans-serif;font-weight:500;letter-spacing:0;margin-bottom:2px}
+.steps p{font-size:.78rem;color:var(--dim);margin:0}
+.proc .pic{aspect-ratio:4/5;overflow:hidden}
+.proc .pic img{width:100%;height:100%;object-fit:cover}
+/* tasting */
+.taste{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+.taste h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px}
+.taste p{color:#b8a48e;font-size:.88rem;max-width:38ch;margin-bottom:18px}
+.wheel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.w{border:1px solid var(--line);padding:11px 13px}
+.w .k{font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.w b{font-family:'DM Serif Display',serif;font-size:.95rem;font-weight:400}
+.w small{display:block;font-size:.66rem;color:var(--dim)}
+.taste .pic{aspect-ratio:1/1;overflow:hidden}
+.taste .pic img{width:100%;height:100%;object-fit:cover}
+/* sub */
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s{border:1px solid var(--line);padding:22px;background:var(--cocoa2);transition:.3s;position:relative}
+.s:hover{border-color:rgba(201,154,78,.55);transform:translateY(-3px)}
+.s.hi{border-color:var(--gold)}
+.s .flag{position:absolute;top:-10px;left:18px;background:var(--gold);color:#231408;font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;padding:3px 8px;font-weight:500}
+.s .n{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.s h3{font-size:1.35rem;margin:6px 0 4px}
+.s .pr{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--cream);margin-bottom:12px}
+.s ul{list-style:none;display:grid;gap:7px;font-size:.78rem;color:#bfab94;margin-bottom:16px}
+.s li{display:flex;gap:8px}
+.s li::before{content:"—";color:var(--gold)}
+.s .pick{width:100%;background:none;border:1px solid rgba(201,154,78,.5);color:var(--cream);padding:11px;font-family:'Inter',sans-serif;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.s .pick:hover,.s.hi .pick{background:var(--gold);color:#231408;border-color:var(--gold)}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:1px solid var(--gold);padding-top:14px}
+.rev .st{color:var(--gold);letter-spacing:2px;font-size:.8rem}
+.rev p{font-size:.85rem;color:#c6b29c;margin:8px 0 10px}
+.rev b{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(201,154,78,.12),transparent 62%);border-top:1px solid var(--line)}
+.final h2{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch;margin:0 auto 12px}
+.final p{color:#b8a48e;max-width:44ch;margin:0 auto 22px;font-size:.9rem}
+.form{display:flex;max-width:420px;margin:0 auto;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.form input{flex:1;background:none;border:0;padding:13px 15px;color:var(--cream);font-family:'Inter',sans-serif;font-size:.82rem;outline:none}
+.form button{background:var(--gold);border:0;color:#231408;padding:0 20px;font-family:'Inter',sans-serif;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-weight:500}
+.msg{font-size:.64rem;color:var(--dim);margin-top:10px}
+footer{padding:36px 0 20px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:24px;padding-bottom:24px}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:400}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.76rem;color:#bfab94}
+footer a:hover{color:var(--gold)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:.54rem;color:#6f5c4a;letter-spacing:.14em;text-transform:uppercase}
+.sheet{position:fixed;inset:0;background:var(--cocoa);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:98px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'DM Serif Display',serif;font-size:1.7rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;color:var(--cream);font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--gold);color:#231408;padding:12px 20px;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .bars{order:-1;min-height:340px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .proc .in,.taste{grid-template-columns:1fr}
+  .subs{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.5rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+  .wheel{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">ORIGEN</a>
+    <nav class="links"><a href="#bars">Bars</a><a href="#process">Process</a><a href="#taste">Tasting</a><a href="#subscribe">Subscribe</a></nav>
+    <div class="navr"><a href="#" class="hide">Stockists</a><a href="#bars">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#bars">Bars</a><a href="#process">Process</a><a href="#taste">Tasting</a><a href="#subscribe">Subscribe</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Two ingredients · Stone ground 72 h</div>
+      <h1 class="rev-in" style="margin-top:14px">Cocoa, sugar,<br><em>and that is all.</em></h1>
+      <p class="rev-in">Single-estate cacao, stone-ground for seventy-two hours, tempered by hand. No vanilla, no lecithin, no "natural flavourings" hiding the bean.</p>
+      <div class="cta rev-in"><a href="#bars" class="btn">Shop the bars →</a><a href="#taste" class="btn o">How to taste it</a></div>
+    </div>
+    <div class="bars rev-in">
+      <div class="barstack" id="stack">
+        <div class="bar"><div class="wrapf"><div><div class="nm">Piura, Peru</div><div class="org">Chulucanas</div><div class="squares"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><div class="pct">70%</div><div class="nm">Dark · 60 g</div></div></div></div>
+        <div class="bar"><div class="wrapf"><div><div class="nm">Sambirano, Madagascar</div><div class="org">Ambanja</div></div><div><div class="pct">72%</div><div class="nm">Bright · 60 g</div></div></div></div>
+        <div class="bar"><div class="wrapf"><div><div class="nm">Bumaco, Ecuador</div><div class="org">Esmeraldas</div></div><div><div class="pct">68%</div><div class="nm">Mellow · 60 g</div></div></div></div>
+      </div>
+      <span class="note">Batch 41 · Tempered</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="strip rev-in">
+      <div><b>2 ingredients</b><small>Across every bar</small></div>
+      <div><b>72 hours</b><small>Stone grinding</small></div>
+      <div><b>Direct trade</b><small>Three estates</small></div>
+      <div><b>Plastic free</b><small>Compostable wrap</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="bars">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">The bars</div><h2>Three origins,<br>three arguments.</h2><p>Each estate tastes of where it grew. If the two bars taste the same to you, that is the most instructive thing you will learn all year.</p></div>
+    <div class="grid">
+      <article class="choc rev-in"><div class="ph"><span class="pct">70%</span><img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=600&q=80" alt="Piura chocolate bar" loading="lazy"></div><div class="b"><h3>Piura</h3><div class="org">Peru · Chulucanas</div><div class="notes"><span>Plum</span><span>Almond</span><span>Rooibos</span></div><div class="foot"><span class="pr">€8</span><button class="add" data-n="Piura 70%">Add</button></div></div></article>
+      <article class="choc rev-in"><div class="ph"><span class="pct">72%</span><img src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=600&q=80" alt="Sambirano chocolate bar" loading="lazy"></div><div class="b"><h3>Sambirano</h3><div class="org">Madagascar · Ambanja</div><div class="notes"><span>Raspberry</span><span>Citrus</span><span>Yoghurt</span></div><div class="foot"><span class="pr">€8.50</span><button class="add" data-n="Sambirano 72%">Add</button></div></div></article>
+      <article class="choc rev-in"><div class="ph"><span class="pct">68%</span><img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=600&q=80" alt="Bumaco chocolate bar" loading="lazy"></div><div class="b"><h3>Bumaco</h3><div class="org">Ecuador · Esmeraldas</div><div class="notes"><span>Caramel</span><span>Banana</span><span>Walnut</span></div><div class="foot"><span class="pr">€8</span><button class="add" data-n="Bumaco 68%">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="proc" id="process">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag">Bean to bar</div>
+      <h2 style="margin-top:10px">Six steps,<br>no shortcuts.</h2>
+      <p>We make about 900 bars a month in a room behind the shop. Here is what happens between the sack and the wrapper.</p>
+      <div class="steps">
+        <h3 style="display:none">Process</h3>
+        <div><div><h3>Sort and roast</h3><p>By hand, 20 kg at a time. Roast profile changes per harvest.</p></div></div>
+        <div><div><h3>Crack and winnow</h3><p>Husks blown away, nibs kept. Nothing is alkalised.</p></div></div>
+        <div><div><h3>Stone grind 72 h</h3><p>Cocoa and cane sugar only. The machine runs overnight.</p></div></div>
+        <div><div><h3>Age three weeks</h3><p>Bitterness settles. This is the step most makers skip.</p></div></div>
+        <div><div><h3>Temper by hand</h3><p>On marble, to 31.5 °C, for the snap and the shine.</p></div></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80" alt="Chocolate being made" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="taste">
+  <div class="wrap taste">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80" alt="Chocolate pieces on a board" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Tasting</div>
+      <h2 style="margin-top:10px">Four things<br>to notice.</h2>
+      <p>Let it sit on your tongue for twenty seconds before you decide. Most of what you taste happens after the first bite.</p>
+      <div class="wheel">
+        <div class="w"><div class="k">Snap</div><b>Sharp and clean</b><small>Tempering, not cocoa %</small></div>
+        <div class="w"><div class="k">Melt</div><b>Slow, even</b><small>Cocoa butter, no lecithin</small></div>
+        <div class="w"><div class="k">Fruit</div><b>Raspberry, plum</b><small>The estate's fermentation</small></div>
+        <div class="w"><div class="k">Finish</div><b>Long, not bitter</b><small>Three weeks of ageing</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="subscribe">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">Subscriptions</div><h2>Three bars,<br>every month.</h2><p>Cancel any time. Every box includes the estate card and the harvest date.</p></div>
+    <div class="subs">
+      <div class="s rev-in"><div class="n">Monthly</div><h3>The Three</h3><div class="pr">€24 / month</div><ul><li>Three 60 g bars</li><li>Rotating origins</li><li>Estate cards</li></ul><button class="pick" data-p="24">Choose monthly</button></div>
+      <div class="s hi rev-in"><span class="flag">Best value</span><div class="n">Six months</div><h3>The Harvest</h3><div class="pr">€132</div><ul><li>3 bars × 6 months</li><li>One limited harvest bar</li><li>Free shipping</li></ul><button class="pick" data-p="132">Choose six months</button></div>
+      <div class="s rev-in"><div class="n">Gift</div><h3>The Taster</h3><div class="pr">€38</div><ul><li>Six half bars</li><li>Tasting notes booklet</li><li>Gift wrap included</li></ul><button class="pick" data-p="38">Choose gift set</button></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“I did the side-by-side tasting with two friends and we all picked a different favourite. Genuinely different chocolate.”</p><b>— Lotte, Utrecht</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“The snap is the thing. You can hear when a bar is properly tempered.”</p><b>— Jean, Brussels</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“Sambirano is extraordinary but very bright. The Bumaco is the safer first order.”</p><b>— Aiko, Amsterdam</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">Harvest notes</div>
+    <h2 style="margin-top:10px">Six letters<br>a year.</h2>
+    <p>New harvests, new bars, and the occasional note about a fermentation that went wrong.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">No discount codes. The bars are the point.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem">ORIGEN</div><p>Two-ingredient chocolate from Rotterdam. Three estates, stone ground.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#bars">Bars</a></li><li><a href="#subscribe">Subscriptions</a></li><li><a href="#subscribe">Gifts</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#process">Process</a></li><li><a href="#taste">Tasting</a></li><li><a href="#">Estates</a></li></ul></div>
+      <div><h4>Trade</h4><ul><li><a href="#">Stockists</a></li><li><a href="#">Wholesale</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Origen Chocolate</span><span>Rotterdam · Two ingredients</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 22);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'); let t;
+  function flash(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1800); }
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => flash(b.dataset.n + ' added')));
+  document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => flash('Added — €' + b.dataset.p)));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'You are on the harvest list.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAVEN — A Quieter Smart Home</title>
+<meta name="description" content="HAVEN makes smart home devices that work offline, hold no data and never need an account. Lighting, climate, security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#100e0c;--night2:#181512;--card:#1e1a16;--amber:#ffb257;--amber-d:#c07a22;--sage:#9fb8a4;--cream:#f3ece2;--dim:#9b9186;--line:#2e2823}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font-family:'Manrope',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;font-weight:300;line-height:1.08;letter-spacing:-.03em}
+h1 b,h2 b{font-weight:600}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);font-weight:500}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(16,14,12,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:'Sora',sans-serif;font-weight:500;font-size:1.05rem;letter-spacing:.3em;display:flex;align-items:center;gap:10px}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.links{display:flex;gap:30px}
+.links a{font-size:.7rem;letter-spacing:.1em;color:#c9c0b6;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--amber);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:12px;align-items:center}
+.buy{background:var(--amber);color:#1a1410;padding:11px 20px;border-radius:99px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:.25s}
+.buy:hover{background:var(--cream)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--cream);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:120px 0 0;overflow:hidden}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;opacity:.55;filter:contrast(1.05) saturate(.9)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,14,12,.86) 0%,rgba(16,14,12,.35) 45%,rgba(16,14,12,.94) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(36px,6vw,64px)}
+.hero h1{font-size:clamp(2.8rem,7.4vw,6rem);max-width:17ch;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{max-width:42ch;color:#cdc4b9;margin:20px 0 28px;font-size:.96rem}
+.cta{display:flex;gap:11px;flex-wrap:wrap}
+.btn{background:var(--cream);color:var(--night);padding:15px 28px;border-radius:99px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:.25s;border:1px solid var(--cream);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--amber);border-color:var(--amber)}
+.btn.o{background:none;color:var(--cream);border-color:rgba(243,236,226,.3)}
+.btn.o:hover{border-color:var(--amber);color:var(--amber);background:none}
+.hero .meta{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#a89e93}
+.hero .meta b{display:block;font-family:'Sora',sans-serif;font-size:1.1rem;color:var(--cream);letter-spacing:0;margin-bottom:2px;font-weight:400;text-transform:none}
+/* hotspots */
+.pin{position:absolute;z-index:3;width:26px;height:26px;border-radius:50%;border:1px solid var(--amber);background:rgba(255,178,87,.16);display:grid;place-items:center;cursor:pointer;z-index:4}
+.pin::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.pin::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--amber);opacity:.6;animation:ping 2.6s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.4);opacity:0}}
+.p1{top:34%;left:18%}
+.p2{top:44%;left:62%}
+.p3{top:56%;left:84%}
+.pcard{position:absolute;z-index:5;background:rgba(24,21,18,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:190px;opacity:0;transform:translateY(6px);pointer-events:none;transition:.3s;font-size:.68rem;line-height:1.5}
+.pcard b{display:block;font-family:'Sora',sans-serif;font-size:.76rem;font-weight:500;margin-bottom:2px}
+.pcard span{color:var(--dim)}
+.pin.on+.pcard{opacity:1;transform:none;pointer-events:auto}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--night2)}
+.strip div{padding:22px 18px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:500;color:var(--amber)}
+.strip small{font-size:.64rem;color:var(--dim);letter-spacing:.04em}
+/* sections */
+section{padding:clamp(56px,8vw,100px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:38px}
+.head h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.head p{max-width:34ch;color:var(--dim);font-size:.86rem}
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dev{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.35s;position:relative}
+.dev:hover{border-color:rgba(255,178,87,.5);transform:translateY(-5px)}
+.dev .ph{aspect-ratio:1/.92;overflow:hidden;position:relative}
+.dev .ph img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:.8s}
+.dev:hover .ph img{transform:scale(1.05);opacity:1}
+.dev .live{position:absolute;top:10px;right:10px;background:rgba(16,14,12,.8);border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);display:flex;align-items:center;gap:5px}
+.dev .live i{width:5px;height:5px;border-radius:50%;background:var(--sage)}
+.dev .b{padding:18px}
+.dev h3{font-size:1.08rem;font-weight:400}
+.dev .sub{font-size:.68rem;color:var(--dim);margin:4px 0 14px}
+.dev .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.dev .pr{font-family:'Sora',sans-serif;font-size:.94rem;font-weight:500}
+.dev .add{background:none;border:1px solid var(--line);color:var(--cream);border-radius:99px;padding:7px 14px;font-family:'Manrope',sans-serif;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.dev .add:hover{background:var(--amber);color:#1a1410;border-color:var(--amber)}
+/* day timeline */
+.day{background:var(--night2);border-block:1px solid var(--line)}
+.day .in{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(26px,5vw,64px);align-items:start}
+.day h2{font-size:clamp(2rem,4.6vw,3.2rem);margin:12px 0 18px}
+.day p{color:var(--dim);font-size:.9rem;max-width:36ch}
+.times{position:relative;padding-left:22px}
+.times::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.t{position:relative;padding:0 0 26px}
+.t::before{content:"";position:absolute;left:-22px;top:4px;width:11px;height:11px;border-radius:50%;border:1px solid var(--amber);background:var(--night2)}
+.t.on::before{background:var(--amber);box-shadow:0 0 0 4px rgba(255,178,87,.15)}
+.t .hr{font-family:'Sora',sans-serif;font-size:.7rem;letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+.t h3{font-size:1.02rem;font-weight:400;margin:3px 0 4px}
+.t p{font-size:.8rem;color:var(--dim);max-width:42ch}
+/* scenes */
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scene{border-radius:14px;overflow:hidden;position:relative;min-height:280px;display:flex;align-items:flex-end;padding:22px;border:1px solid var(--line);cursor:pointer;transition:.35s}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;transition:.8s}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(16,14,12,.92))}
+.scene:hover img{opacity:.9;transform:scale(1.05)}
+.scene:hover{border-color:rgba(255,178,87,.5)}
+.scene .c{position:relative;z-index:1}
+.scene small{font-size:.54rem;letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
+.scene h3{font-size:1.2rem;margin-top:5px;font-weight:400}
+.scene p{font-size:.74rem;color:#c0b6aa;margin-top:4px}
+/* privacy */
+.priv{background:linear-gradient(160deg,rgba(159,184,164,.12),transparent 60%);border-block:1px solid var(--line)}
+.priv .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center}
+.priv h2{font-size:clamp(1.9rem,4.2vw,3rem)}
+.priv p{color:#b9b0a5;font-size:.92rem;margin-top:16px;max-width:44ch}
+.plist{list-style:none;margin-top:24px;display:grid;gap:14px}
+.plist li{display:flex;gap:12px;align-items:flex-start;font-size:.84rem;color:#d5cbc0}
+.plist .ok{width:20px;height:20px;border-radius:50%;background:rgba(159,184,164,.2);color:var(--sage);display:grid;place-items:center;font-size:.62rem;flex:0 0 auto;margin-top:2px}
+.quote{border-left:2px solid var(--amber);padding-left:20px;font-family:'Sora',sans-serif;font-size:1.1rem;line-height:1.55;font-weight:300;color:#e8dfd4}
+.quote small{display:block;margin-top:14px;font-family:'Manrope',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+/* integrations */
+.ints{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.int{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#b9b0a5}
+/* cta */
+.final{text-align:center}
+.final h2{font-size:clamp(2.1rem,5.2vw,3.8rem);max-width:19ch;margin:0 auto 16px}
+.final p{color:var(--dim);max-width:44ch;margin:0 auto 26px;font-size:.92rem}
+.form{display:flex;max-width:430px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px}
+.form input{flex:1;background:none;border:0;padding:11px 16px;font-family:'Manrope',sans-serif;font-size:.84rem;outline:none;color:var(--cream)}
+.form button{background:var(--amber);color:#1a1410;border:0;border-radius:99px;padding:0 20px;font-family:'Manrope',sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer}
+.msg{font-size:.68rem;color:var(--dim);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:40px 0 24px}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:26px;padding-bottom:28px}
+footer p{color:var(--dim);font-size:.76rem;margin-top:10px;max-width:28ch}
+footer h4{font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;font-weight:500}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.78rem;color:#b9b0a5}
+footer a:hover{color:var(--cream)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:.6rem;color:#6f665c;letter-spacing:.1em}
+.sheet{position:fixed;inset:0;background:var(--night);z-index:70;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Sora',sans-serif;font-size:1.7rem;padding:14px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:22px;right:24px;background:none;border:0;color:var(--cream);font-size:1.5rem;cursor:pointer}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,160%);background:var(--amber);color:#1a1410;border-radius:99px;padding:13px 22px;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev{opacity:0;transform:translateY(22px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .day .in{grid-template-columns:1fr}
+  .scenes{grid-template-columns:1fr}
+  .priv .in{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .pcard{display:none}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.6rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="dot"></span>HAVEN</a>
+    <nav class="links"><a href="#devices">Devices</a><a href="#day">A day at home</a><a href="#scenes">Scenes</a><a href="#privacy">Privacy</a></nav>
+    <div class="navr"><a href="#" class="hide" style="font-size:.66rem;letter-spacing:.1em;color:#c9c0b6">Starter kits</a><a href="#devices" class="buy">Shop</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#devices">Devices</a><a href="#day">A day at home</a><a href="#scenes">Scenes</a><a href="#privacy">Privacy</a>
+</nav>
+
+<section class="hero">
+  <div class="bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=80" alt=""></div>
+  <div class="wrap in">
+    <div class="tag">Works offline · No account · Local only</div>
+    <h1>A smart home<br>that minds <em>its own<br>business.</em></h1>
+    <p>Haven runs on your own network. No cloud required, no data leaving the house, no app that wants your email before it will turn on a lamp.</p>
+    <div class="cta"><a href="#devices" class="btn">Shop devices →</a><a href="#day" class="btn o">See a day at home</a></div>
+    <div class="meta">
+      <div><b>0</b>Accounts required</div>
+      <div><b>&lt;40ms</b>Local response</div>
+      <div><b>7 yrs</b>Firmware support</div>
+    </div>
+  </div>
+  <div class="pin p1" data-p="p1"></div>
+  <div class="pcard" style="top:calc(34% + 34px);left:18%"><b>Haven Bulb</b><span>Warm 2200K, 6 W, dims to 1%</span></div>
+  <div class="pin p2" data-p="p2"></div>
+  <div class="pcard" style="top:calc(44% + 34px);right:26%"><b>Haven Sense</b><span>Presence + climate, on-device only</span></div>
+  <div class="pin p3" data-p="p3"></div>
+  <div class="pcard" style="top:calc(56% + 34px);right:8%"><b>Haven Hub</b><span>Runs the whole house locally</span></div>
+</section>
+
+<div class="strip">
+  <div><b>Local first</b><small>Your house keeps working if the internet does not.</small></div>
+  <div><b>No subscription</b><small>Buy the device, own the feature.</small></div>
+  <div><b>Open protocol</b><small>Matter, Thread and HomeKit out of the box.</small></div>
+  <div><b>Repairable</b><small>Batteries and modules sold at cost.</small></div>
+</div>
+
+<section id="devices">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">The range</div><h2 style="margin-top:12px">Five devices.<br>One quiet system.</h2></div><p>Start with a hub and a bulb. Add what you actually need, not what a bundle tells you to need.</p></div>
+    <div class="grid">
+      <article class="dev rev"><div class="ph"><span class="live"><i></i>Online</span><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80" alt="Haven Bulb" loading="lazy"></div><div class="b"><h3>Haven Bulb</h3><div class="sub">E27 · 2200–4000K · 6 W</div><div class="row"><span class="pr">€29</span><button class="add" data-n="Haven Bulb">Add</button></div></div></article>
+      <article class="dev rev"><div class="ph"><span class="live"><i></i>Online</span><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=700&q=80" alt="Haven Hub" loading="lazy"></div><div class="b"><h3>Haven Hub</h3><div class="sub">Thread border router · local</div><div class="row"><span class="pr">€89</span><button class="add" data-n="Haven Hub">Add</button></div></div></article>
+      <article class="dev rev"><div class="ph"><span class="live"><i></i>Online</span><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=80" alt="Haven Sense sensor" loading="lazy"></div><div class="b"><h3>Haven Sense</h3><div class="sub">Presence, light, humidity</div><div class="row"><span class="pr">€49</span><button class="add" data-n="Haven Sense">Add</button></div></div></article>
+      <article class="dev rev"><div class="ph"><span class="live"><i></i>Online</span><img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=700&q=80" alt="Haven Dial thermostat" loading="lazy"></div><div class="b"><h3>Haven Dial</h3><div class="sub">Radiator thermostat · e-ink</div><div class="row"><span class="pr">€69</span><button class="add" data-n="Haven Dial">Add</button></div></div></article>
+      <article class="dev rev"><div class="ph"><span class="live" style="color:var(--dim)"><i style="background:var(--dim)"></i>Offline ready</span><img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80" alt="Haven Plug" loading="lazy"></div><div class="b"><h3>Haven Plug</h3><div class="sub">Metered socket · 16 A</div><div class="row"><span class="pr">€25</span><button class="add" data-n="Haven Plug">Add</button></div></div></article>
+      <article class="dev rev"><div class="ph"><span class="live"><i></i>Online</span><img src="https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?auto=format&fit=crop&w=700&q=80" alt="Haven starter kit" loading="lazy"></div><div class="b"><h3>Starter Kit</h3><div class="sub">Hub + 2 bulbs + Sense</div><div class="row"><span class="pr">€149</span><button class="add" data-n="Starter Kit">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="day" id="day">
+  <div class="wrap in">
+    <div class="rev"><div class="tag">A day at home</div><h2>It learns the rhythm,<br>not your data.</h2><p>Haven watches the house, not you. Everything below happens locally, on a hub the size of a coffee cup, with no internet connection needed.</p>
+      <div class="ints"><span class="int">Matter</span><span class="int">Thread</span><span class="int">HomeKit</span><span class="int">Alexa</span></div>
+    </div>
+    <div class="times rev" id="times">
+      <div class="t on"><div class="hr">06:40</div><h3>Wake, gently</h3><p>The bedroom bulb comes up over 20 minutes to 2700K. The heating moves half a degree before your alarm, not after.</p></div>
+      <div class="t"><div class="hr">08:15</div><h3>House empties</h3><p>Presence drops to zero. Lights off, radiators down, the plug under the desk cuts standby draw.</p></div>
+      <div class="t"><div class="hr">17:50</div><h3>Coming home</h3><p>Hall light at 40%, kitchen at 3000K. No app opened, no geofence sent to a server.</p></div>
+      <div class="t"><div class="hr">22:30</div><h3>Wind down</h3><p>Everything but the bedside drops to 1%. The hub goes quiet — no overnight polling, no cloud chatter.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="scenes">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">Scenes</div><h2 style="margin-top:12px">Three rooms,<br>three moods.</h2></div><p>Scenes are stored on the hub. They keep working when the wifi does not.</p></div>
+    <div class="scenes">
+      <div class="scene rev" data-s="Morning"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80" alt="Bedroom in morning light" loading="lazy"><div class="c"><small>Scene 01 · 06:40</small><h3>Morning</h3><p>Warm light, heated floor, quiet radio.</p></div></div>
+      <div class="scene rev" data-s="Focus"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=700&q=80" alt="Living room set for focus" loading="lazy"><div class="c"><small>Scene 02 · 09:00</small><h3>Focus</h3><p>Desk lamp at 4000K, notifications muted, heating steady.</p></div></div>
+      <div class="scene rev" data-s="Evening"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80" alt="Living room in the evening" loading="lazy"><div class="c"><small>Scene 03 · 20:00</small><h3>Evening</h3><p>2200K everywhere, blinds closed, everything dimmed to 30%.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="priv" id="privacy">
+  <div class="wrap in">
+    <div class="rev">
+      <div class="tag">Privacy, concretely</div>
+      <h2 style="margin-top:12px">No account.<br>No cloud. No telemetry.</h2>
+      <p>We cannot leak what we never collect. The hub has no analytics library, the app has no login, and the devices talk to each other over Thread — not to us.</p>
+      <ul class="plist">
+        <li><span class="ok">✓</span>Setup takes four minutes and no email address.</li>
+        <li><span class="ok">✓</span>Firmware updates are opt-in, signed, and can be done offline by USB.</li>
+        <li><span class="ok">✓</span>Remote access is off by default and requires your own VPN.</li>
+        <li><span class="ok">✓</span>Independent security audit published every year since 2022.</li>
+      </ul>
+    </div>
+    <div class="rev">
+      <div class="quote">“The most private smart home device we have tested is also one of the fastest to respond.”<small>— Hardware review, 2026</small></div>
+      <div style="margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80" alt="Haven Hub on a shelf" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;opacity:.85"></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev">
+    <div class="tag">Ships in 48 hours</div>
+    <h2 style="margin-top:12px">Start with a hub.<br>Grow into a home.</h2>
+    <p>Starter kit €149. No subscription, no account, no cloud bill in year three.</p>
+    <div class="cta" style="justify-content:center"><a href="#devices" class="btn">Shop the starter kit →</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem"><span class="dot"></span>HAVEN</div><p>Local-first smart home from Eindhoven. Built so the house works without us.</p></div>
+      <div><h4>Devices</h4><ul><li><a href="#devices">Bulb</a></li><li><a href="#devices">Hub</a></li><li><a href="#devices">Sense</a></li><li><a href="#devices">Dial</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#day">A day at home</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#">Security audits</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Setup guide</a></li><li><a href="#">Repairs</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Haven Systems B.V.</span><span>Eindhoven · Local by design</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  // hotspot pins
+  document.querySelectorAll('.pin').forEach(p => p.addEventListener('click', () => {
+    const wasOn = p.classList.contains('on');
+    document.querySelectorAll('.pin').forEach(x => x.classList.remove('on'));
+    if (!wasOn) p.classList.add('on');
+  }));
+
+  // toast
+  const toast = document.getElementById('toast'); let t;
+  function flash(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1900); }
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => flash(b.dataset.n + ' added to bag')));
+  document.querySelectorAll('.scene').forEach(s2 => s2.addEventListener('click', () => flash(s2.dataset.s + ' scene activated')));
+
+  // timeline active state on scroll
+  const ts = document.querySelectorAll('#times .t');
+  const ioT = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      ts.forEach(x => x.classList.remove('on'));
+      e.target.classList.add('on');
+    }
+  }), {threshold:.6});
+  ts.forEach(x => ioT.observe(x));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev').forEach(x => io.observe(x));
+})();
+</script>
+</body>
+</html>

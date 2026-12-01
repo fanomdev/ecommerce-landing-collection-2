@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VØID SUPPLY — Drop 014: Concrete Bloom</title>
+<meta name="description" content="VØID SUPPLY. Limited streetwear drops, heavyweight cotton, built to be worn out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Epilogue:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0a0a0a;--coal:#141414;--volt:#d8ff3e;--flame:#ff3b1f;--bone:#f2f0ea;--grey:#8c8c86;--line:#2a2a2a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--bone);font-family:'Epilogue',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.display{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:-.02em}
+.mono{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}
+/* ticker */
+.ticker{background:var(--volt);color:var(--black);padding:9px 0;overflow:hidden;position:relative;z-index:60;border-bottom:2px solid var(--black)}
+.ticker .track{display:flex;width:max-content;animation:tick 26s linear infinite;gap:0}
+.ticker span{font-family:'Space Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.ticker span::after{content:"✦";font-size:.7rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* nav */
+header{position:sticky;top:0;z-index:55;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,40px);gap:20px}
+.logo{font-family:'Anton',sans-serif;font-size:1.55rem;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.logo i{width:11px;height:11px;background:var(--volt);display:block;transform:rotate(45deg)}
+.links{display:flex;gap:30px}
+.links a{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:4px 0}
+.links a::before{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--volt);transition:width .25s}
+.links a:hover::before{width:100%}
+.nav-right{display:flex;gap:12px;align-items:center}
+.pill{border:1px solid var(--bone);padding:9px 16px;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;transition:.2s;cursor:pointer;background:none;color:var(--bone)}
+.pill:hover{background:var(--volt);color:var(--black);border-color:var(--volt)}
+.pill.solid{background:var(--volt);color:var(--black);border-color:var(--volt)}
+.pill.solid:hover{background:var(--bone);border-color:var(--bone)}
+.burger{display:none;background:none;border:1px solid var(--line);width:40px;height:36px;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.burger span{width:18px;height:2px;background:var(--bone);transition:.3s}
+.burger.x span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+.burger.x span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+/* hero */
+.hero{position:relative;padding:clamp(30px,5vw,60px) clamp(16px,4vw,40px) 0;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 60% at 78% 30%,rgba(216,255,62,.14),transparent 70%),radial-gradient(40% 50% at 12% 80%,rgba(255,59,31,.12),transparent 70%)}
+.hero-inner{position:relative;z-index:1;max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,50px);align-items:center;min-height:min(78vh,760px)}
+h1.display{font-size:clamp(4rem,12.5vw,11.5rem);letter-spacing:-.035em;position:relative}
+h1.display .out{-webkit-text-stroke:2px var(--bone);color:transparent}
+h1.display em{font-style:normal;color:var(--volt)}
+.stack{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:7px 12px;margin-bottom:22px}
+.eyebrow b{color:var(--volt)}
+.hero p{max-width:40ch;color:#b9b9b2;margin:24px 0 30px;font-size:.96rem;line-height:1.7}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-big{background:var(--volt);color:var(--black);font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;padding:17px 32px;border:2px solid var(--volt);transition:.25s;display:inline-flex;align-items:center;gap:12px;cursor:pointer}
+.btn-big:hover{background:transparent;color:var(--volt);transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--volt)}
+.btn-line{background:none;border:2px solid var(--bone);color:var(--bone);font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;padding:17px 32px;transition:.25s;cursor:pointer}
+.btn-line:hover{background:var(--bone);color:var(--black)}
+.hero-img{position:relative;aspect-ratio:4/5;overflow:hidden;border:2px solid var(--bone)}
+.hero-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .6s,transform 1.2s}
+.hero-img:hover img{filter:grayscale(0);transform:scale(1.04)}
+.sticker{position:absolute;top:-18px;right:-14px;width:104px;height:104px;background:var(--flame);color:var(--black);border-radius:50%;display:grid;place-items:center;text-align:center;font-family:'Anton',sans-serif;font-size:.86rem;line-height:.95;text-transform:uppercase;transform:rotate(12deg);z-index:3;animation:wob 6s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-6deg) scale(1.04)}}
+.corner{position:absolute;bottom:-1px;right:-1px;background:var(--black);border-top:2px solid var(--bone);border-left:2px solid var(--bone);padding:10px 14px;z-index:2}
+/* countdown */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(30px,5vw,54px)}
+.count div{background:var(--black);padding:18px 10px;text-align:center}
+.count b{font-family:'Anton',sans-serif;font-size:clamp(1.7rem,4vw,2.6rem);display:block;line-height:1}
+.count small{font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+/* marquee title */
+.band{border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0;background:var(--coal)}
+.band .track{display:flex;width:max-content;animation:tick 40s linear infinite}
+.band span{font-family:'Anton',sans-serif;font-size:clamp(2.4rem,7vw,5.2rem);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px #3a3a3a;padding:0 22px;white-space:nowrap}
+/* products */
+section{padding:clamp(50px,7vw,90px) clamp(16px,4vw,40px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px;max-width:1500px;margin-inline:auto}
+.sec-head h2{font-size:clamp(2rem,5vw,3.6rem)}
+.sec-head p{color:var(--grey);font-size:.86rem;max-width:32ch;font-family:'Space Mono',monospace;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);max-width:1500px;margin:0 auto}
+.card{background:var(--black);padding:0;position:relative;cursor:pointer;transition:.3s}
+.card:hover{background:#111}
+.card .im{position:relative;aspect-ratio:1/1.1;overflow:hidden;border-bottom:1px solid var(--line)}
+.card .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:.6s}
+.card:hover .im img{filter:grayscale(0) contrast(1.1);transform:scale(1.05)}
+.card .flag{position:absolute;top:10px;left:10px;background:var(--flame);color:var(--black);font-family:'Space Mono',monospace;font-size:.55rem;font-weight:700;letter-spacing:.12em;padding:4px 7px;text-transform:uppercase}
+.card .flag.volt{background:var(--volt)}
+.card .info{padding:14px 16px 18px}
+.card h3{font-family:'Anton',sans-serif;font-size:1.02rem;letter-spacing:.03em;text-transform:uppercase}
+.card .cat{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--grey);letter-spacing:.14em;text-transform:uppercase;margin:4px 0 12px}
+.card .row{display:flex;justify-content:space-between;align-items:center}
+.card .pr{font-family:'Space Mono',monospace;font-size:.8rem;color:var(--volt)}
+.card .add{width:28px;height:28px;border:1px solid var(--line);background:none;color:var(--bone);font-size:1rem;cursor:pointer;line-height:1;transition:.2s}
+.card:hover .add{border-color:var(--volt);color:var(--volt)}
+.card .add:hover{background:var(--volt);color:var(--black)}
+/* split lookbook */
+.look{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);max-width:1500px;margin:0 auto}
+.look .pic{position:relative;min-height:420px;overflow:hidden}
+.look .pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:contrast(1.05)}
+.look .txt{background:var(--coal);padding:clamp(26px,4vw,54px);display:flex;flex-direction:column;justify-content:center}
+.look h2{font-size:clamp(2.2rem,5.4vw,4.4rem);margin-bottom:18px}
+.look h2 span{color:var(--volt)}
+.look p{color:#b9b9b2;font-size:.92rem;line-height:1.8;max-width:42ch}
+.look ul{list-style:none;margin:26px 0 30px;border-top:1px solid var(--line)}
+.look li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#c9c9c2}
+.look li b{color:var(--volt)}
+/* manifesto */
+.man{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line);max-width:1500px;margin:0 auto}
+.man div{background:var(--black);padding:clamp(24px,3.4vw,40px);transition:.3s}
+.man div:hover{background:var(--coal)}
+.man .n{font-family:'Space Mono',monospace;color:var(--flame);font-size:.72rem;letter-spacing:.2em}
+.man h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.34rem;margin:14px 0 10px;letter-spacing:.02em}
+.man p{color:var(--grey);font-size:.84rem;line-height:1.75}
+/* newsletter */
+.news{background:var(--volt);color:var(--black);padding:clamp(44px,6vw,72px) clamp(16px,4vw,40px);border-top:2px solid var(--black)}
+.news .in{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.news h2{font-size:clamp(2.4rem,6vw,4.6rem);line-height:.9}
+.news .f{display:flex;border:2px solid var(--black);background:var(--bone)}
+.news input{flex:1;border:0;background:none;padding:16px;font-family:'Space Mono',monospace;font-size:.8rem;outline:none;color:var(--black)}
+.news button{background:var(--black);color:var(--volt);border:0;padding:0 22px;font-family:'Anton',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-size:.9rem}
+.news button:hover{background:var(--flame);color:var(--black)}
+.news small{display:block;margin-top:10px;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em}
+footer{padding:40px clamp(16px,4vw,40px);border-top:1px solid var(--line)}
+footer .in{max-width:1500px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .f-logo{font-family:'Anton',sans-serif;font-size:2.6rem;letter-spacing:-.01em}
+footer .cols{display:flex;gap:40px;flex-wrap:wrap}
+footer h4{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--volt);margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.76rem;color:var(--grey)}
+footer a:hover{color:var(--bone)}
+footer .base{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'Space Mono',monospace;font-size:.58rem;color:#5c5c57;letter-spacing:.1em;text-transform:uppercase}
+/* mobile menu */
+.mnav{position:fixed;inset:0;background:var(--black);z-index:70;padding:90px 24px 30px;display:flex;flex-direction:column;gap:0;transform:translateX(100%);transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.mnav.open{transform:none}
+.mnav a{font-family:'Anton',sans-serif;font-size:2.4rem;text-transform:uppercase;padding:14px 0;border-bottom:1px solid var(--line)}
+.mnav a:hover{color:var(--volt);padding-left:10px}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--volt);color:var(--black);font-family:'Space Mono',monospace;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:14px 18px;border:2px solid var(--black);z-index:100;transform:translateY(160%);transition:.4s}
+.toast.show{transform:none}
+@media(max-width:1024px){
+  .links,.nav-right .pill.ghost{display:none}
+  .burger{display:flex}
+  .hero-inner{grid-template-columns:1fr;gap:32px;min-height:0}
+  .hero-img{max-width:440px;order:-1;aspect-ratio:1/1}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .look{grid-template-columns:1fr}
+  .man{grid-template-columns:1fr}
+  .news .in{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .count b{font-size:1.5rem}
+  .sticker{width:80px;height:80px;font-size:.66rem}
+  .look .pic{min-height:320px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>Drop 014 live now</span><span>Free shipping over €150</span><span>Members get 24h early access</span><span>Built in Portugal</span><span>No restocks. Ever.</span>
+  <span>Drop 014 live now</span><span>Free shipping over €150</span><span>Members get 24h early access</span><span>Built in Portugal</span><span>No restocks. Ever.</span>
+</div></div>
+
+<header>
+  <div class="nav">
+    <a href="#" class="logo"><i></i>VØID</a>
+    <nav class="links"><a href="#drop">Drop 014</a><a href="#lookbook">Lookbook</a><a href="#manifesto">Manifesto</a><a href="#list">The List</a></nav>
+    <div class="nav-right">
+      <button class="pill ghost" type="button" id="searchBtn">Search</button>
+      <button class="pill solid" type="button" id="bagBtn">Bag (0)</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" aria-hidden="true">
+  <a href="#drop">Drop 014</a><a href="#lookbook">Lookbook</a><a href="#manifesto">Manifesto</a><a href="#list">The List</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="stack">
+      <div class="eyebrow mono"><b>●</b> Drop 014 / Concrete Bloom</div>
+      <h1 class="display">Wear it<br><span class="out">until it</span><br><em>dies.</em></h1>
+      <p>Heavyweight 480gsm cotton, boxy cuts, zero restocks. Fourteen pieces made in a Porto factory we visit twice a year — then never again.</p>
+      <div class="hero-cta">
+        <button class="btn-big" type="button" data-scroll="#drop">Shop the drop →</button>
+        <a href="#lookbook" class="btn-line">Lookbook</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="sticker">Limited<br>to 400</div>
+      <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1000&q=80" alt="Streetwear model wearing an oversized hoodie" width="1000" height="1250">
+      <div class="corner mono">Look 01 / 14</div>
+    </div>
+  </div>
+  <div class="count" id="drop">
+    <div><b id="d">02</b><small>Days</small></div>
+    <div><b id="h">11</b><small>Hours</small></div>
+    <div><b id="m">42</b><small>Minutes</small></div>
+    <div><b id="s">08</b><small>Seconds</small></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="track">
+  <span>Concrete Bloom</span><span>Concrete Bloom</span><span>Concrete Bloom</span><span>Concrete Bloom</span>
+</div></div>
+
+<section id="drop">
+  <div class="sec-head">
+    <div><div class="mono" style="color:var(--flame);margin-bottom:10px">14 pieces / 400 units each</div><h2 class="display">The drop</h2></div>
+    <p>Sizes run true to the measurements. When it's gone, it's gone — we don't re-cut a drop.</p>
+  </div>
+  <div class="grid" id="grid">
+    <article class="card reveal" data-name="Void Hoodie" data-price="€120">
+      <div class="im"><span class="flag">Low stock</span><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80" alt="Oversized black hoodie" loading="lazy"></div>
+      <div class="info"><h3>Void Hoodie</h3><div class="cat">480gsm · washed black</div><div class="row"><span class="pr">€120</span><button class="add" aria-label="Add Void Hoodie">+</button></div></div>
+    </article>
+    <article class="card reveal" data-name="Brutal Tee" data-price="€55">
+      <div class="im"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Heavyweight white t-shirt" loading="lazy"></div>
+      <div class="info"><h3>Brutal Tee</h3><div class="cat">Boxy · bone white</div><div class="row"><span class="pr">€55</span><button class="add" aria-label="Add Brutal Tee">+</button></div></div>
+    </article>
+    <article class="card reveal" data-name="Static Cargo" data-price="€145">
+      <div class="im"><span class="flag volt">New</span><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80" alt="Cargo trousers and sneakers" loading="lazy"></div>
+      <div class="info"><h3>Static Cargo</h3><div class="cat">Ripstop · washed charcoal</div><div class="row"><span class="pr">€145</span><button class="add" aria-label="Add Static Cargo">+</button></div></div>
+    </article>
+    <article class="card reveal" data-name="Concrete Cap" data-price="€40">
+      <div class="im"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Cap and sneaker flatlay" loading="lazy"></div>
+      <div class="info"><h3>Concrete Cap</h3><div class="cat">6-panel · unpicked stitch</div><div class="row"><span class="pr">€40</span><button class="add" aria-label="Add Concrete Cap">+</button></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="lookbook" style="padding-top:0">
+  <div class="look reveal">
+    <div class="pic"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1100&q=80" alt="Rack of streetwear samples in the studio" loading="lazy"></div>
+    <div class="txt">
+      <div class="mono" style="color:var(--volt);margin-bottom:14px">Lookbook / 014</div>
+      <h2 class="display">Shot on<br><span>35mm.</span></h2>
+      <p>No studio lights, no retouching. Concrete Bloom was photographed over two days in a disused car park in Marseille, on the people who actually wear the clothes.</p>
+      <ul>
+        <li><span>Pieces</span><b>14</b></li>
+        <li><span>Units each</span><b>400</b></li>
+        <li><span>Factory</span><b>Porto, PT</b></li>
+        <li><span>Restock</span><b>Never</b></li>
+      </ul>
+      <button class="btn-line" type="button" id="lookBtn" style="align-self:flex-start">View full lookbook</button>
+    </div>
+  </div>
+</section>
+
+<section id="manifesto" style="padding-top:0">
+  <div class="man">
+    <div><div class="n">01 /</div><h3>Small runs</h3><p>Four hundred units. That's the whole run. Small enough that we can inspect every seam, big enough that the price stays sane.</p></div>
+    <div><div class="n">02 /</div><h3>No seasons</h3><p>We drop when the work is done, not when the calendar says so. Usually four times a year, sometimes less.</p></div>
+    <div><div class="n">03 /</div><h3>Wear it out</h3><p>Everything is built to fade, shrink and soften. If a piece still looks new after a year, we made it wrong.</p></div>
+  </div>
+</section>
+
+<section class="news" id="list">
+  <div class="in">
+    <div><div class="mono" style="margin-bottom:12px">The List / 24h head start</div><h2 class="display">Get in<br>before it's out.</h2></div>
+    <div>
+      <form class="f" id="form"><input type="email" id="em" placeholder="you@email.com" aria-label="Email" required><button type="submit">Join</button></form>
+      <small id="fmsg">One email per drop. Nothing else, ever.</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <div><div class="f-logo">VØID</div><div class="mono" style="color:var(--grey);margin-top:6px">Est. 2019 · Porto / Berlin</div></div>
+    <div class="cols">
+      <div><h4>Shop</h4><ul><li><a href="#drop">Drop 014</a></li><li><a href="#drop">Archive</a></li><li><a href="#drop">Sizing</a></li></ul></div>
+      <div><h4>Info</h4><ul><li><a href="#manifesto">Manifesto</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div>
+      <div><h4>Social</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Discord</a></li></ul></div>
+    </div>
+  </div>
+  <div class="in"><div class="base"><span>&copy; 2026 VØID Supply</span><span>Built to be worn out.</span></div></div>
+</footer>
+
+<div class="toast" id="toast">Added</div>
+
+<script>
+(function(){
+  'use strict';
+  // countdown to a fixed upcoming drop close
+  const target = new Date(); target.setDate(target.getDate()+2); target.setHours(target.getHours()+11);
+  const pad = n => String(n).padStart(2,'0');
+  const el = {d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+  function tickClock(){
+    let diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff/864e5); diff -= d*864e5;
+    const h = Math.floor(diff/36e5); diff -= h*36e5;
+    const m = Math.floor(diff/6e4); diff -= m*6e4;
+    const s = Math.floor(diff/1e3);
+    el.d.textContent = pad(d); el.h.textContent = pad(h); el.m.textContent = pad(m); el.s.textContent = pad(s);
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  // mobile nav
+  const burger = document.getElementById('burger'), mnav = document.getElementById('mnav');
+  const toggle = (open) => {
+    mnav.classList.toggle('open', open); burger.classList.toggle('x', open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => toggle(!mnav.classList.contains('open')));
+  mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  // bag + toast
+  const toast = document.getElementById('toast'), bagBtn = document.getElementById('bagBtn');
+  let bag = 0, t;
+  function flash(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(t); t = setTimeout(()=>toast.classList.remove('show'),1800); }
+  document.querySelectorAll('.add').forEach(btn => btn.addEventListener('click', e => {
+    e.stopPropagation();
+    bag++; bagBtn.textContent = 'Bag (' + bag + ')';
+    flash('Added — ' + btn.closest('.card').dataset.name);
+  }));
+  bagBtn.addEventListener('click', () => flash(bag ? 'Bag: ' + bag + ' item(s)' : 'Your bag is empty'));
+
+  // scroll cta
+  document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {
+    document.querySelector(b.dataset.scroll).scrollIntoView({behavior:'smooth'});
+  }));
+
+  // reveal
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+  }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(n => obs.observe(n));
+
+  // form
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), msg = document.getElementById('fmsg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    msg.textContent = ok ? 'You are on The List. Watch your inbox.' : 'That email does not look right.';
+    if (ok) e.target.reset();
+  });
+
+  document.getElementById('lookBtn').addEventListener('click', () => flash('Lookbook opens with Drop 014'));
+  document.getElementById('searchBtn').addEventListener('click', () => flash('Search: type to filter the drop'));
+  document.getElementById('searchBtn').addEventListener('dblclick', () => flash('Try "hoodie" or "cargo"'));
+})();
+</script>
+</body>
+</html>

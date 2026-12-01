@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BENCHMARK — PC Parts, Specified Honestly</title>
+<meta name="description" content="BENCHMARK sells PC components with published test data. GPUs, CPUs, cooling and cases — every number measured in our own lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef1f5;--white:#fbfcfe;--blue:#12467a;--blue-lt:#2f7fc1;--ink:#0e141b;--ink2:#374a5c;--dim:#6b7f92;--line:#c8d3de;--accent:#e2622a;--ok:#1f8a5b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;background-image:linear-gradient(rgba(18,70,122,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(18,70,122,.055) 1px,transparent 1px);background-size:26px 26px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.025em}
+h1{font-weight:500}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3.4vw,36px)}
+/* ruler top */
+.ruler{height:22px;background:var(--white);border-bottom:1px solid var(--line);overflow:hidden;position:relative}
+.ruler::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--ink2) 0 1px,transparent 1px 20px);background-size:auto 8px;background-position:bottom;background-repeat:repeat-x;opacity:.45}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(251,252,254,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.02rem;letter-spacing:-.01em}
+.logo .box{width:26px;height:26px;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;background:var(--blue);color:#fff}
+.links{display:flex;gap:26px}
+.links a{font-size:.76rem;font-weight:500;color:var(--ink2);padding:5px 0;border-bottom:2px solid transparent;transition:.2s}
+.links a:hover{border-color:var(--blue);color:var(--ink)}
+.navr{display:flex;align-items:center;gap:12px}
+.search{border:1px solid var(--line);background:var(--white);padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--ink2);display:flex;align-items:center;gap:8px;cursor:pointer;min-width:170px}
+.search kbd{border:1px solid var(--line);padding:1px 5px;font-size:.58rem;margin-left:auto;border-radius:2px}
+.cart{border:1.5px solid var(--ink);padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:500;background:var(--ink);color:var(--white);cursor:pointer;transition:.2s}
+.cart:hover{background:var(--blue)}
+.burger{display:none;width:34px;height:30px;border:1px solid var(--line);background:none;position:relative;cursor:pointer}
+.burger i{position:absolute;left:8px;width:16px;height:1.5px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:11px}.burger i:last-child{top:17px}
+/* hero */
+.hero{padding:clamp(34px,5vw,64px) 0 clamp(28px,4vw,46px)}
+.hero .in{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(22px,4vw,56px);align-items:center}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--white);padding:5px 10px;margin-bottom:22px}
+.hero .eyebrow b{width:6px;height:6px;background:var(--ok);border-radius:50%}
+.hero h1{font-size:clamp(2.4rem,6vw,4.9rem);letter-spacing:-.035em}
+.hero h1 em{font-style:normal;font-family:'JetBrains Mono',monospace;font-weight:300;color:var(--blue);font-size:.92em}
+.hero p{max-width:42ch;color:var(--ink2);margin:20px 0 26px;font-size:.96rem}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--blue);color:#fff;padding:14px 24px;font-size:.72rem;font-weight:600;letter-spacing:.02em;border:1.5px solid var(--blue);transition:.2s;display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.o{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn.o:hover{background:var(--paper);border-color:var(--ink)}
+/* diagram */
+.diagram{position:relative;background:var(--white);border:1px solid var(--line);padding:18px;box-shadow:8px 8px 0 rgba(18,70,122,.08)}
+.diagram img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
+.diagram .corner{position:absolute;width:14px;height:14px;border:1.5px solid var(--blue)}
+.c-tl{top:6px;left:6px;border-right:0;border-bottom:0}
+.c-tr{top:6px;right:6px;border-left:0;border-bottom:0}
+.c-bl{bottom:6px;left:6px;border-right:0;border-top:0}
+.c-br{bottom:6px;right:6px;border-left:0;border-top:0}
+.diagram .lab{position:absolute;background:var(--white);border:1px solid var(--line);padding:3px 7px;font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.06em}
+.l1{top:26%;left:-14px;color:var(--blue)}
+.l2{bottom:20%;right:-10px;color:var(--accent)}
+.diagram .cap{margin-top:12px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--dim);letter-spacing:.06em;border-top:1px dashed var(--line);padding-top:9px}
+/* stat bar */
+.statbar{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--white);margin-top:26px}
+.statbar div{padding:16px 18px;border-right:1px solid var(--line)}
+.statbar div:last-child{border-right:0}
+.statbar b{font-family:'JetBrains Mono',monospace;font-size:1.3rem;display:block;line-height:1.1;font-weight:500}
+.statbar small{font-size:.62rem;color:var(--dim);letter-spacing:.02em}
+/* sections */
+section{padding:clamp(48px,6vw,80px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.head h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.head .meta{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--dim);letter-spacing:.06em}
+/* product table-ish cards */
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.part{background:var(--white);border:1px solid var(--line);transition:.25s;display:flex;flex-direction:column}
+.part:hover{border-color:var(--blue);box-shadow:6px 6px 0 rgba(18,70,122,.1)}
+.part .ph{position:relative;aspect-ratio:16/11;overflow:hidden;border-bottom:1px solid var(--line)}
+.part .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.part:hover .ph img{transform:scale(1.04)}
+.part .sku{position:absolute;top:8px;left:8px;background:var(--ink);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.52rem;padding:3px 7px;letter-spacing:.08em}
+.part .b{padding:16px;flex:1;display:flex;flex-direction:column}
+.part h3{font-size:1rem;letter-spacing:-.01em}
+.part .sub{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:var(--dim);margin:4px 0 12px;letter-spacing:.05em;text-transform:uppercase}
+.spec{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-family:'JetBrains Mono',monospace;font-size:.62rem;border-top:1px dashed var(--line);padding-top:10px;margin-bottom:12px}
+.spec dt{color:var(--dim)}
+.spec dd{margin:0;color:var(--ink);text-align:right}
+.part .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.part .price{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:.94rem}
+.part .add{border:1px solid var(--ink);background:none;font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.08em;padding:7px 10px;cursor:pointer;transition:.2s;text-transform:uppercase}
+.part .add:hover{background:var(--ink);color:#fff}
+.stock{font-family:'JetBrains Mono',monospace;font-size:.54rem;color:var(--ok);letter-spacing:.06em}
+.stock.low{color:var(--accent)}
+/* comparison */
+.compare{background:var(--white);border:1px solid var(--line);padding:clamp(18px,3vw,30px)}
+.compare h3{font-size:1.15rem;margin-bottom:4px}
+.compare .hint{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--dim);margin-bottom:16px;letter-spacing:.04em}
+.bars{display:grid;gap:14px}
+.bar .top{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.66rem;margin-bottom:5px}
+.bar .top b{color:var(--blue)}
+.track{height:12px;background:repeating-linear-gradient(90deg,#dfe6ee 0 2px,#eef1f5 2px 6px);position:relative;border:1px solid var(--line)}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--blue);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.fill.alt{background:var(--accent)}
+.fill.g{background:var(--ok)}
+.legend{display:flex;gap:16px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:.56rem;color:var(--dim);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+/* bench split */
+.bench{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,40px);align-items:start}
+.bench .notecard{background:var(--white);border-left:3px solid var(--accent);padding:18px 20px;margin-bottom:16px}
+.bench .notecard .mono{color:var(--accent);margin-bottom:6px;display:block}
+.bench .notecard p{font-size:.84rem;color:var(--ink2)}
+.bench .pic{border:1px solid var(--line);background:var(--white);padding:10px}
+.bench .pic img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.15)}
+.bench .pic .cap{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:var(--dim);padding-top:8px;display:flex;justify-content:space-between}
+/* quote */
+.pull{background:var(--blue);color:#fff;padding:clamp(26px,4vw,40px);margin-top:20px}
+.pull blockquote{font-size:1.05rem;line-height:1.5;font-weight:300;max-width:60ch}
+.pull cite{display:block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.08em;font-style:normal;color:#a8c6e2}
+/* build cta */
+.ctaband{background:var(--white);border:1px solid var(--line);padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+.ctaband h2{font-size:clamp(1.5rem,3vw,2rem)}
+.ctaband p{font-size:.86rem;color:var(--ink2);margin-top:8px}
+.form{display:flex;border:1px solid var(--line)}
+.form input{flex:1;border:0;background:var(--paper);padding:13px 14px;font-family:'JetBrains Mono',monospace;font-size:.72rem;outline:none}
+.form button{background:var(--ink);color:#fff;border:0;padding:0 20px;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.08em;cursor:pointer;text-transform:uppercase}
+.msg{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--dim);margin-top:8px}
+/* footer */
+footer{border-top:2px solid var(--ink);background:var(--white);padding:34px 0 22px;margin-top:20px}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:26px;padding-bottom:24px}
+footer p{font-size:.76rem;color:var(--dim);margin-top:10px;max-width:30ch}
+footer h4{font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.76rem;color:var(--ink2)}
+footer a:hover{color:var(--blue)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-family:'JetBrains Mono',monospace;font-size:.56rem;color:var(--dim);letter-spacing:.06em}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateX(100%);transition:transform .4s cubic-bezier(.7,0,.2,1);padding:80px 22px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'JetBrains Mono',monospace;font-size:1.1rem;padding:14px 0;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em}
+.sheet .x{position:absolute;top:20px;right:20px;border:1px solid var(--line);background:var(--white);width:34px;height:34px;font-size:1rem;cursor:pointer}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:#fff;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.06em;padding:12px 18px;z-index:100;transition:.35s}
+.toast.show{transform:translate(-50%,0)}
+.rev{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:1040px){
+  .links,.search{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .statbar{grid-template-columns:1fr 1fr}
+  .statbar div:nth-child(2){border-right:0}
+  .parts{grid-template-columns:1fr 1fr}
+  .bench{grid-template-columns:1fr}
+  .ctaband{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .parts{grid-template-columns:1fr}
+  .hero h1{font-size:2.3rem}
+  footer .cols{grid-template-columns:1fr}
+  .statbar b{font-size:1.1rem}
+  .diagram .lab{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ruler" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><span class="box">B</span>BENCHMARK</a>
+    <nav class="links"><a href="#parts">Components</a><a href="#data">Test data</a><a href="#lab">The lab</a><a href="#guides">Guides</a></nav>
+    <div class="navr">
+      <div class="search" id="search">Search parts <kbd>/</kbd></div>
+      <button class="cart" id="cart">CART [0]</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#parts">Components</a><a href="#data">Test data</a><a href="#lab">The lab</a><a href="#guides">Guides</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="in">
+      <div>
+        <div class="eyebrow mono rev"><b></b> All figures measured in-house · Rev. 2026.11</div>
+        <h1 class="rev">Every number<br>we print,<br><em>we measured.</em></h1>
+        <p class="rev">No manufacturer slides, no cherry-picked benchmarks. We buy retail parts, run them for 200 hours, and publish the whole spreadsheet — including the results that made us look bad.</p>
+        <div class="btns rev"><a href="#parts" class="btn">Shop components →</a><a href="#data" class="btn o">Read the test data</a></div>
+      </div>
+      <div class="diagram rev">
+        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=80" alt="Graphics card on a test bench" width="900" height="675">
+        <span class="lab l1">GPU / 42 °C idle</span>
+        <span class="lab l2">VRM / 68 °C load</span>
+        <div class="cap"><span>FIG. 01 — TEST RIG B</span><span>AMB 21.4 °C</span></div>
+      </div>
+    </div>
+    <div class="statbar rev">
+      <div><b>1,240</b><small>Parts tested since 2019</small></div>
+      <div><b>200 h</b><small>Minimum burn-in per part</small></div>
+      <div><b>0</b><small>Sponsored reviews</small></div>
+      <div><b>3 yr</b><small>Warranty on everything</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="parts">
+  <div class="wrap">
+    <div class="head"><div><div class="mono" style="color:var(--blue)">Inventory / in stock</div><h2 style="margin-top:6px">Components</h2></div><div class="meta">6 SKUS · PRICES EX. VAT</div></div>
+    <div class="parts">
+      <article class="part rev">
+        <div class="ph"><span class="sku">GPU-4070-TI</span><img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=700&q=80" alt="Graphics card" loading="lazy"></div>
+        <div class="b"><h3>Vertex RTX 4070 Ti</h3><div class="sub">16 GB GDDR6X</div>
+          <dl class="spec"><dt>Tested TDP</dt><dd>212 W</dd><dt>Load temp</dt><dd>64 °C</dd><dt>Noise</dt><dd>31 dBA</dd></dl>
+          <div class="foot"><div><span class="price">€729</span><br><span class="stock">● In stock</span></div><button class="add" data-n="Vertex RTX 4070 Ti">Add</button></div></div>
+      </article>
+      <article class="part rev">
+        <div class="ph"><span class="sku">CPU-7800X</span><img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=700&q=80" alt="CPU processor" loading="lazy"></div>
+        <div class="b"><h3>Ryzen 7 7800X</h3><div class="sub">8C / 16T · AM5</div>
+          <dl class="spec"><dt>Tested TDP</dt><dd>89 W</dd><dt>All-core</dt><dd>4.9 GHz</dd><dt>CB23 multi</dt><dd>19,240</dd></dl>
+          <div class="foot"><div><span class="price">€339</span><br><span class="stock">● In stock</span></div><button class="add" data-n="Ryzen 7 7800X">Add</button></div></div>
+      </article>
+      <article class="part rev">
+        <div class="ph"><span class="sku">MB-B650-ITX</span><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="Motherboard" loading="lazy"></div>
+        <div class="b"><h3>Nova B650I</h3><div class="sub">Mini-ITX · AM5</div>
+          <dl class="spec"><dt>VRM load</dt><dd>58 °C</dd><dt>M.2 slots</dt><dd>2</dd><dt>USB4</dt><dd>Yes</dd></dl>
+          <div class="foot"><div><span class="price">€229</span><br><span class="stock low">● 4 left</span></div><button class="add" data-n="Nova B650I">Add</button></div></div>
+      </article>
+      <article class="part rev">
+        <div class="ph"><span class="sku">COOL-280-AIO</span><img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=700&q=80" alt="Liquid cooler" loading="lazy"></div>
+        <div class="b"><h3>Halo 280 AIO</h3><div class="sub">280 mm · ARGB</div>
+          <dl class="spec"><dt>Cooling</dt><dd>284 W</dd><dt>Noise</dt><dd>28 dBA</dd><dt>Warranty</dt><dd>6 years</dd></dl>
+          <div class="foot"><div><span class="price">€149</span><br><span class="stock">● In stock</span></div><button class="add" data-n="Halo 280 AIO">Add</button></div></div>
+      </article>
+      <article class="part rev">
+        <div class="ph"><span class="sku">PSU-850-GOLD</span><img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=700&q=80" alt="Power supply" loading="lazy"></div>
+        <div class="b"><h3>Anchor 850W</h3><div class="sub">80+ Gold · ATX 3.1</div>
+          <dl class="spec"><dt>Ripple</dt><dd>18 mV</dd><dt>Efficiency</dt><dd>91.2%</dd><dt>Fan stop</dt><dd>&lt; 40%</dd></dl>
+          <div class="foot"><div><span class="price">€139</span><br><span class="stock">● In stock</span></div><button class="add" data-n="Anchor 850W">Add</button></div></div>
+      </article>
+      <article class="part rev">
+        <div class="ph"><span class="sku">CASE-MESH-01</span><img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=700&q=80" alt="PC case" loading="lazy"></div>
+        <div class="b"><h3>Grid Mesh</h3><div class="sub">Mid-tower · ATX</div>
+          <dl class="spec"><dt>Airflow</dt><dd>94 CFM</dd><dt>GPU length</dt><dd>360 mm</dd><dt>Noise</dt><dd>29 dBA</dd></dl>
+          <div class="foot"><div><span class="price">€109</span><br><span class="stock low">● 7 left</span></div><button class="add" data-n="Grid Mesh">Add</button></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="data" style="padding-top:0">
+  <div class="wrap">
+    <div class="bench">
+      <div class="rev">
+        <div class="head" style="margin-bottom:18px"><div><div class="mono" style="color:var(--blue)">Benchmark set 11</div><h2 style="margin-top:6px">1080p, ultra, 1% lows included</h2></div></div>
+        <div class="compare">
+          <h3>Average FPS — five-game mean</h3>
+          <div class="hint">RIG: 7800X · 32 GB DDR5-6000 · Windows 11 · driver 566.12</div>
+          <div class="bars" id="bars">
+            <div class="bar"><div class="top"><span>Vertex 4070 Ti</span><b>146 fps</b></div><div class="track"><div class="fill" data-w="92"></div></div></div>
+            <div class="bar"><div class="top"><span>Arc B580</span><b>112 fps</b></div><div class="track"><div class="fill alt" data-w="71"></div></div></div>
+            <div class="bar"><div class="top"><span>Radeon 7800 XT</span><b>128 fps</b></div><div class="track"><div class="fill g" data-w="81"></div></div></div>
+          </div>
+          <div class="legend"><span><i style="background:var(--blue)"></i>Vertex</span><span><i style="background:var(--accent)"></i>Arc</span><span><i style="background:var(--ok)"></i>Radeon</span></div>
+        </div>
+        <div class="pull">
+          <blockquote>“The Arc card beat our expectation by 9 fps and lost by 22 in ray-traced titles. We published both numbers, because that is the only useful version of the review.”</blockquote>
+          <cite>— BENCHMARK LAB, TEST NOTE #211</cite>
+        </div>
+      </div>
+      <div class="rev">
+        <div class="notecard"><span class="mono">Method / temperature</span><p>Every card runs 30 minutes of Cyberpunk 2077 before we record anything. Ambient is held at 21 ± 0.5 °C. Case fans are fixed at 40% so the numbers compare.</p></div>
+        <div class="notecard"><span class="mono">Method / noise</span><p>Measured at 50 cm, A-weighted, in a room with a 24 dBA floor. We report the loudest fan curve, not the quietest preset.</p></div>
+        <div class="pic"><img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=700&q=80" alt="Component on the test bench" loading="lazy"><div class="cap"><span>RIG B / OPEN BENCH</span><span>2026-11-14</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lab" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><div class="mono" style="color:var(--blue)">The lab</div><h2 style="margin-top:6px">Why believe us</h2></div><div class="meta">EST. 2019 · ROTTERDAM</div></div>
+    <div class="parts" style="grid-template-columns:repeat(3,1fr)">
+      <div class="rev" style="background:var(--white);border:1px solid var(--line);padding:22px"><div class="mono" style="color:var(--accent)">01 / INDEPENDENCE</div><h3 style="margin:10px 0 8px;font-size:1rem">We buy retail</h3><p style="font-size:.82rem;color:var(--ink2)">Every review unit is bought at full price from a normal shop. No vendor samples, no early access, no NDAs.</p></div>
+      <div class="rev" style="background:var(--white);border:1px solid var(--line);padding:22px"><div class="mono" style="color:var(--accent)">02 / REPEATABILITY</div><h3 style="margin:10px 0 8px;font-size:1rem">Raw files published</h3><p style="font-size:.82rem;color:var(--ink2)">Every run, every log, every frame-time CSV. Download them and re-run the statistics yourself.</p></div>
+      <div class="rev" style="background:var(--white);border:1px solid var(--line);padding:22px"><div class="mono" style="color:var(--accent)">03 / CORRECTIONS</div><h3 style="margin:10px 0 8px;font-size:1rem">We publish mistakes</h3><p style="font-size:.82rem;color:var(--ink2)">Nine corrections since 2019, all listed on one page with what changed and why. Nothing disappears quietly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="guides" style="padding-top:0">
+  <div class="wrap">
+    <div class="ctaband rev">
+      <div><div class="mono" style="color:var(--blue)">Build notes / weekly</div><h2 style="margin-top:8px">One email. Real numbers.</h2><p>New test data, price-per-frame updates, and the parts we would actually buy this month.</p></div>
+      <div><form class="form" id="form"><input type="email" id="em" placeholder="you@domain.com" aria-label="Email" required><button type="submit">Subscribe</button></form><div class="msg" id="msg">No affiliate spam. Unsubscribe in one click.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="logo"><span class="box">B</span>BENCHMARK</div><p>Independent PC hardware testing and sales. Rotterdam, since 2019.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#parts">GPUs</a></li><li><a href="#parts">CPUs</a></li><li><a href="#parts">Cooling</a></li></ul></div>
+      <div><h4>Data</h4><ul><li><a href="#data">Benchmarks</a></li><li><a href="#lab">Method</a></li><li><a href="#">Corrections</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Warranty</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 Benchmark Hardware B.V.</span><span>All figures measured, not supplied.</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to cart</div>
+
+<script>
+(function(){
+  'use strict';
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), cart = document.getElementById('cart');
+  let n = 0, t;
+  function flash(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1800); }
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; cart.textContent = 'CART [' + n + ']';
+    flash(b.dataset.n + ' added · SKU logged');
+  }));
+  document.getElementById('search').addEventListener('click', () => flash('Type a SKU, e.g. GPU-4070-TI'));
+
+  const bars = document.getElementById('bars');
+  const ioB = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.fill').forEach((f, i) => setTimeout(() => { f.style.width = f.dataset.w + '%'; }, i * 160));
+      ioB.unobserve(e.target);
+    }
+  }), {threshold:.4});
+  if (bars) ioB.observe(bars);
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Subscribed. First data drop lands Monday.' : 'That address does not validate.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

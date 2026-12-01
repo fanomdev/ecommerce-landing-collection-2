@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Collection — 50 E-commerce Landing Pages</title>
+<meta name="description" content="A gallery of fifty standalone e-commerce landing pages, each with its own brand, layout and interaction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#f3efe6;--paper:#fbf8f1;--ink:#17161a;--ink2:#3d3b41;--accent:#8c2f39;--dim:#8b8679;--line:#e2dccd;--dark:#141317}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:'Inter',sans-serif;font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--accent)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(16px,3.4vw,44px)}
+.eyebrow{font-size:.52rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);font-weight:500}
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(251,248,241,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font-family:'Instrument Serif',serif;font-size:1.05rem;letter-spacing:.02em}
+.brand small{display:inline-block;font-family:'Inter',sans-serif;font-size:.48rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-left:9px;vertical-align:middle}
+.nav .right{display:flex;align-items:center;gap:16px;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.nav .right b{color:var(--ink);font-weight:500}
+/* hero */
+.hero{padding:clamp(40px,6vw,76px) 0 clamp(22px,3vw,34px);border-bottom:1px solid var(--line)}
+.hero .top{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,50px);align-items:end;margin-bottom:clamp(22px,3vw,34px)}
+.hero h1{font-size:clamp(2.4rem,6.4vw,4.9rem)}
+.hero p{max-width:40ch;color:#4b4841;font-size:.94rem;margin-top:16px}
+.hero .note{border-left:2px solid var(--accent);padding-left:16px}
+.hero .note b{display:block;font-family:'Instrument Serif',serif;font-size:1.4rem;font-weight:400;line-height:1.2;margin-bottom:6px}
+.hero .note span{font-size:.74rem;color:var(--dim);display:block;max-width:34ch}
+/* controls */
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:4px}
+.search{position:relative;flex:1;min-width:240px;max-width:420px}
+.search input{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:11px 40px 11px 16px;font-family:'Inter',sans-serif;font-size:.82rem;outline:none;color:var(--ink);transition:.2s}
+.search input:focus{border-color:var(--ink);background:#fff}
+.search input::placeholder{color:#a59f90}
+.search .k{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:.56rem;letter-spacing:.06em;color:#a59f90;border:1px solid var(--line);border-radius:4px;padding:1px 6px;background:var(--bone)}
+.count{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.count b{color:var(--ink);font-weight:500}
+/* filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:16px 0 0}
+.filters button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.04em;color:#4b4841;cursor:pointer;transition:.2s}
+.filters button:hover{border-color:#b9b2a1;color:var(--ink)}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+/* grid */
+main{padding:clamp(26px,4vw,46px) 0 clamp(44px,6vw,76px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px)}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:3px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;position:relative}
+.card:hover{transform:translateY(-5px);box-shadow:0 28px 46px -38px rgba(23,22,26,.55);border-color:#cfc7b5}
+.card .ph{aspect-ratio:16/11;overflow:hidden;position:relative;background:#e7e0cf}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:1s cubic-bezier(.2,.8,.2,1);filter:saturate(.97)}
+.card:hover .ph img{transform:scale(1.06)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(20,19,23,.34));opacity:0;transition:.35s}
+.card:hover .ph::after{opacity:1}
+.card .num{position:absolute;top:9px;left:9px;background:rgba(251,248,241,.94);color:var(--ink);font-family:'Instrument Serif',serif;font-size:.72rem;line-height:1;padding:4px 7px;border-radius:2px;z-index:2;letter-spacing:.04em}
+.card .view{position:absolute;bottom:10px;right:10px;z-index:2;background:rgba(251,248,241,.96);color:var(--ink);font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border-radius:2px;opacity:0;transform:translateY(6px);transition:.3s}
+.card:hover .view{opacity:1;transform:none}
+.card .b{padding:13px 14px 15px;display:flex;flex-direction:column;flex:1}
+.card .cat{font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.card h3{font-size:1.14rem;line-height:1.18;margin-bottom:3px}
+.card .desc{font-size:.7rem;color:#6d6a60;line-height:1.5;margin-bottom:11px}
+.card .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.card .meta .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:5px;vertical-align:1px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--dim)}
+.empty b{display:block;font-family:'Instrument Serif',serif;font-size:1.5rem;color:var(--ink);margin-bottom:6px}
+/* footer */
+footer{background:var(--dark);color:#d8d3c6;padding:clamp(30px,4vw,48px) 0 22px}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+footer h2{color:#f5f2e9;font-size:clamp(1.5rem,3vw,2.1rem);max-width:20ch}
+footer p{font-size:.72rem;color:#948f83;max-width:40ch;margin-top:8px}
+footer .top{font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid #3a3730;padding:9px 14px;color:#d8d3c6;transition:.2s}
+footer .top:hover{background:#f5f2e9;color:var(--dark);border-color:#f5f2e9}
+footer .base{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid #2b2822;margin-top:26px;padding-top:14px;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:#6d6960}
+@media(max-width:1080px){
+  .hero .top{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.2rem}
+  .nav .right span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand">The Collection<small>Fifty storefronts</small></a>
+    <div class="right">
+      <span>Index <b>01—50</b></span>
+      <span>Built <b>2026</b></span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="eyebrow">HTML only · No frameworks</div>
+        <h1 style="margin-top:12px">Fifty shops,<br><em>no two alike.</em></h1>
+        <p>Each page is a complete, standalone e-commerce landing page — its own brand, palette, typography, layout and interaction. Open any one on its own; nothing here is shared or built.</p>
+      </div>
+      <div class="note">
+        <b>“Same brief, fifty answers.”</b>
+        <span>Luxury to subscription boxes, arranged in the order they were made. Every page runs from a single HTML file with inline CSS and JavaScript.</span>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="search">
+        <input type="search" id="q" placeholder="Search brands, categories, ideas" aria-label="Search the collection">
+        <span class="k">/</span>
+      </div>
+      <div class="count"><b id="shown">50</b> of 50 pages</div>
+    </div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="Fashion">Fashion</button>
+      <button data-f="Tech">Tech</button>
+      <button data-f="Beauty">Beauty</button>
+      <button data-f="Home">Home</button>
+      <button data-f="Food">Food &amp; Drink</button>
+      <button data-f="Sport">Sport &amp; Outdoors</button>
+      <button data-f="Lifestyle">Lifestyle</button>
+      <button data-f="Marketplace">Marketplaces</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h2>One file per shop.</h2>
+        <p>No build step, no shared stylesheet, no component library. Open a page, read its source, change a colour — it will still work.</p>
+      </div>
+      <a href="#" class="top" id="toTop">Back to top ↑</a>
+    </div>
+    <div class="base">
+      <span>50 pages · HTML, CSS and JavaScript, inline</span>
+      <span>Images via Unsplash · Type via Google Fonts</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  const shops = [
+    {f:'01-luxury-fashion.html', n:'Maison Noir', c:'Fashion', d:'Luxury fashion, editorial serif and a slow reveal.', i:'1490481651871-ab68de25d43d'},
+    {f:'02-streetwear.html', n:'OFFGRID', c:'Fashion', d:'Streetwear with a brutalist ticker and hard type.', i:'1483985988355-763728e1935b'},
+    {f:'03-minimalist-clothing.html', n:'Form', c:'Fashion', d:'Minimalist clothing as a quiet Swiss index.', i:'1441984904996-e0b6ba687e04'},
+    {f:'04-sneakers.html', n:'STRIDE', c:'Fashion', d:'Sneakers on a plinth, with a size picker.', i:'1542291026-7eec264c27ff'},
+    {f:'05-luxury-watches.html', n:'Meridian', c:'Fashion', d:'Luxury watches, dark and gold, mechanism-first.', i:'1523275335684-37898b6baf30'},
+    {f:'06-jewelry-accessories.html', n:'AUREL', c:'Fashion', d:'Jewellery in soft light with a materials story.', i:'1515562141207-7a88fb7ce338'},
+    {f:'07-handbags-leather-goods.html', n:'SADDLE & CO', c:'Fashion', d:'Leather goods with a workshop-led narrative.', i:'1584917865442-de89df76afd3'},
+    {f:'08-sportswear-activewear.html', n:'KILO', c:'Sport', d:'Sportswear with bold numerals and motion.', i:'1571019613454-1cb2f99b2d8b'},
+    {f:'09-sunglasses-eyewear.html', n:'OPTIK', c:'Fashion', d:'Eyewear with a lens-tint selector.', i:'1511499767150-a48a237f0083'},
+    {f:'10-childrens-clothing.html', n:'PIP & POP', c:'Fashion', d:'Childrenswear, playful and rounded.', i:'1503919545889-aef636e10ad4'},
+    {f:'11-smartphones.html', n:'NOVA', c:'Tech', d:'Smartphones with spec sheets and a dark hero.', i:'1511707171634-5f897ff02aa9'},
+    {f:'12-gaming-accessories.html', n:'HYPERKEY', c:'Tech', d:'Gaming gear with a HUD dashboard feel.', i:'1542751371-adc38448a05e'},
+    {f:'13-pc-hardware.html', n:'RIG', c:'Tech', d:'PC hardware on a blueprint-style light grid.', i:'1587202372775-e229f172b9d7'},
+    {f:'14-consumer-electronics.html', n:'VOLT', c:'Tech', d:'Consumer electronics with clean spec cards.', i:'1498049794561-7780e7231661'},
+    {f:'15-smart-home.html', n:'HABITAT OS', c:'Tech', d:'Smart home with room-by-room scenes.', i:'1558002038-1055907df827'},
+    {f:'16-audio-headphones.html', n:'SONUS', c:'Tech', d:'Headphones with a frequency-curve hero.', i:'1505740420928-5e560c06d30e'},
+    {f:'17-cameras-photography.html', n:'APERTURE', c:'Tech', d:'Cameras framed like a viewfinder.', i:'1526170375885-4d8ecf77b99f'},
+    {f:'18-laptops-computers.html', n:'SLATE', c:'Tech', d:'Laptops with a comparison table and benchmarks.', i:'1517336714731-489689fd1ca8'},
+    {f:'19-luxury-skincare.html', n:'AURA', c:'Beauty', d:'Skincare with ingredient-first copy.', i:'1556228578-8c89e6adf883'},
+    {f:'20-makeup-cosmetics.html', n:'TINT', c:'Beauty', d:'Makeup with a shade-matching swatch row.', i:'1596462502278-27bfdc403348'},
+    {f:'21-perfume-fragrance.html', n:'NOCTURNE', c:'Beauty', d:'Fragrance built around a note pyramid.', i:'1541643600914-78b084683601'},
+    {f:'22-haircare.html', n:'ROOT', c:'Beauty', d:'Haircare with a routine builder.', i:'1560066984-138dadb4c035'},
+    {f:'23-organic-beauty.html', n:'CLAY', c:'Beauty', d:'Organic beauty in earth tones, ingredient cards.', i:'1608248543803-ba4f8c70ae0b'},
+    {f:'24-premium-furniture.html', n:'OBJEKT', c:'Home', d:'Furniture presented as a gallery of objects.', i:'1555041469-a586c61ea9bc'},
+    {f:'25-interior-decoration.html', n:'ATELIER ROOM', c:'Home', d:'Interior decoration with a styled-room hero.', i:'1616486338812-3dadae4b4ace'},
+    {f:'26-home-lighting.html', n:'HALO', c:'Home', d:'Lighting with a live colour-temperature slider.', i:'1513506003901-1e6a229e2d15'},
+    {f:'27-kitchenware.html', n:'FORGE', c:'Home', d:'Kitchenware with cast-iron care rules.', i:'1556911220-bff31c812dba'},
+    {f:'28-bedding-textiles.html', n:'CLOUD & THREAD', c:'Home', d:'Bedding with fabric swatches and a night timeline.', i:'1522771739844-6a9f6d5f14af'},
+    {f:'29-home-appliances.html', n:'NOMA', c:'Home', d:'Appliances with a repair-parts price list.', i:'1556909212-d5b604d0c90d'},
+    {f:'30-premium-coffee.html', n:'ROAST UNION', c:'Food', d:'Coffee with a roast-level explorer.', i:'1495474472287-4d71bcdd2085'},
+    {f:'31-artisan-chocolate.html', n:'ORIGEN', c:'Food', d:'Bean-to-bar chocolate with numbered editions.', i:'1549007994-cb92caebd54b'},
+    {f:'32-organic-food.html', n:'FIELD NOTE', c:'Food', d:'Organic food with a working box builder.', i:'1488459716781-31db52582fe9'},
+    {f:'33-premium-tea.html', n:'KOHAKU', c:'Food', d:'Japanese tea with brew-parameter tabs.', i:'1544787219-7f47ccb76574'},
+    {f:'34-healthy-snacks.html', n:'CRUNCH CLUB', c:'Food', d:'Snacks with a readable ingredient label.', i:'1490645935967-10de6ba17061'},
+    {f:'35-fitness-equipment.html', n:'IRONWORKS', c:'Sport', d:'Home gym equipment with load ratings.', i:'1517836357463-d25dfeac3438'},
+    {f:'36-outdoor-adventure.html', n:'NORTHBOUND', c:'Sport', d:'Outdoor gear with a field-test data table.', i:'1551632811-561732d1e306'},
+    {f:'37-cycling-equipment.html', n:'VELOCE', c:'Sport', d:'Bicycles with geometry and build time.', i:'1485965120184-e220f721d03e'},
+    {f:'38-camping-equipment.html', n:'BASE CAMP', c:'Sport', d:'Camping kit with a pack-weight breakdown.', i:'1504280390367-361c6d9f38f4'},
+    {f:'39-pet-products.html', n:'WAG & WANDER', c:'Lifestyle', d:'Dog kit with a girth-based size guide.', i:'1548199973-03cce0bbc87b'},
+    {f:'40-books-stationery.html', n:'MARGIN', c:'Lifestyle', d:'Stationery with a paper and nib test.', i:'1531346878377-a5be20888e57'},
+    {f:'41-automotive-accessories.html', n:'APEX DETAIL', c:'Lifestyle', d:'Car care with a four-stage process.', i:'1503376780353-7e6692767b70'},
+    {f:'42-plant-gardening.html', n:'GREENHOUSE', c:'Lifestyle', d:'Plants with a light-direction finder.', i:'1416879595882-3373a0480b5b'},
+    {f:'43-travel-accessories.html', n:'WAYFARER', c:'Lifestyle', d:'Travel organisers with a packing checklist.', i:'1553062407-98eeb64c6a62'},
+    {f:'44-musical-instruments.html', n:'RESONANCE', c:'Lifestyle', d:'Instruments with a set-up spec sheet.', i:'1511379938547-c1f69419868d'},
+    {f:'45-art-collectibles.html', n:'ATELIER 9', c:'Lifestyle', d:'Limited-edition prints with a framing picker.', i:'1578321272176-b7bbc0679853'},
+    {f:'46-luxury-watch-marketplace.html', n:'HORIZON', c:'Marketplace', d:'Watch marketplace with authentication checks.', i:'1523170335258-f5ed11844a49'},
+    {f:'47-sneaker-marketplace.html', n:'SOLE SEARCH', c:'Marketplace', d:'Sneaker marketplace with live price ticker.', i:'1549298916-b41d501d3772'},
+    {f:'48-sustainable-fashion.html', n:'SECOND THREAD', c:'Fashion', d:'Repairable clothing with an impact calculator.', i:'1523381210434-271e8be1f52b'},
+    {f:'49-subscription-box.html', n:'TEN SMALL THINGS', c:'Lifestyle', d:'Subscription box with skip-a-month control.', i:'1549465220-1a8b9238cd48'},
+    {f:'50-lifestyle-marketplace.html', n:'COMMON GROUND', c:'Marketplace', d:'Maker marketplace with material filters.', i:'1493809842364-78817add7ffb'}
+  ];
+
+  const grid = document.getElementById('grid');
+  const shown = document.getElementById('shown');
+  const q = document.getElementById('q');
+  let cat = 'all';
+
+  function card(s, idx){
+    const n = String(idx + 1).padStart(2, '0');
+    return '<a class="card" href="' + s.f + '" data-cat="' + s.c + '" data-search="' + (s.n + ' ' + s.c + ' ' + s.d + ' ' + s.f).toLowerCase().replace(/"/g, '') + '">' +
+      '<div class="ph">' +
+        '<span class="num">' + n + '</span>' +
+        '<img src="https://images.unsplash.com/photo-' + s.i + '?auto=format&fit=crop&w=700&q=80" alt="' + s.n + ' landing page preview" loading="lazy" width="700" height="481">' +
+        '<span class="view">Open store ↗</span>' +
+      '</div>' +
+      '<div class="b">' +
+        '<div class="cat">' + s.c + '</div>' +
+        '<h3>' + s.n + '</h3>' +
+        '<div class="desc">' + s.d + '</div>' +
+        '<div class="meta"><span><span class="dot"></span>' + s.f.replace('.html','') + '</span><span>HTML</span></div>' +
+      '</div>' +
+    '</a>';
+  }
+
+  grid.innerHTML = shops.map(card).join('');
+
+  const cards = [...grid.querySelectorAll('.card')];
+
+  function apply(){
+    const term = q.value.trim().toLowerCase();
+    let count = 0;
+    cards.forEach(c => {
+      const okCat = cat === 'all' || c.dataset.cat === cat;
+      const okTerm = !term || c.dataset.search.indexOf(term) !== -1;
+      const show = okCat && okTerm;
+      c.style.display = show ? '' : 'none';
+      if (show) count++;
+    });
+    shown.textContent = count;
+    const old = grid.querySelector('.empty');
+    if (old) old.remove();
+    if (count === 0) {
+      const d = document.createElement('div');
+      d.className = 'empty';
+      d.innerHTML = '<b>Nothing here.</b>Try a different word, or clear the filters.';
+      grid.appendChild(d);
+    }
+  }
+
+  q.addEventListener('input', apply);
+  document.getElementById('filters').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    cat = b.dataset.f;
+    apply();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q) {
+      e.preventDefault();
+      q.focus();
+    }
+    if (e.key === 'Escape' && document.activeElement === q) {
+      q.value = ''; q.blur(); apply();
+    }
+  });
+
+  document.getElementById('toTop').addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

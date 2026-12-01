@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIP &amp; PEBBLE — Clothes That Survive Childhood</title>
+<meta name="description" content="Pip & Pebble makes organic cotton kidswear with reinforced knees, grow-with-me hems and a hand-me-down guarantee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--butter:#fff7e6;--cream:#fffdf8;--mint:#cfe8dd;--blush:#ffd9cc;--sky:#d6e8f5;--sun:#ffb949;--ink:#32302c;--ink-soft:#5d5a52;--line:#e8dfcd;--green:#3f6b52}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--butter);color:var(--ink);font-family:'Nunito Sans',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Baloo 2',cursive;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--green)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.35s}
+header.solid{background:rgba(255,253,248,.94);backdrop-filter:blur(14px);border-bottom:2px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand{font-family:'Baloo 2',cursive;font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.brand .dot{width:16px;height:16px;background:var(--sun);border-radius:50%;border:2px solid var(--ink)}
+.links{display:flex;gap:26px}
+.links a{font-size:.72rem;font-weight:700;letter-spacing:.04em;position:relative;padding:5px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--sun);transform:scaleX(0);transition:.25s}
+.links a:hover::after{transform:scaleX(1)}
+.navr{display:flex;align-items:center;gap:12px}
+.cartbtn{background:var(--ink);color:var(--cream);border-radius:99px;padding:10px 18px;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.burger{display:none;width:36px;height:34px;border:2px solid var(--ink);border-radius:10px;background:none;position:relative;cursor:pointer}
+.burger i{position:absolute;left:8px;width:16px;height:2.5px;border-radius:2px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:11px}.burger i:last-child{top:18px}
+/* hero */
+.hero{position:relative;padding:clamp(110px,13vw,150px) 0 clamp(40px,6vw,70px);overflow:hidden}
+.blob{position:absolute;border-radius:50% 40% 55% 45%/45% 55% 40% 60%;pointer-events:none;filter:blur(2px)}
+.b1{width:520px;height:520px;background:var(--mint);top:-140px;right:-120px;opacity:.75;animation:float 14s ease-in-out infinite}
+.b2{width:260px;height:260px;background:var(--blush);bottom:-60px;left:-80px;opacity:.8;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(18px,-22px) rotate(8deg)}}
+.hero .in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,7vw,5.2rem);letter-spacing:-.02em}
+.hero h1 span{position:relative;display:inline-block}
+.hero h1 span::after{content:"";position:absolute;left:-2%;right:-2%;bottom:6%;height:26%;background:var(--sun);z-index:-1;border-radius:8px;transform:rotate(-1.2deg)}
+.hero p{max-width:38ch;color:var(--ink-soft);margin:20px 0 28px;font-size:1rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pill{background:var(--ink);color:var(--cream);border-radius:99px;padding:16px 28px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--ink);transition:.25s;display:inline-flex;gap:9px;align-items:center}
+.pill:hover{background:transparent;color:var(--ink);transform:translateY(-2px)}
+.pill.soft{background:var(--cream);color:var(--ink);border-color:var(--ink)}
+.pill.soft:hover{background:var(--sun)}
+.badges{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.b2badge{background:var(--cream);border:2px solid var(--line);border-radius:99px;padding:7px 14px;font-size:.64rem;font-weight:700;display:flex;align-items:center;gap:6px}
+.hero-vis{position:relative}
+.hero-vis .main{position:relative;border:3px solid var(--ink);border-radius:32px;overflow:hidden;transform:rotate(-2deg);box-shadow:10px 12px 0 rgba(50,48,44,.9);background:var(--cream)}
+.hero-vis img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
+.hero-vis .mini{position:absolute;width:132px;height:132px;border:3px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--cream);box-shadow:6px 7px 0 rgba(50,48,44,.9);bottom:-22px;left:-18px;transform:rotate(8deg)}
+.hero-vis .mini img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.hero-vis .pricepill{position:absolute;top:-14px;right:8px;background:var(--sun);border:2px solid var(--ink);border-radius:99px;padding:8px 16px;font-family:'Baloo 2',cursive;font-weight:700;font-size:.9rem;transform:rotate(5deg)}
+/* trust strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-block:2px solid var(--line);margin-top:clamp(30px,5vw,50px)}
+.strip div{background:var(--cream);padding:20px 16px;display:flex;gap:12px;align-items:center}
+.strip .ic{width:36px;height:36px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:1rem;flex:0 0 auto}
+.strip b{display:block;font-size:.78rem;font-weight:800}
+.strip small{font-size:.66rem;color:var(--ink-soft);line-height:1.3;display:block}
+/* sections */
+section{padding:clamp(54px,8vw,96px) 0}
+.head{text-align:center;max-width:580px;margin:0 auto clamp(30px,5vw,48px)}
+.head h2{font-size:clamp(2.1rem,5vw,3.4rem);margin:10px 0}
+.head p{color:var(--ink-soft);font-size:.94rem}
+/* age tabs */
+.tabs{display:flex;justify-content:center;gap:10px;margin-bottom:36px;flex-wrap:wrap}
+.tab{background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:10px 22px;font-family:'Baloo 2',cursive;font-weight:700;font-size:.88rem;cursor:pointer;transition:.2s}
+.tab.on{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
+/* product grid, offset */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,30px)}
+.card{background:var(--cream);border:3px solid var(--ink);border-radius:26px;overflow:hidden;transition:.3s;box-shadow:6px 7px 0 rgba(50,48,44,.85)}
+.card:nth-child(2){transform:translateY(22px) rotate(1.2deg)}
+.card:nth-child(5){transform:translateY(14px) rotate(-1deg)}
+.card:hover{transform:translate(2px,4px) rotate(0);box-shadow:2px 3px 0 rgba(50,48,44,.85)}
+.card .ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--mint)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .b{padding:16px 18px 20px}
+.card h3{font-size:1.22rem}
+.card .sub{font-size:.72rem;color:var(--ink-soft);margin:2px 0 12px}
+.card .row{display:flex;justify-content:space-between;align-items:center}
+.card .pr{font-family:'Baloo 2',cursive;font-weight:700;font-size:1.1rem}
+.card .add{background:var(--sun);border:2px solid var(--ink);border-radius:99px;padding:8px 14px;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.card .add:hover{background:var(--ink);color:var(--cream)}
+.card .age{position:absolute;top:10px;left:10px;background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:3px 10px;font-size:.58rem;font-weight:800}
+/* grow */
+.grow{background:var(--mint);border-block:3px solid var(--ink)}
+.grow .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center}
+.grow h2{font-size:clamp(2rem,4.6vw,3.1rem)}
+.grow p{color:#2f5140;font-size:.96rem;margin:16px 0 22px;max-width:42ch}
+.rule{background:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:20px}
+.rule .lab{display:flex;justify-content:space-between;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+input[type=range]{width:100%;appearance:none;height:10px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 12px),var(--blush);border:2px solid var(--ink);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);cursor:pointer}
+.rule .out{margin-top:14px;display:flex;justify-content:space-between;align-items:flex-end}
+.rule .out b{font-family:'Baloo 2',cursive;font-size:1.6rem}
+.rule small{font-size:.66rem;color:var(--ink-soft)}
+.grow .pic{position:relative}
+.grow .pic img{border:3px solid var(--ink);border-radius:28px;aspect-ratio:1/1;object-fit:cover;transform:rotate(1.5deg);box-shadow:9px 10px 0 rgba(50,48,44,.9)}
+/* handmedown */
+.ho .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ho .c{border:3px dashed var(--ink);border-radius:24px;padding:24px;background:var(--cream);text-align:center;transition:.25s}
+.ho .c:hover{background:var(--sky);transform:rotate(-1deg)}
+.ho .c .big{font-family:'Baloo 2',cursive;font-size:2rem;line-height:1;display:block;margin-bottom:8px;color:var(--green)}
+.ho .c h3{font-size:1.05rem;margin-bottom:6px}
+.ho .c p{font-size:.76rem;color:var(--ink-soft)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:20px;position:relative}
+.rev .st{color:var(--sun);letter-spacing:2px;text-shadow:0 0 0 var(--ink)}
+.rev p{font-size:.84rem;margin:8px 0 12px}
+.rev b{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
+.rev .age{position:absolute;top:-12px;right:14px;background:var(--blush);border:2px solid var(--ink);border-radius:99px;font-size:.54rem;font-weight:800;padding:2px 9px}
+/* cta */
+.ctaband{background:var(--sun);border-block:3px solid var(--ink);padding:clamp(44px,6vw,72px) 0}
+.ctaband .in{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}
+.ctaband h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.ctaband p{font-size:.92rem;margin-top:10px;max-width:46ch;color:#4a4030}
+.form{display:flex;background:var(--cream);border:3px solid var(--ink);border-radius:99px;overflow:hidden;padding:5px}
+.form input{flex:1;border:0;background:none;padding:11px 16px;font-family:'Nunito Sans',sans-serif;font-size:.86rem;outline:none}
+.form button{background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:0 20px;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.msg{font-size:.7rem;margin-top:10px;color:#4a4030;font-weight:600}
+footer{padding:clamp(40px,6vw,64px) 0 24px}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:28px;padding-bottom:30px;border-bottom:2px solid var(--line)}
+footer .b{font-family:'Baloo 2',cursive;font-size:1.15rem;font-weight:800}
+footer p{font-size:.76rem;color:var(--ink-soft);margin-top:10px;max-width:28ch}
+footer h4{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;color:var(--green)}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.8rem}
+footer a:hover{color:var(--green)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;font-size:.64rem;color:var(--ink-soft)}
+.sheet{position:fixed;inset:0;background:var(--cream);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column;gap:4px}
+.sheet.open{transform:none}
+.sheet a{font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:700;padding:10px 0;border-bottom:2px dashed var(--line)}
+.sheet .x{position:absolute;top:22px;right:24px;border:2px solid var(--ink);border-radius:50%;width:38px;height:38px;background:none;font-size:1.2rem;cursor:pointer;line-height:1}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,170%);background:var(--ink);color:var(--cream);border-radius:99px;padding:13px 22px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .hero-vis{max-width:440px;margin:0 auto}
+  .strip{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .card:nth-child(n){transform:none}
+  .grow .in{grid-template-columns:1fr}
+  .ho .cards{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  .ctaband .in{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr}
+  .hero-vis .mini{width:100px;height:100px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="dot"></span>Pip &amp; Pebble</a>
+    <nav class="links"><a href="#shop">Shop</a><a href="#grow">Grow with me</a><a href="#hand">Hand-me-downs</a><a href="#reviews">Reviews</a></nav>
+    <div class="navr"><a href="#" class="hide">Stores</a><a href="#shop" class="cartbtn" id="cart">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Shop</a><a href="#grow">Grow with me</a><a href="#hand">Hand-me-downs</a><a href="#reviews">Reviews</a>
+</nav>
+
+<section class="hero">
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Organic cotton · Reinforced knees</div>
+      <h1 class="rev-in" style="margin-top:14px">Clothes that<br>survive <span>childhood.</span></h1>
+      <p class="rev-in">Soft enough for a newborn, tough enough for a six-year-old on a scooter. Every piece is cut with extra room, double-stitched, and made to be handed down twice.</p>
+      <div class="cta rev-in"><a href="#shop" class="pill">Shop by age →</a><a href="#grow" class="pill soft">How grow-with-me works</a></div>
+      <div class="badges rev-in"><span class="b2badge">◆ GOTS certified</span><span class="b2badge">◆ 2-year guarantee</span><span class="b2badge">◆ Free returns</span></div>
+    </div>
+    <div class="hero-vis rev-in">
+      <div class="main"><img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=900&q=80" alt="Child wearing Pip and Pebble dungarees" width="900" height="990"></div>
+      <div class="pricepill">from €24</div>
+      <div class="mini"><img src="https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?auto=format&fit=crop&w=300&q=80" alt="Child in striped top" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="strip">
+      <div><span class="ic">🌱</span><div><b>GOTS organic</b><small>No nasties, ever</small></div></div>
+      <div><span class="ic">🛡</span><div><b>Reinforced knees</b><small>Tested by real toddlers</small></div></div>
+      <div><span class="ic">📏</span><div><b>Grow-with-me hems</b><small>Two sizes in one</small></div></div>
+      <div><span class="ic">♻</span><div><b>Hand-me-down promise</b><small>Return, don't bin</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">The wardrobe</div><h2>Pick an age,<br>we'll do the rest.</h2><p>Twelve pieces per age group, all designed to be worn together without a single argument about colour.</p></div>
+    <div class="tabs" id="tabs"><button class="tab on" data-a="all">Everything</button><button class="tab" data-a="0-2">0–2 years</button><button class="tab" data-a="3-5">3–5 years</button><button class="tab" data-a="6-9">6–9 years</button></div>
+    <div class="grid" id="grid">
+      <article class="card rev-in" data-a="0-2"><div class="ph"><span class="age">0–2</span><img src="https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?auto=format&fit=crop&w=700&q=80" alt="Baby striped top" loading="lazy"></div><div class="b"><h3>Pebble Dungarees</h3><div class="sub">Organic jersey · sage</div><div class="row"><span class="pr">€38</span><button class="add" data-n="Pebble Dungarees">Add</button></div></div></article>
+      <article class="card rev-in" data-a="3-5"><div class="ph"><span class="age">3–5</span><img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80" alt="Child in play clothes" loading="lazy"></div><div class="b"><h3>Scooter Shorts</h3><div class="sub">Reinforced knee · ochre</div><div class="row"><span class="pr">€28</span><button class="add" data-n="Scooter Shorts">Add</button></div></div></article>
+      <article class="card rev-in" data-a="0-2"><div class="ph"><span class="age">0–2</span><img src="https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?auto=format&fit=crop&w=700&q=80" alt="Baby bodysuit" loading="lazy"></div><div class="b"><h3>First Bodysuit</h3><div class="sub">Envelope neck · cloud</div><div class="row"><span class="pr">€22</span><button class="add" data-n="First Bodysuit">Add</button></div></div></article>
+      <article class="card rev-in" data-a="6-9"><div class="ph"><span class="age">6–9</span><img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80" alt="Older child in jacket" loading="lazy"></div><div class="b"><h3>Puddle Jacket</h3><div class="sub">Recycled shell · fern</div><div class="row"><span class="pr">€68</span><button class="add" data-n="Puddle Jacket">Add</button></div></div></article>
+      <article class="card rev-in" data-a="3-5"><div class="ph"><span class="age">3–5</span><img src="https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?auto=format&fit=crop&w=700&q=80" alt="Child's knit jumper" loading="lazy"></div><div class="b"><h3>Climb Jumper</h3><div class="sub">Merino · butter</div><div class="row"><span class="pr">€44</span><button class="add" data-n="Climb Jumper">Add</button></div></div></article>
+      <article class="card rev-in" data-a="6-9"><div class="ph"><span class="age">6–9</span><img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80" alt="Child in corduroy trousers" loading="lazy"></div><div class="b"><h3>Trail Trouser</h3><div class="sub">Corduroy · rust</div><div class="row"><span class="pr">€42</span><button class="add" data-n="Trail Trouser">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="grow" id="grow">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:#2f5140">The clever bit</div>
+      <h2 style="margin-top:10px">Two sizes.<br>One pair of trousers.</h2>
+      <p>Every hem has a hidden fold with two rows of stitching. Snip the lower row and the leg gets 4 cm longer — so the trousers you bought in March still fit in October.</p>
+      <p style="font-weight:700">Move the slider to see it.</p>
+    </div>
+    <div class="rev-in">
+      <div class="rule">
+        <div class="lab"><span>Hem extended</span><span id="pct">0%</span></div>
+        <input type="range" id="range" min="0" max="100" value="0" aria-label="Hem extension">
+        <div class="out"><div><b id="len">+0.0 cm</b><small>Added leg length</small></div><div style="text-align:right"><small>Fits until</small><b id="ageout" style="font-size:1.1rem">age 3</b></div></div>
+      </div>
+      <div style="margin-top:16px;font-size:.76rem;color:#2f5140;font-weight:600">No sewing, no tailor, no new trousers in six months.</div>
+    </div>
+  </div>
+</section>
+
+<section class="ho" id="hand">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">Circular by design</div><h2>Outgrown isn't<br>worn out.</h2><p>Send back anything your child has finished with. We clean, repair and resell it — and you get 30% credit towards the next size.</p></div>
+    <div class="cards">
+      <div class="c rev-in"><span class="big">1.</span><h3>Send it back</h3><p>Any Pip &amp; Pebble piece, any age. Prepaid label, no receipt needed.</p></div>
+      <div class="c rev-in"><span class="big">2.</span><h3>We refresh it</h3><p>Washed, knees checked, hems re-stitched. 84% of returns go back into circulation.</p></div>
+      <div class="c rev-in"><span class="big">3.</span><h3>You get credit</h3><p>30% of the original price, instantly, towards the next size up.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">4,900 parents</div><h2>Tested by the<br>toughest critics.</h2></div>
+    <div class="revs">
+      <div class="rev rev-in"><span class="age">age 4</span><div class="st">★★★★★</div><p>“These have been through two children, a nursery, and a mud kitchen. The knees are the only bit that looks used.”</p><b>— Hannah, Leeds</b></div>
+      <div class="rev rev-in"><span class="age">age 2</span><div class="st">★★★★★</div><p>“The grow-with-me hem is not a gimmick. We got an extra five months out of the winter trousers.”</p><b>— Pieter, Utrecht</b></div>
+      <div class="rev rev-in"><span class="age">age 7</span><div class="st">★★★★☆</div><p>“My daughter refuses to wear anything else, which is both a compliment and a laundry problem.”</p><b>— Sofia, Porto</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="ctaband">
+  <div class="wrap in">
+    <div class="rev-in"><div class="tag" style="color:#4a4030">The hand-me-down club</div><h2 style="margin-top:8px">First dibs on<br>every new size.</h2><p>Get a note when your child's next size lands, plus 10% off the first order. Two emails a season.</p></div>
+    <div class="rev-in">
+      <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Join</button></form>
+      <div class="msg" id="msg">We will never sell your details. Obviously.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="b">Pip &amp; Pebble</div><p>Organic kidswear from Bristol. Designed by two parents who got tired of replacing trousers.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">0–2 years</a></li><li><a href="#shop">3–5 years</a></li><li><a href="#shop">6–9 years</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#grow">Grow-with-me</a></li><li><a href="#hand">Returns &amp; resale</a></li><li><a href="#">Size guide</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#">Our cotton</a></li><li><a href="#">Stockists</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Pip &amp; Pebble Ltd</span><span>Bristol · Made for small people</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 24);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  // tabs filter
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+    t.classList.add('on');
+    document.querySelectorAll('.card').forEach(c => {
+      c.style.display = (t.dataset.a === 'all' || c.dataset.a === t.dataset.a) ? '' : 'none';
+    });
+  }));
+
+  // grow slider
+  const range = document.getElementById('range');
+  function upd(){
+    const v = Number(range.value);
+    const cm = (v / 100 * 4).toFixed(1);
+    document.getElementById('pct').textContent = v + '%';
+    document.getElementById('len').textContent = '+' + cm + ' cm';
+    document.getElementById('ageout').textContent = v > 65 ? 'age 4' : v > 30 ? 'age 3.5' : 'age 3';
+  }
+  range.addEventListener('input', upd); upd();
+
+  // cart
+  const toast = document.getElementById('toast'), cart = document.getElementById('cart');
+  let n = 0, t;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; cart.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added to bag';
+    toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1800);
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Welcome to the club — check your inbox.' : 'Please check that email address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

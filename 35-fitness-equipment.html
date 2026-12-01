@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONWORKS — Home Training Equipment</title>
+<meta name="description" content="Ironworks builds adjustable dumbbells, benches, racks and bars for training at home. Steel, not plastic. Built to be loaded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0e0f10;--black2:#17191b;--steel:#2a2e31;--lime:#d4f13e;--white:#f4f5f2;--dim:#8d9498;--line:#26292c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Archivo',sans-serif;font-weight:800;line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+h2 em,h1 em{font-style:normal;color:var(--lime)}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(16px,3.6vw,40px)}
+.tag{font-family:'Archivo',sans-serif;font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:var(--lime);font-weight:600}
+/* ticker */
+.topbar{background:var(--lime);color:var(--black);overflow:hidden;white-space:nowrap;font-family:'Archivo',sans-serif;font-weight:600;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;padding:6px 0;position:relative;z-index:60}
+.ticker{display:inline-block;animation:tick 26s linear infinite}
+.ticker span{padding:0 22px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header{position:fixed;top:26px;left:0;right:0;z-index:50;transition:.4s}
+header.solid{top:0;background:rgba(14,15,16,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.brand .mk{width:16px;height:16px;border:2.5px solid var(--lime);display:inline-block;transform:rotate(45deg)}
+.links{display:flex;gap:26px}
+.links a{font-family:'Archivo',sans-serif;font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#b8bfc2;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--lime);transition:.3s}
+.links a:hover::after{width:100%}
+.links a:hover{color:var(--white)}
+.navr{display:flex;gap:12px;align-items:center;font-family:'Archivo',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.navr .bag{background:var(--lime);color:var(--black);padding:9px 16px}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--white);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(120px,14vw,176px) 0 clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,44px);align-items:center}
+.hero h1{font-size:clamp(3rem,8.4vw,6.8rem);margin-top:12px}
+.hero p{color:#a7aeb1;max-width:38ch;margin:18px 0 24px;font-size:.94rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--lime);color:var(--black);padding:15px 26px;font-family:'Archivo',sans-serif;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:.25s;border:2px solid var(--lime);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--white);border-color:var(--white)}
+.btn.o{background:none;color:var(--white);border-color:#3a3f43}
+.btn.o:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+.vis{position:relative}
+.vis .ph{aspect-ratio:4/4.4;overflow:hidden;background:#1d2022}
+.vis .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) contrast(1.05);transition:1.1s}
+.vis:hover .ph img{filter:grayscale(.2);transform:scale(1.03)}
+.vis .num{position:absolute;bottom:-10px;left:-6px;font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(3.4rem,9vw,6.5rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--lime);letter-spacing:-.05em}
+.vis .k{position:absolute;top:12px;right:12px;background:var(--black);border:1px solid #3a3f43;padding:5px 10px;font-family:'Archivo',sans-serif;font-size:.5rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--black2)}
+.stats div{padding:18px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(1.3rem,2.6vw,1.9rem);letter-spacing:-.04em;display:block;color:var(--lime);line-height:1}
+.stats small{font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(48px,7vw,88px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(2rem,5vw,3.4rem)}
+.head p{max-width:32ch;color:var(--dim);font-size:.84rem}
+/* gear */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,18px)}
+.gear{background:var(--black2);border:1px solid var(--line);transition:.3s;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.gear:hover{transform:translateY(-4px);border-color:#3f4649}
+.gear .ph{aspect-ratio:4/3.4;overflow:hidden;background:#1b1e20;position:relative}
+.gear .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.7);transition:.9s}
+.gear:hover .ph img{filter:grayscale(0);transform:scale(1.05)}
+.gear .load{position:absolute;bottom:8px;left:8px;background:rgba(14,15,16,.85);border:1px solid var(--line);padding:3px 8px;font-family:'Archivo',sans-serif;font-size:.48rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.gear .b{padding:15px;flex:1;display:flex;flex-direction:column}
+.gear h3{font-size:1.15rem}
+.gear .spec{font-size:.62rem;color:var(--dim);margin:3px 0 12px;font-family:'Inter',sans-serif;text-transform:none;letter-spacing:0;line-height:1.5}
+.gear .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px}
+.gear .pr{font-family:'Archivo',sans-serif;font-weight:700;font-size:.95rem}
+.gear .add{background:none;border:1px solid #3a3f43;color:var(--white);font-family:'Archivo',sans-serif;font-size:.52rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;cursor:pointer;transition:.2s}
+.gear .add:hover{background:var(--lime);color:var(--black);border-color:var(--lime)}
+/* split section */
+.steel{background:var(--black2);border-block:1px solid var(--line)}
+.steel .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,56px);align-items:center}
+.steel h2{font-size:clamp(1.9rem,4.6vw,3rem)}
+.steel p{color:#a7aeb1;font-size:.9rem;margin-top:14px;max-width:40ch}
+.specs{margin-top:20px;border-top:1px solid var(--line)}
+.specs div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:.76rem;color:#bfc5c8;font-family:'Archivo',sans-serif;letter-spacing:.04em}
+.specs b{color:var(--lime);font-weight:600}
+.steel .pic{aspect-ratio:4/4.2;overflow:hidden}
+.steel .pic img{width:100%;height:100%;object-fit:cover;filter:grayscale(.8)}
+/* program */
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wk{border:1px solid var(--line);padding:16px;background:var(--black2);transition:.3s}
+.wk:hover{border-color:var(--lime)}
+.wk .d{font-family:'Archivo',sans-serif;font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.wk h3{font-size:1.05rem;margin:6px 0 10px}
+.wk ul{list-style:none;display:grid;gap:5px;font-size:.72rem;color:#a7aeb1}
+.wk li{display:flex;justify-content:space-between;border-bottom:1px solid #232629;padding-bottom:4px}
+.wk li b{color:var(--white);font-weight:400}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rev{border:1px solid var(--line);background:var(--black2);padding:18px}
+.rev .st{color:var(--lime);letter-spacing:2px;font-size:.78rem}
+.rev p{font-size:.84rem;color:#b9c0c3;margin:8px 0 10px}
+.rev b{font-family:'Archivo',sans-serif;font-size:.56rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:var(--lime);color:var(--black)}
+.final .tag{color:var(--black)}
+.final h2{font-size:clamp(2rem,5.4vw,3.8rem);max-width:18ch;margin:0 auto 12px;color:var(--black)}
+.final p{color:#33380f;max-width:44ch;margin:0 auto 20px;font-size:.88rem}
+.form{display:flex;max-width:420px;margin:0 auto;border-bottom:2px solid var(--black)}
+.form input{flex:1;background:none;border:0;padding:11px 2px;font-family:'Inter',sans-serif;font-size:.84rem;outline:none;color:var(--black)}
+.form button{background:none;border:0;font-family:'Archivo',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:11px 2px;color:var(--black)}
+.msg{font-size:.66rem;color:#33380f;margin-top:10px}
+footer{padding:34px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-family:'Archivo',sans-serif;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:9px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.74rem;color:#a7aeb1}
+footer a:hover{color:var(--lime)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-family:'Archivo',sans-serif;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:#5f676a}
+.sheet{position:fixed;inset:0;background:var(--black);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:96px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.7rem;text-transform:uppercase;padding:13px 0;border-bottom:1px solid var(--line);letter-spacing:-.02em}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;color:var(--white);font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--lime);color:var(--black);padding:12px 20px;font-family:'Archivo',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:440px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .steel .in{grid-template-columns:1fr}
+  .prog{grid-template-columns:1fr 1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.9rem}
+  footer .cols{grid-template-columns:1fr}
+  .prog{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .stats div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="ticker" id="ticker"><span>Free shipping over €150</span><span>·</span><span>Steel, not plastic</span><span>·</span><span>10-year frame warranty</span><span>·</span><span>Free shipping over €150</span><span>·</span><span>Steel, not plastic</span><span>·</span><span>10-year frame warranty</span><span>·</span></div></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="mk"></span>IRONWORKS</a>
+    <nav class="links"><a href="#gear">Gear</a><a href="#steel">Build</a><a href="#program">Programme</a><a href="#reviews">Reviews</a></nav>
+    <div class="navr"><a href="#" class="hide">Support</a><a href="#gear" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#gear">Gear</a><a href="#steel">Build</a><a href="#program">Programme</a><a href="#reviews">Reviews</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Home training · Load rated</div>
+      <h1 class="rev-in" style="margin-top:12px">Train like<br>the rack<br><em>is yours.</em></h1>
+      <p class="rev-in">Adjustable dumbbells, a bench that does not flex, and a rack rated to 300 kg. Equipment you keep for a decade instead of replacing every two years.</p>
+      <div class="cta rev-in"><a href="#gear" class="btn">Shop equipment →</a><a href="#steel" class="btn o">See the specs</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" alt="Athlete training with dumbbells" width="800" height="880"></div>
+      <div class="k">300 kg rated</div>
+      <div class="num">01</div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(24px,4vw,38px)">
+    <div class="stats rev-in">
+      <div><b>300 kg</b><small>Rack load rating</small></div>
+      <div><b>2.5 mm</b><small>Steel wall thickness</small></div>
+      <div><b>10 yr</b><small>Frame warranty</small></div>
+      <div><b>0</b><small>Plastic load parts</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="gear">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">The kit</div><h2 style="margin-top:8px">Six pieces.<br>Full gym.</h2></div><p>A rack, a bench, a bar, dumbbells and plates. That is a gym you do not have to queue for.</p></div>
+    <div class="grid">
+      <article class="gear rev-in"><div class="ph"><span class="load">300 kg rated</span><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=500&q=80" alt="Power rack" loading="lazy"></div><div class="b"><h3>Power Rack</h3><div class="spec">2.5 mm steel · 12 adjustment points<br>200 × 120 × 210 cm</div><div class="foot"><span class="pr">€690</span><button class="add" data-n="Power Rack">Add</button></div></div></article>
+      <article class="gear rev-in"><div class="ph"><span class="load">600 kg bench</span><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80" alt="Adjustable bench" loading="lazy"></div><div class="b"><h3>Flat / Incline Bench</h3><div class="spec">7 positions · 24 kg · wheels<br>Pad 30 cm wide</div><div class="foot"><span class="pr">€340</span><button class="add" data-n="Adjustable Bench">Add</button></div></div></article>
+      <article class="gear rev-in"><div class="ph"><span class="load">40 kg pair</span><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=500&q=80" alt="Adjustable dumbbells" loading="lazy"></div><div class="b"><h3>Adjustable Dumbbells</h3><div class="spec">2.5–40 kg per hand · dial<br>Steel plates, no rattle</div><div class="foot"><span class="pr">€520</span><button class="add" data-n="Adjustable Dumbbells">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="steel" id="steel">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag">Build</div>
+      <h2 style="margin-top:8px">Why it<br>does not<br>flex.</h2>
+      <p>Most home racks use 1.5 mm tube and a 50 kg rating that nobody reads. Ours uses 2.5 mm box steel, welded gussets and 25 mm hardware.</p>
+      <div class="specs">
+        <div><span>Upright steel</span><b>2.5 mm box</b></div>
+        <div><span>J-cup rating</span><b>300 kg</b></div>
+        <div><span>Hardware</span><b>M25 bolts</b></div>
+        <div><span>Finish</span><b>Powder coat</b></div>
+        <div><span>Assembled weight</span><b>96 kg</b></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80" alt="Steel rack detail" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">Starter programme</div><h2 style="margin-top:8px">Four days,<br>three lifts.</h2></div><p>Free with any rack. Written by a coach, not scraped from a forum.</p></div>
+    <div class="prog">
+      <div class="wk rev-in"><div class="d">Day 01 · Lower</div><h3>Squat</h3><ul><li><span>Squat</span><b>4×5</b></li><li><span>Romanian DL</span><b>3×8</b></li><li><span>Split squat</span><b>3×10</b></li><li><span>Calf raise</span><b>3×15</b></li></ul></div>
+      <div class="wk rev-in"><div class="d">Day 02 · Upper</div><h3>Press</h3><ul><li><span>Bench press</span><b>4×5</b></li><li><span>Row</span><b>4×8</b></li><li><span>Overhead</span><b>3×8</b></li><li><span>Pull-up</span><b>3×6</b></li></ul></div>
+      <div class="wk rev-in"><div class="d">Day 03 · Rest</div><h3>Walk</h3><ul><li><span>Easy walk</span><b>40 min</b></li><li><span>Mobility</span><b>10 min</b></li></ul></div>
+      <div class="wk rev-in"><div class="d">Day 04 · Lower</div><h3>Pull</h3><ul><li><span>Deadlift</span><b>3×3</b></li><li><span>Front squat</span><b>3×6</b></li><li><span>Hip thrust</span><b>3×10</b></li><li><span>Carry</span><b>3×40 m</b></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">Reviews</div><h2 style="margin-top:8px">Loaded and tested.</h2></div></div>
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Dropped 180 kg from the top of a squat onto the safeties. No flex, no marks. The rack is the last one I will buy.”</p><b>— Koen, Groningen</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Dumbbells adjust in about three seconds and do not rattle overhead. That was the whole reason I upgraded.”</p><b>— Priya, Reading</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“Assembly is a two-person job and the manual is thin. The kit itself is excellent.”</p><b>— Lukas, Vienna</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">Programme + restock alerts</div>
+    <h2 style="margin-top:8px">Get the four-day<br>programme free.</h2>
+    <p>Plus a note when the racks are back in stock. They sell out most months.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Send it</button></form>
+    <div class="msg" id="msg">One email, then the PDF. Nothing else.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.9rem"><span class="mk"></span>IRONWORKS</div><p>Home training equipment from Rotterdam. Steel, load rated, welded.</p></div>
+      <div><h4>Kit</h4><ul><li><a href="#gear">Racks</a></li><li><a href="#gear">Benches</a></li><li><a href="#gear">Dumbbells</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#steel">Build</a></li><li><a href="#program">Programme</a></li><li><a href="#">Assembly</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Warranty</a></li><li><a href="#">Spare parts</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Ironworks B.V.</span><span>Rotterdam · Load rated</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added to bag</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 26);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Check your inbox — programme is on its way.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

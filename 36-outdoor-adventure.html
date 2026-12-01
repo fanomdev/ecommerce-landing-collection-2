@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORTHBOUND — Gear for Bad Weather</title>
+<meta name="description" content="Northbound makes shells, packs and layers for cold, wet days. Field-tested in Norway, repaired for life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--slate:#1a2226;--slate2:#222c31;--moss:#3e5140;--moss-lt:#8fae7c;--sand:#f2ece1;--paper:#faf7f0;--rust:#d2622f;--dim:#8c9a94;--line:#2f3a3f}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--slate);font-family:'Barlow',sans-serif;font-weight:300;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:.98;letter-spacing:.01em;text-transform:uppercase}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(16px,4vw,42px)}
+.tag{font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rust);font-weight:600}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(250,247,240,.95);backdrop-filter:blur(14px);border-bottom:1px solid #e2d9c9}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.brand svg{width:22px;height:22px;fill:none;stroke:var(--rust);stroke-width:1.6}
+.links{display:flex;gap:26px}
+.links a{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 0;position:relative;font-weight:500}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--rust);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:12px;align-items:center}
+.navr .bag{background:var(--slate);color:var(--sand);padding:10px 17px;font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--slate);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero — viewfinder frame */
+.hero{padding:clamp(100px,12vw,140px) 0 clamp(26px,4vw,44px);position:relative}
+.hero .in{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,4vw,50px);align-items:center}
+.hero h1{font-size:clamp(2.8rem,7.4vw,5.6rem);margin-top:12px}
+.hero h1 em{font-style:normal;color:var(--rust)}
+.hero p{max-width:38ch;color:#4a5559;margin:18px 0 24px;font-size:.94rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--rust);color:#fff;padding:14px 25px;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:.25s;border:2px solid var(--rust);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--slate);border-color:var(--slate)}
+.btn.o{background:none;color:var(--slate);border-color:#c9bda8}
+.btn.o:hover{background:var(--slate);color:var(--sand);border-color:var(--slate)}
+.vis{position:relative;padding:10px;background:var(--slate)}
+.vis .ph{aspect-ratio:4/4.3;overflow:hidden}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+.vis:hover .ph img{transform:scale(1.04)}
+.vis .frame{position:absolute;inset:16px;border:1px solid rgba(242,236,225,.4);pointer-events:none}
+.vis .frame::before,.vis .frame::after{content:"";position:absolute;background:rgba(242,236,225,.7)}
+.vis .frame::before{left:50%;top:0;width:1px;height:12px;transform:translateX(-.5px)}
+.vis .frame::after{top:50%;left:0;height:1px;width:12px;transform:translateY(-.5px)}
+.vis .meta{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;color:var(--sand);font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;z-index:2}
+/* marquee band */
+.band{background:var(--slate);color:var(--sand);overflow:hidden;white-space:nowrap;padding:10px 0}
+.band .t{display:inline-block;animation:mq 30s linear infinite;font-family:'Barlow Condensed',sans-serif;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#c3cec8}
+.band .t span{padding:0 20px}
+.band .t b{color:var(--moss-lt);font-weight:500}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:clamp(48px,7vw,88px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(2rem,5vw,3.4rem)}
+.head p{max-width:34ch;color:var(--dim);font-size:.84rem}
+/* categories row */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,18px)}
+.cat{position:relative;overflow:hidden;background:var(--slate);aspect-ratio:3/4;display:flex;align-items:flex-end;transition:.3s}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:1s}
+.cat:hover img{opacity:.9;transform:scale(1.05)}
+.cat .ov{position:relative;z-index:2;padding:18px;color:var(--sand);width:100%;background:linear-gradient(transparent,rgba(26,34,38,.9))}
+.cat h3{font-size:1.6rem}
+.cat small{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--moss-lt)}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.8vw,18px)}
+.g{background:var(--paper);border:1px solid #e6ddcd;transition:.3s;display:flex;flex-direction:column}
+.g:hover{transform:translateY(-4px);box-shadow:0 22px 40px -34px rgba(26,34,38,.45)}
+.g .ph{aspect-ratio:1/1.1;overflow:hidden;background:#eae2d3;position:relative}
+.g .ph img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.g:hover .ph img{transform:scale(1.05)}
+.g .badge{position:absolute;top:8px;left:8px;background:var(--sand);padding:3px 8px;font-family:'Barlow Condensed',sans-serif;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--rust)}
+.g .b{padding:13px;flex:1;display:flex;flex-direction:column}
+.g h3{font-size:1.15rem}
+.g .spec{font-size:.62rem;color:var(--dim);margin:3px 0 10px}
+.g .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e6ddcd;padding-top:10px}
+.g .pr{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:600}
+.g .add{background:none;border:1px solid #cdc0ac;padding:5px 9px;font-family:'Barlow Condensed',sans-serif;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:.2s}
+.g .add:hover{background:var(--rust);color:#fff;border-color:var(--rust)}
+/* field test */
+.field{background:var(--slate);color:var(--sand)}
+.field .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,56px);align-items:center}
+.field h2{color:var(--paper);font-size:clamp(1.9rem,4.6vw,3rem)}
+.field p{color:#b6c2bc;font-size:.9rem;margin-top:12px;max-width:40ch}
+.weather{margin-top:20px;border-top:1px solid #3a464b}
+.weather div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #3a464b;font-size:.76rem;color:#c9d4ce;font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.weather b{color:var(--moss-lt);font-weight:500}
+.field .pic{aspect-ratio:4/4.4;overflow:hidden}
+.field .pic img{width:100%;height:100%;object-fit:cover}
+/* repair */
+.repair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.repair h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-bottom:12px}
+.repair p{color:#4a5559;font-size:.9rem;max-width:40ch;margin-bottom:14px}
+.rlist{border-top:1px solid #e0d7c6}
+.rlist div{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #e0d7c6;font-size:.8rem;color:#4a5559;align-items:baseline}
+.rlist b{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);min-width:74px}
+.repair .pic{aspect-ratio:1/1;overflow:hidden}
+.repair .pic img{width:100%;height:100%;object-fit:cover}
+/* checklist */
+.check{background:var(--paper);border:1px solid #e6ddcd;padding:clamp(18px,3vw,30px)}
+.check h3{font-size:1.4rem;margin-bottom:4px}
+.check p.small{font-size:.74rem;color:var(--dim);margin-bottom:14px}
+.klist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k{display:flex;gap:9px;align-items:flex-start;font-size:.78rem;color:#4a5559;cursor:pointer;padding:6px 8px;border:1px solid transparent;transition:.2s}
+.k:hover{border-color:#e0d7c6;background:#fffdf8}
+.k input{accent-color:var(--rust);margin-top:4px}
+.k span{flex:1}
+.k small{display:block;font-size:.62rem;color:var(--dim)}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{border-top:2px solid var(--rust);padding-top:13px}
+.rev .st{color:var(--rust);letter-spacing:2px;font-size:.78rem}
+.rev p{font-size:.83rem;color:#4a5559;margin:8px 0 10px}
+.rev b{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:var(--moss);color:var(--sand)}
+.final .tag{color:var(--moss-lt)}
+.final h2{color:#f4f0e6;font-size:clamp(2rem,5.2vw,3.6rem);max-width:18ch;margin:0 auto 12px}
+.final p{color:#c3d0c0;max-width:44ch;margin:0 auto 20px;font-size:.88rem}
+.form{display:flex;max-width:420px;margin:0 auto;border-bottom:1px solid var(--moss-lt)}
+.form input{flex:1;background:none;border:0;padding:11px 2px;font-family:'Barlow',sans-serif;font-size:.84rem;outline:none;color:var(--sand)}
+.form button{background:none;border:0;font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;cursor:pointer;padding:11px 2px;color:var(--moss-lt)}
+.msg{font-size:.66rem;color:#a9b8a5;margin-top:10px}
+footer{padding:34px 0 20px;background:var(--slate);color:var(--sand)}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+footer p{font-size:.74rem;color:#9aa8a2;margin-top:10px;max-width:28ch}
+footer h4{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--moss-lt);margin-bottom:9px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.74rem;color:#b6c2bc}
+footer a:hover{color:var(--moss-lt)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-family:'Barlow Condensed',sans-serif;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:#6d7b76}
+.sheet{position:fixed;inset:0;background:var(--sand);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:96px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;text-transform:uppercase;font-weight:600;padding:12px 0;border-bottom:1px solid #e0d7c6}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--slate);color:var(--sand);padding:12px 20px;font-family:'Barlow Condensed',sans-serif;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.85s cubic-bezier(.2,.75,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1020px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:450px}
+  .cats{grid-template-columns:1fr}
+  .cat{aspect-ratio:16/10}
+  .grid{grid-template-columns:1fr 1fr}
+  .field .in,.repair{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.6rem}
+  footer .cols{grid-template-columns:1fr}
+  .klist{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><svg viewBox="0 0 24 24"><path d="M3 20L12 3l9 17H3z"/><path d="M8 20l4-7 4 7"/></svg>NORTHBOUND</a>
+    <nav class="links"><a href="#gear">Gear</a><a href="#field">Field test</a><a href="#repair">Repairs</a><a href="#checklist">Kit list</a></nav>
+    <div class="navr"><a href="#" class="hide" style="font-size:.7rem">Journal</a><a href="#gear" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#gear">Gear</a><a href="#field">Field test</a><a href="#repair">Repairs</a><a href="#checklist">Kit list</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Tested at 62° north</div>
+      <h1 class="rev-in" style="margin-top:10px">Made for<br>the day<br><em>it turns.</em></h1>
+      <p class="rev-in">Shells, packs and layers built for wind that arrives sideways. Waterproof ratings we publish in full, and a repair service that outlives the warranty.</p>
+      <div class="cta rev-in"><a href="#gear" class="btn">Shop the kit →</a><a href="#field" class="btn o">Read the field test</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80" alt="Hiker in wet mountain weather" width="800" height="860"></div>
+      <div class="frame"></div>
+      <div class="meta"><span>Lofoten · 04:20</span><span>6 °C · 18 m/s</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="t" id="mq">
+    <span>20,000 mm waterproof</span><span>·</span><span><b>Repaired, not replaced</b></span><span>·</span><span>PFC-free DWR</span><span>·</span><span>Recycled face fabric</span><span>·</span>
+    <span>20,000 mm waterproof</span><span>·</span><span><b>Repaired, not replaced</b></span><span>·</span><span>PFC-free DWR</span><span>·</span><span>Recycled face fabric</span><span>·</span>
+  </div>
+</div>
+
+<section id="gear">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">The range</div><h2 style="margin-top:8px">Three layers.<br>One system.</h2></div><p>Base, mid, shell. Buy the shell once and the layers as they wear out.</p></div>
+    <div class="cats">
+      <a href="#list" class="cat rev-in"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80" alt="Shell jackets" loading="lazy"><div class="ov"><small>Layer 03</small><h3>Shells</h3></div></a>
+      <a href="#list" class="cat rev-in"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80" alt="Backpacks" loading="lazy"><div class="ov"><small>Carry</small><h3>Packs</h3></div></a>
+      <a href="#list" class="cat rev-in"><img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=600&q=80" alt="Camp gear" loading="lazy"><div class="ov"><small>Camp</small><h3>Shelter</h3></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="list" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid">
+      <article class="g rev-in"><div class="ph"><span class="badge">Best seller</span><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=500&q=80" alt="Hard shell jacket" loading="lazy"></div><div class="b"><h3>Fjell Shell</h3><div class="spec">3-layer · 20k/20k · 420 g</div><div class="foot"><span class="pr">€340</span><button class="add" data-n="Fjell Shell">Add</button></div></div></article>
+      <article class="g rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=500&q=80" alt="Hiking backpack" loading="lazy"></div><div class="b"><h3>Traverse 38</h3><div class="spec">38 L · 1.1 kg · ripstop</div><div class="foot"><span class="pr">€185</span><button class="add" data-n="Traverse 38">Add</button></div></div></article>
+      <article class="g rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=500&q=80" alt="Camp shelter" loading="lazy"></div><div class="b"><h3>Wind Shelter</h3><div class="spec">2-person · 1.6 kg · 4-season</div><div class="foot"><span class="pr">€420</span><button class="add" data-n="Wind Shelter">Add</button></div></div></article>
+      <article class="g rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=500&q=80" alt="Insulated mid layer" loading="lazy"></div><div class="b"><h3>Loft Mid</h3><div class="spec">Recycled synthetic · 480 g</div><div class="foot"><span class="pr">€195</span><button class="add" data-n="Loft Mid">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="field" id="field">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:var(--moss-lt)">Field test</div>
+      <h2 style="margin-top:8px">Fourteen days<br>in Lofoten.</h2>
+      <p>Our shell was worn for two weeks of horizontal rain, then washed and re-tested. These are the numbers, including the ones that are not flattering.</p>
+      <div class="weather">
+        <div><span>Rainfall</span><b>212 mm</b></div>
+        <div><span>Wind, peak</span><b>24 m/s</b></div>
+        <div><span>Days fully dry</span><b>3 of 14</b></div>
+        <div><span>Water ingress</span><b>None at seams</b></div>
+        <div><span>Wet-out on cuffs</span><b>Day 11</b></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="Mountain landscape in rain" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="repair">
+  <div class="wrap repair">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80" alt="Gear repair bench" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Repairs</div>
+      <h2 style="margin-top:8px">We fix it,<br>whatever year.</h2>
+      <p>Zips, seams, panels, buckles. Send it in and we will quote before we start. Most repairs are under €30 and come back within ten days.</p>
+      <div class="rlist">
+        <div><b>Zip</b><span>Replaced at the workshop, €26–38.</span></div>
+        <div><b>Seam</b><span>Re-taped and pressure tested, €18.</span></div>
+        <div><b>Panel</b><span>Matched fabric, colour may differ slightly, €34.</span></div>
+        <div><b>Buckle</b><span>Free, you pay postage only.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="checklist" style="padding-top:0">
+  <div class="wrap">
+    <div class="check rev-in">
+      <h3>The wet-day kit list</h3>
+      <p class="small">Tick what you already own. We will only suggest the gaps.</p>
+      <div class="klist" id="klist">
+        <label class="k"><input type="checkbox"><span>Waterproof shell<small>Hood that fits a helmet</small></span></label>
+        <label class="k"><input type="checkbox"><span>Warm mid layer<small>Synthetic, not cotton</small></span></label>
+        <label class="k"><input type="checkbox"><span>Spare socks<small>Two pairs, wool</small></span></label>
+        <label class="k"><input type="checkbox"><span>Map and compass<small>Battery-free backup</small></span></label>
+        <label class="k"><input type="checkbox"><span>Head torch<small>Plus spare batteries</small></span></label>
+        <label class="k"><input type="checkbox"><span>Emergency shelter<small>Bag, not blanket</small></span></label>
+        <label class="k"><input type="checkbox"><span>Water, 1.5 L<small>Plus filter if refilling</small></span></label>
+        <label class="k"><input type="checkbox"><span>Repair tape<small>Ten grams, saves the day</small></span></label>
+      </div>
+      <p class="small" id="kout" style="margin:12px 0 0">0 of 8 packed.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Three Scottish winters on the same shell. The cuffs have wet out, the jacket has not leaked.”</p><b>— Callum, Fort William</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Sent a 2016 jacket in for a new zip. Came back repaired for €31. No argument, no upsell.”</p><b>— Ingrid, Trondheim</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“Fits true to size but the hood is enormous. Fine with a helmet, odd without.”</p><b>— Marc, Chamonix</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">Weather notes</div>
+    <h2 style="margin-top:8px">A short email<br>when it matters.</h2>
+    <p>New field tests, repair stories and the occasional close-out on last season's colourways.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">Roughly once a month. No urgency.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:1rem">NORTHBOUND</div><p>Outdoor gear from Bergen, built for wet and cold. Repaired for life.</p></div>
+      <div><h4>Gear</h4><ul><li><a href="#gear">Shells</a></li><li><a href="#gear">Packs</a></li><li><a href="#gear">Shelter</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#field">Field tests</a></li><li><a href="#checklist">Kit list</a></li><li><a href="#">Materials</a></li></ul></div>
+      <div><h4>Service</h4><ul><li><a href="#repair">Repairs</a></li><li><a href="#">Warranty</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Northbound AS</span><span>Bergen · 60° north</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+  const ks = [...document.querySelectorAll('#klist input')];
+  ks.forEach(k => k.addEventListener('change', () => {
+    const done = ks.filter(x => x.checked).length;
+    document.getElementById('kout').textContent = done + ' of 8 packed' + (done === 8 ? ' — you are ready.' : '.');
+  }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Subscribed. See you when the weather turns.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

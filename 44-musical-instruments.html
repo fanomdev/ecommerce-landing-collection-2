@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESONANCE — Guitars and Instruments, Set Up by Hand</title>
+<meta name="description" content="Resonance sells acoustic guitars, basses and keyboards, each set up by a luthier before it ships. 30-day trial in your own room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--char:#141210;--char2:#1d1a17;--wood:#3b2c1f;--amber:#c98f47;--amber-lt:#e8c48c;--cream:#f4ece0;--paper:#fbf6ec;--dim:#9b9082;--line:#2c2823}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--char);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.04;letter-spacing:-.005em}
+h1 em,h2 em{font-style:italic;color:var(--amber-lt)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.54rem;letter-spacing:.32em;text-transform:uppercase;color:var(--amber)}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(20,18,16,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.25rem;letter-spacing:.3em}
+.links{display:flex;gap:28px}
+.links a{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#bdb1a0;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--amber);transition:.35s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:14px;align-items:center;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
+.navr .bag{border:1px solid #3a342c;padding:9px 16px;transition:.25s}
+.navr .bag:hover{background:var(--amber);color:var(--char);border-color:var(--amber)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--cream);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+.hero{padding:clamp(104px,12vw,146px) 0 clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:50vw;height:70vh;background:radial-gradient(ellipse at 70% 40%,rgba(201,143,71,.14),transparent 62%);top:0;right:0;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,5vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,7.2vw,5.6rem);margin-top:14px}
+.hero p{max-width:38ch;color:#b8ac9b;margin:18px 0 24px;font-size:.94rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--amber);color:#1a1510;padding:15px 26px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:.25s;border:1px solid var(--amber);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--amber-lt);border-color:var(--amber-lt)}
+.btn.o{background:none;color:var(--cream);border-color:#3a342c}
+.btn.o:hover{background:var(--cream);color:var(--char);border-color:var(--cream)}
+.vis{position:relative}
+.vis .ph{aspect-ratio:4/4.5;overflow:hidden;background:#221d18}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.2s;filter:saturate(.92)}
+.vis:hover .ph img{transform:scale(1.04)}
+.vis .tag2{position:absolute;bottom:14px;left:14px;background:rgba(20,18,16,.85);border:1px solid var(--line);padding:8px 13px;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-lt)}
+/* hertz */
+.hertz{display:flex;gap:2px;align-items:flex-end;height:26px;margin-top:22px}
+.hertz i{flex:1;background:var(--amber);opacity:.35;display:block;border-radius:1px;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--char2)}
+.strip div{padding:16px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;display:block;color:var(--amber-lt)}
+.strip small{font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(48px,7vw,88px) 0}
+.head{max-width:560px;margin:0 auto clamp(28px,4vw,44px);text-align:center}
+.head h2{font-size:clamp(2rem,4.6vw,3.1rem);margin:10px 0}
+.head p{color:#a99e8e;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2.2vw,20px)}
+.p{background:var(--char2);border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column}
+.p:hover{transform:translateY(-5px);border-color:rgba(201,143,71,.5)}
+.p .ph{aspect-ratio:1/1;overflow:hidden;position:relative;background:#211c17}
+.p .ph img{width:100%;height:100%;object-fit:cover;transition:1s;filter:saturate(.9)}
+.p:hover .ph img{transform:scale(1.05);filter:saturate(1.05)}
+.p .shp{position:absolute;top:9px;left:9px;background:rgba(20,18,16,.85);border:1px solid var(--line);padding:3px 8px;font-size:.46rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.p .b{padding:16px;flex:1;display:flex;flex-direction:column}
+.p h3{font-size:1.3rem}
+.p .sub{font-size:.62rem;color:var(--dim);margin:3px 0 11px}
+.p .specs2{display:flex;gap:12px;font-size:.6rem;color:#b3a795;border-top:1px solid var(--line);padding-top:9px;margin-bottom:11px}
+.p .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.p .pr{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--amber-lt)}
+.p .add{background:none;border:0;color:var(--cream);font-family:'Jost',sans-serif;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid var(--amber);padding-bottom:2px}
+.p .add:hover{color:var(--amber)}
+/* setup */
+.setup{background:var(--char2);border-block:1px solid var(--line)}
+.setup .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,56px);align-items:center}
+.setup h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+.setup p{color:#a99e8e;font-size:.9rem;margin-top:12px;max-width:40ch}
+.nums2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:20px}
+.nums2 div{background:var(--char2);padding:14px}
+.nums2 b{font-family:'Cormorant Garamond',serif;font-size:1.3rem;display:block;color:var(--cream);line-height:1.1}
+.nums2 small{font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.setup .pic{aspect-ratio:4/4.2;overflow:hidden}
+.setup .pic img{width:100%;height:100%;object-fit:cover}
+/* tone */
+.tone{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.tone h2{font-size:clamp(1.9rem,4.2vw,2.9rem);margin-bottom:12px}
+.tone p{color:#b8ac9b;font-size:.9rem;max-width:40ch;margin-bottom:16px}
+.tonectl{border:1px solid var(--line);background:var(--char2);padding:18px}
+.tonectl .row{display:flex;justify-content:space-between;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,#8a6b45,#c98f47,#e8c48c);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cream);border:3px solid var(--amber);cursor:pointer}
+.tonectl .out{display:flex;justify-content:space-between;align-items:flex-end;margin-top:13px}
+.tonectl .out b{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--amber-lt);display:block}
+.tonectl small{font-size:.62rem;color:var(--dim)}
+.tone .pic{aspect-ratio:1/1.1;overflow:hidden}
+.tone .pic img{width:100%;height:100%;object-fit:cover}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{border-top:1px solid var(--amber);padding-top:14px}
+.rev p{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.5;color:#d6cabb;margin-bottom:9px}
+.rev b{font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(201,143,71,.12),transparent 62%);border-top:1px solid var(--line)}
+.final h2{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch;margin:0 auto 12px}
+.final p{color:#a99e8e;max-width:44ch;margin:0 auto 20px;font-size:.88rem}
+.form{display:flex;max-width:420px;margin:0 auto;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.form input{flex:1;background:none;border:0;padding:12px 14px;font-family:'Jost',sans-serif;font-size:.84rem;outline:none;color:var(--cream)}
+.form button{background:var(--amber);border:0;color:#1a1510;padding:0 18px;font-family:'Jost',sans-serif;font-size:.54rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.msg{font-size:.64rem;color:var(--dim);margin-top:10px}
+footer{padding:36px 0 20px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:22px;padding-bottom:22px}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:9px;font-weight:400}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.75rem;color:#b3a795}
+footer a:hover{color:var(--amber)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:#6b6257}
+.sheet{position:fixed;inset:0;background:var(--char);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Cormorant Garamond',serif;font-size:1.9rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;color:var(--cream);font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--amber);color:#1a1510;padding:12px 20px;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.95s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:430px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .setup .in,.tone{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.6rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">RESONANCE</a>
+    <nav class="links"><a href="#shop">Instruments</a><a href="#setup">Set-up</a><a href="#tone">Tone</a><a href="#reviews">Players</a></nav>
+    <div class="navr"><a href="#" class="hide">Lessons</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Instruments</a><a href="#setup">Set-up</a><a href="#tone">Tone</a><a href="#reviews">Players</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Set up by a luthier · 30-day trial</div>
+      <h1 class="rev-in" style="margin-top:14px">An instrument<br>should feel<br><em>inevitable.</em></h1>
+      <p class="rev-in">Every guitar leaves here with the action lowered, the nut filed and the intonation checked. You should not need a set-up appointment on day one.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Browse instruments →</a><a href="#setup" class="btn o">What we adjust</a></div>
+      <div class="hertz" id="hz" aria-hidden="true"></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80" alt="Acoustic guitar" width="800" height="900"></div>
+      <div class="tag2">Sitka spruce · Rosewood</div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(22px,3.5vw,34px)">
+    <div class="strip rev-in">
+      <div><b>Luthier set-up</b><small>Included, every instrument</small></div>
+      <div><b>30 days</b><small>Play it in your room</small></div>
+      <div><b>2 yr</b><small>Adjustment service</small></div>
+      <div><b>Free</b><small>Strings for a year</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">The room</div><h2>Three instruments,<br>three voices.</h2><p>An acoustic for the sofa, a bass for the band, a keyboard for the desk.</p></div>
+    <div class="grid">
+      <article class="p rev-in"><div class="ph"><span class="shp">Dreadnought</span><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=500&q=80" alt="Acoustic guitar" loading="lazy"></div><div class="b"><h3>Model 28</h3><div class="sub">Solid spruce top · rosewood back</div><div class="specs2"><span>1.75" nut</span><span>25.4" scale</span></div><div class="foot"><span class="pr">€1,240</span><button class="add" data-n="Model 28">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="shp">4-string</span><img src="https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?auto=format&fit=crop&w=500&q=80" alt="Bass guitar" loading="lazy"></div><div class="b"><h3>Low Boy</h3><div class="sub">Alder body · maple neck</div><div class="specs2"><span>34" scale</span><span>9.5 lb</span></div><div class="foot"><span class="pr">€880</span><button class="add" data-n="Low Boy">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="shp">61 keys</span><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=500&q=80" alt="Keyboard" loading="lazy"></div><div class="b"><h3>Studio 61</h3><div class="sub">Semi-weighted · USB-C · 6 kg</div><div class="specs2"><span>61 keys</span><span>Bluetooth</span></div><div class="foot"><span class="pr">€640</span><button class="add" data-n="Studio 61">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="setup" id="setup">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag">Set-up</div>
+      <h2 style="margin-top:8px">Seven things,<br>before it ships.</h2>
+      <p>We do not unbox and forward. Every instrument is played for twenty minutes, adjusted, and played again before it is packed.</p>
+      <div class="nums2">
+        <div><b>1.8 mm</b><small>Action at 12th fret, low E</small></div>
+        <div><b>0.010"</b><small>Neck relief</small></div>
+        <div><b>±2 cents</b><small>Intonation at 12th</small></div>
+        <div><b>20 min</b><small>Played before dispatch</small></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?auto=format&fit=crop&w=800&q=80" alt="Luthier workbench" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="tone">
+  <div class="wrap tone">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80" alt="Guitar body detail" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Tone</div>
+      <h2 style="margin-top:8px">Bright to warm,<br>and where you sit.</h2>
+      <p>Strings and playing position move the tone more than most people expect. Slide across and read what changes.</p>
+      <div class="tonectl">
+        <div class="row"><span>Bright</span><span>Warm</span></div>
+        <input type="range" id="toneRange" min="1" max="5" step="1" value="3" aria-label="Tone brightness">
+        <div class="out"><div><b id="toneName">Balanced</b><small id="toneNote">Phosphor bronze, 12–53</small></div><div style="text-align:right"><small>Best for</small><b id="toneUse" style="font-size:.9rem">Fingerstyle</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><p>“The action was already where I would have paid someone to put it. First guitar I have not needed to touch.”</p><b>— Tomas, Ghent</b></div>
+      <div class="rev rev-in"><p>“Trial period is real. I sent the first one back and swapped for the smaller body, no argument.”</p><b>— Nell, Bristol</b></div>
+      <div class="rev rev-in"><p>“They included a truss rod wrench and a note with the measurements. Small thing, but it tells you who packed it.”</p><b>— Rui, Porto</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">The practice letter</div>
+    <h2 style="margin-top:10px">One thing to<br>practise a week.</h2>
+    <p>A short exercise, a listening recommendation and occasionally a new arrival. No spam, no countdown timers.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">Weekly. About four minutes to read.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:1rem">RESONANCE</div><p>Instruments from Utrecht, set up by hand before they ship.</p></div>
+      <div><h4>Instruments</h4><ul><li><a href="#shop">Acoustic</a></li><li><a href="#shop">Bass</a></li><li><a href="#shop">Keys</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#setup">Set-up</a></li><li><a href="#tone">Tone</a></li><li><a href="#">Lessons</a></li></ul></div>
+      <div><h4>Service</h4><ul><li><a href="#">Adjustments</a></li><li><a href="#">Repairs</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Resonance Instruments</span><span>Utrecht · Play it first</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+
+  // decorative waveform
+  const hz = document.getElementById('hz');
+  for (let i = 0; i < 46; i++) {
+    const b = document.createElement('i');
+    b.style.animationDelay = (i * 0.06) + 's';
+    b.style.height = (30 + Math.abs(Math.sin(i / 3)) * 70) + '%';
+    hz.appendChild(b);
+  }
+
+  const tones = {
+    1:['Bright','80/20 bronze, 10–47 · maple body','Flatpicking'],
+    2:['Bright-warm','80/20 bronze, 11–52','Strumming'],
+    3:['Balanced','Phosphor bronze, 12–53','Fingerstyle'],
+    4:['Warm','Phosphor bronze, 13–56','Open chords'],
+    5:['Deep','Nickel bronze, heavy gauge','Dropped tunings']
+  };
+  const tr = document.getElementById('toneRange');
+  function setT(v){
+    const x = tones[v];
+    document.getElementById('toneName').textContent = x[0];
+    document.getElementById('toneNote').textContent = x[1];
+    document.getElementById('toneUse').textContent = x[2];
+  }
+  tr.addEventListener('input', () => setT(tr.value));
+  setT(tr.value);
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Welcome. First exercise on Monday.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

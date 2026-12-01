@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FENNEL &amp; CLAY — Grown, Not Formulated</title>
+<meta name="description" content="Fennel & Clay makes small-batch organic balms, clays and oils from six farms. COSMOS certified, plastic free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#eef0e4;--paper:#fbfbf4;--moss:#3c4a2f;--moss2:#556b41;--clay:#b4694a;--clay-lt:#d9a487;--ink:#2b3025;--ink2:#58604e;--dim:#8a9280;--line:#dde2d1}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--leaf);color:var(--ink);font-family:'Quicksand',sans-serif;font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Quicksand',sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.script{font-family:'Caveat',cursive;font-weight:600;color:var(--clay);letter-spacing:.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--moss2);font-weight:600}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(251,251,244,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand{font-weight:600;font-size:1.02rem;letter-spacing:.16em;display:flex;align-items:center;gap:9px;text-transform:uppercase}
+.brand svg{width:20px;height:20px;stroke:var(--moss);fill:none;stroke-width:1.5}
+.links{display:flex;gap:26px}
+.links a{font-size:.72rem;font-weight:500;color:#45503d;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--clay);border-radius:2px;transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:12px;align-items:center}
+.bagbtn{background:var(--moss);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+.burger i:first-child{top:4px}.burger i:last-child{bottom:4px}
+/* hero */
+.hero{padding:clamp(104px,12vw,140px) 0 clamp(30px,5vw,50px);position:relative;overflow:hidden}
+.leafbg{position:absolute;right:-8%;top:-6%;width:52vw;height:52vw;border-radius:60% 40% 55% 45%/50% 60% 40% 50%;background:linear-gradient(140deg,#e2e8d0,#cfdab8);opacity:.65;filter:blur(2px);z-index:0}
+.hero .in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.8rem)}
+.hero .script{display:block;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:-6px}
+.hero p{max-width:38ch;color:var(--ink2);margin:20px 0 26px;font-size:.96rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--moss);color:var(--paper);padding:15px 26px;border-radius:99px;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:.3s;border:1px solid var(--moss);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--clay);border-color:var(--clay)}
+.btn.o{background:none;color:var(--moss);border-color:#bcc9a8}
+.btn.o:hover{background:var(--moss);color:var(--paper);border-color:var(--moss)}
+.vis{position:relative}
+.vis .photo{aspect-ratio:4/4.4;overflow:hidden;border-radius:46% 54% 12px 12px/38% 42% 12px 12px;background:#e7ebd8;border:1px solid #d5ddc2}
+.vis .photo img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+.vis:hover .photo img{transform:scale(1.05)}
+.vis .note{position:absolute;left:-16px;bottom:22px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 18px 36px -30px rgba(43,48,37,.6);max-width:190px}
+.vis .note b{display:block;font-size:.8rem}
+.vis .note small{font-size:.62rem;color:var(--dim)}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--paper)}
+.strip div{padding:18px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-size:.9rem;font-weight:600}
+.strip small{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+/* sections */
+section{padding:clamp(52px,7vw,92px) 0}
+.head{max-width:580px;margin:0 auto clamp(30px,4vw,46px);text-align:center}
+.head h2{font-size:clamp(1.9rem,4.4vw,3rem);margin:10px 0}
+.head p{color:var(--ink2);font-size:.92rem}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,24px)}
+.jar{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.jar:hover{transform:translateY(-5px);box-shadow:0 24px 40px -36px rgba(43,48,37,.5)}
+.jar .ph{aspect-ratio:1/1;overflow:hidden;background:#e9edda}
+.jar .ph img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.jar:hover .ph img{transform:scale(1.05)}
+.jar .b{padding:18px;flex:1;display:flex;flex-direction:column}
+.jar .k{font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:600}
+.jar h3{font-size:1.16rem;margin:5px 0 6px}
+.jar p{font-size:.8rem;color:var(--ink2);margin-bottom:14px}
+.jar .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.jar .pr{font-weight:600;font-size:.92rem}
+.jar .add{background:none;border:0;font-family:'Quicksand',sans-serif;font-size:.56rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--moss2);cursor:pointer;border-bottom:1px solid #b9c9a3;padding-bottom:2px}
+.jar .add:hover{color:var(--clay)}
+/* farms */
+.farms{background:var(--moss);color:#eef1e3;border-radius:0}
+.farms .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.farms h2{color:#f3f5ea;font-size:clamp(1.9rem,4.2vw,3rem)}
+.farms .script{color:var(--clay-lt);font-size:1.7rem;display:block;margin-bottom:2px}
+.farms p{color:#c2ccb4;font-size:.9rem;margin-top:16px;max-width:40ch}
+.farmlist{margin-top:22px;border-top:1px solid rgba(238,241,227,.2)}
+.farmlist div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(238,241,227,.2);font-size:.78rem;color:#cfd8c2}
+.farmlist b{color:#f3f5ea;font-weight:500}
+.farms .pic{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5}
+.farms .pic img{width:100%;height:100%;object-fit:cover}
+.farms .pic .stamp{position:absolute;bottom:14px;left:14px;background:rgba(60,74,47,.9);border:1px solid rgba(238,241,227,.3);border-radius:99px;padding:7px 14px;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase}
+/* ritual */
+.ritual{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,60px);align-items:center}
+.ritual h2{font-size:clamp(1.8rem,4vw,2.9rem);margin:8px 0 16px}
+.ritual p{color:var(--ink2);font-size:.9rem;margin-bottom:14px;max-width:42ch}
+.steps{list-style:none;margin-top:18px}
+.steps li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.84rem;color:var(--ink2)}
+.steps li b{width:26px;height:26px;border-radius:50%;background:#e6ecd6;color:var(--moss);display:grid;place-items:center;font-size:.7rem;flex:0 0 auto}
+.ritual .pic{border-radius:20px;overflow:hidden;aspect-ratio:1/1}
+.ritual .pic img{width:100%;height:100%;object-fit:cover}
+/* values */
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.val{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--paper);transition:.25s}
+.val:hover{background:#f5f7ec;transform:translateY(-3px)}
+.val .n{font-family:'Caveat',cursive;font-size:1.8rem;color:var(--clay);line-height:1}
+.val h3{font-size:1.05rem;margin:8px 0 6px}
+.val p{font-size:.78rem;color:var(--ink2)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.rev .st{color:var(--clay);letter-spacing:2px;font-size:.8rem}
+.rev p{font-size:.84rem;color:var(--ink2);margin:8px 0 10px}
+.rev b{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+/* cta */
+.final{text-align:center}
+.final h2{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch;margin:6px auto 14px}
+.final p{color:var(--ink2);max-width:44ch;margin:0 auto 24px;font-size:.9rem}
+.form{display:flex;max-width:430px;margin:0 auto;border-bottom:1px solid var(--moss)}
+.form input{flex:1;background:none;border:0;padding:13px 2px;font-family:'Quicksand',sans-serif;font-size:.86rem;outline:none}
+.form button{background:none;border:0;font-family:'Quicksand',sans-serif;font-size:.58rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:13px 2px;color:var(--moss2)}
+.msg{font-size:.68rem;color:var(--dim);margin-top:10px}
+footer{padding:38px 0 22px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+footer p{font-size:.76rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--moss2);margin-bottom:10px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.78rem;color:var(--ink2)}
+footer a:hover{color:var(--clay)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-size:.62rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-size:1.5rem;font-weight:600;padding:14px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:22px;right:24px;background:none;border:0;font-size:1.5rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--moss);color:var(--paper);border-radius:99px;padding:12px 20px;font-size:.62rem;font-weight:600;letter-spacing:.12em;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(20px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:420px}
+  .leafbg{width:80vw;height:80vw;right:-30%;opacity:.5}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .farms .in,.ritual{grid-template-columns:1fr}
+  .vals{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.4rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-7 3-12 9-14-1 8-4 12-9 14z"/><path d="M12 21C12 14 9 9 3 7c1 8 4 12 9 14z"/></svg>Fennel &amp; Clay</a>
+    <nav class="links"><a href="#shop">Shop</a><a href="#farms">The farms</a><a href="#ritual">Ritual</a><a href="#reviews">Reviews</a></nav>
+    <div class="navr"><a href="#" class="hide" style="font-size:.72rem;font-weight:500">Journal</a><a href="#shop" class="bagbtn" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Shop</a><a href="#farms">The farms</a><a href="#ritual">Ritual</a><a href="#reviews">Reviews</a>
+</nav>
+
+<section class="hero">
+  <div class="leafbg" aria-hidden="true"></div>
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">COSMOS organic · Six farms</div>
+      <h1 class="rev-in" style="margin-top:14px"><span class="script">grown, then</span>Blended by<br>hand, in small<br>batches.</h1>
+      <p class="rev-in">Balms, clays and oils made from six ingredients we can trace to a field. No fillers, no fragrance, no plastic — just the plant and the jar.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Shop the shelf →</a><a href="#farms" class="btn o">Meet the growers</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="photo"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80" alt="Organic beauty jars with botanical ingredients" width="900" height="990"></div>
+      <div class="note"><b>Batch 214</b><small>Poured 12 March · 240 jars</small></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="strip rev-in">
+      <div><b>COSMOS Organic</b><small>Certified, not implied</small></div>
+      <div><b>6 ingredients</b><small>Average per product</small></div>
+      <div><b>Glass only</b><small>Return and refill</small></div>
+      <div><b>Small batch</b><small>240 jars at a time</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">The shelf</div><h2>Five things,<br>one field.</h2><p>We make what the harvest allows. When the clay runs out, the cleanser waits until spring.</p></div>
+    <div class="grid">
+      <article class="jar rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80" alt="Clay cleanser jar" loading="lazy"></div><div class="b"><div class="k">Cleanse</div><h3>Green Clay Balm</h3><p>Kaolin and fennel oil. Melts makeup, leaves the barrier alone.</p><div class="foot"><span class="pr">€32</span><button class="add" data-n="Green Clay Balm">Add</button></div></div></article>
+      <article class="jar rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80" alt="Botanical face oil" loading="lazy"></div><div class="b"><div class="k">Oil</div><h3>Field Serum</h3><p>Camelina, calendula and nothing else. Three drops, morning and night.</p><div class="foot"><span class="pr">€38</span><button class="add" data-n="Field Serum">Add</button></div></div></article>
+      <article class="jar rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=600&q=80" alt="Herbal body balm" loading="lazy"></div><div class="b"><div class="k">Body</div><h3>Meadow Balm</h3><p>Beeswax, nettle and sweet almond. For hands that work outside.</p><div class="foot"><span class="pr">€26</span><button class="add" data-n="Meadow Balm">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="farms" id="farms">
+  <div class="wrap in">
+    <div class="rev-in">
+      <span class="script">traceable to the row</span>
+      <h2>Six farms.<br>We know all six.</h2>
+      <p>Every ingredient has a grower, a field and a harvest date on the batch card inside the box. If a harvest is bad, we skip the batch rather than buy elsewhere.</p>
+      <div class="farmlist">
+        <div><span>Kaolin clay</span><b>Cornwall, UK</b></div>
+        <div><span>Camelina oil</span><b>Skåne, Sweden</b></div>
+        <div><span>Calendula</span><b>Provence, France</b></div>
+        <div><span>Fennel</span><b>Tuscany, Italy</b></div>
+        <div><span>Beeswax</span><b>Clare, Ireland</b></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80" alt="Herb and vegetable garden rows" loading="lazy"><span class="stamp">Harvest 2026</span></div>
+  </div>
+</section>
+
+<section id="ritual">
+  <div class="wrap ritual">
+    <div class="rev-in">
+      <div class="tag">The ritual</div>
+      <h2>Three minutes,<br>not twelve steps.</h2>
+      <p>Our whole routine fits on a shelf the width of a hand. Nothing needs a separate tool, a cotton pad, or an explanation.</p>
+      <ul class="steps">
+        <li><b>1</b><span>Warm a pea of balm between your palms and massage over dry skin.</span></li>
+        <li><b>2</b><span>Remove with a warm, damp cloth. No foaming, no squeak.</span></li>
+        <li><b>3</b><span>Three drops of serum while the skin is still slightly damp.</span></li>
+      </ul>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=800&q=80" alt="Skincare ritual on a wooden shelf" loading="lazy"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">How we work</div><h2>Slow on purpose.</h2></div>
+    <div class="vals">
+      <div class="val rev-in"><div class="n">01</div><h3>Harvest-led</h3><p>We make five hundred jars when the calendula is good, and none when it is not.</p></div>
+      <div class="val rev-in"><div class="n">02</div><h3>Refill, don't rebuy</h3><p>Return the jar to any stockist for €4 off the refill. We sterilise and reuse it.</p></div>
+      <div class="val rev-in"><div class="n">03</div><h3>No fragrance</h3><p>What you smell is the plant. That is why the balm smells like a garden, not a candle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">Reviews</div><h2>From people<br>with real skin.</h2></div>
+    <div class="revs">
+      <div class="rev rev-in"><span class="st">★★★★★</span><p>“The clay balm removed a full face of makeup without stinging my eyes once. I am on jar four.”</p><b>— Rosie, Bristol</b></div>
+      <div class="rev rev-in"><span class="st">★★★★★</span><p>“Bought it for the jar, stayed for the batch card. I know which field my calendula came from.”</p><b>— Jonas, Malmö</b></div>
+      <div class="rev rev-in"><span class="st">★★★★☆</span><p>“The balm is solid in winter, so I warm the jar in my hands first. Small thing, worth knowing.”</p><b>— Aisling, Galway</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">Harvest notes</div>
+    <span class="script" style="display:block;font-size:1.8rem;margin-top:6px">slow letters</span>
+    <h2>Four notes a year,<br>when we make a batch.</h2>
+    <p>What we poured, what the weather did, and what is coming next. No launches, no countdowns.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Join</button></form>
+    <div class="msg" id="msg">Two hundred words, four times a year.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.9rem">Fennel &amp; Clay</div><p>Small-batch organic beauty from Somerset. Six farms, five products, one shelf.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Cleanse</a></li><li><a href="#shop">Oil</a></li><li><a href="#shop">Body</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#farms">The farms</a></li><li><a href="#ritual">Ritual</a></li><li><a href="#">Batch cards</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Refills</a></li><li><a href="#">Stockists</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Fennel &amp; Clay Ltd</span><span>Somerset · Grown, not formulated</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 22);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag');
+  let n = 0, t;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added to bag';
+    toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1800);
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'You will hear from us at the next harvest.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

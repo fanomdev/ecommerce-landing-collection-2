@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLUX BEAUTY — Colour That Keeps Up</title>
+<meta name="description" content="FLUX makes high-pigment lip, cheek and eye colour with 40 shades of foundation. Build your own palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--hot:#ff2e88;--ink:#170f1c;--wine:#3d0f2b;--blush:#ffd6e5;--cream:#fff8f2;--white:#fff;--dim:#7a6874;--line:#f0dbe4;--lime:#d4ff3f}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Manrope',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Syne',sans-serif;font-weight:700;line-height:.98;letter-spacing:-.035em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.tag{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.35s}
+header.solid{background:rgba(255,248,242,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.04em;display:flex;align-items:center;gap:7px}
+.brand i{width:14px;height:14px;background:var(--hot);border-radius:50% 50% 0 50%;display:block}
+.links{display:flex;gap:26px}
+.links a{font-size:.72rem;font-weight:500;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--hot);transform:scaleX(0);transition:.25s;transform-origin:left}
+.links a:hover::after{transform:scaleX(1)}
+.navr{display:flex;gap:10px;align-items:center}
+.navr .bag{background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:99px;font-size:.64rem;letter-spacing:.08em;font-weight:600}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:4px}.burger i:last-child{bottom:4px}
+/* hero */
+.hero{position:relative;padding:clamp(100px,12vw,140px) 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;width:44vw;height:44vw;background:var(--blush);border-radius:50%;top:-16vw;right:-10vw;filter:blur(6px);opacity:.85}
+.hero .in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,50px);align-items:center}
+.hero h1{font-size:clamp(3rem,8.6vw,7rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.hero p{max-width:36ch;color:#4d3b46;margin:20px 0 26px;font-size:.96rem;font-weight:400}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--hot);color:#fff;padding:15px 28px;border-radius:99px;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--hot);transition:.25s;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.o{background:none;color:var(--ink);border-color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--cream)}
+.hero .vis{position:relative;aspect-ratio:4/4.4;border-radius:180px 180px 16px 16px;overflow:hidden;background:var(--wine)}
+.hero .vis img{width:100%;height:100%;object-fit:cover}
+.hero .swatch-float{position:absolute;bottom:14px;right:-8px;background:var(--white);border-radius:14px;padding:10px;display:flex;gap:6px;box-shadow:0 20px 40px -30px rgba(23,15,28,.6)}
+.hero .swatch-float span{width:26px;height:26px;border-radius:50%;cursor:pointer;transition:.2s;border:1px solid rgba(0,0,0,.06)}
+.hero .swatch-float span:hover{transform:translateY(-3px) scale(1.1)}
+/* marquee */
+.marquee{background:var(--ink);color:var(--cream);padding:12px 0;overflow:hidden;margin-top:clamp(28px,4vw,52px)}
+.marquee .t{display:flex;width:max-content;animation:mv 26s linear infinite}
+.marquee span{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:22px}
+.marquee span::after{content:"●";color:var(--hot);font-size:.5rem}
+@keyframes mv{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(52px,7vw,90px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:32px}
+.head h2{font-size:clamp(2rem,5vw,3.6rem)}
+.head p{max-width:32ch;color:var(--dim);font-size:.86rem;font-weight:500}
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,22px)}
+.prod{background:var(--white);border-radius:16px;overflow:hidden;transition:.3s;border:1px solid var(--line);position:relative}
+.prod:hover{transform:translateY(-5px);box-shadow:0 26px 44px -36px rgba(23,15,28,.5)}
+.prod .ph{position:relative;aspect-ratio:1/1.1;overflow:hidden;background:#f7e6ee}
+.prod .ph img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.prod:hover .ph img{transform:scale(1.05)}
+.prod .flag{position:absolute;top:9px;left:9px;background:var(--lime);color:var(--ink);font-family:'Syne',sans-serif;font-weight:700;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:99px}
+.prod .b{padding:14px 14px 16px}
+.prod h3{font-size:1rem;letter-spacing:-.02em;font-weight:700}
+.prod .kind{font-size:.64rem;color:var(--dim);margin:3px 0 10px;font-weight:500}
+.prod .dots{display:flex;gap:4px;margin-bottom:12px}
+.prod .dots span{width:16px;height:16px;border-radius:50%;cursor:pointer;border:1px solid rgba(0,0,0,.08)}
+.prod .dots span.on{box-shadow:0 0 0 2px var(--ink)}
+.prod .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.prod .pr{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem}
+.prod .add{background:none;border:0;font-family:'Manrope',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--hot);cursor:pointer}
+.prod .add:hover{color:var(--ink)}
+/* shade finder */
+.finder{background:var(--wine);color:var(--cream);border-radius:0}
+.finder .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.finder h2{color:var(--cream);font-size:clamp(1.9rem,4.4vw,3.2rem)}
+.finder h2 em{font-style:normal;color:var(--blush)}
+.finder p{color:#d9b6c9;font-size:.9rem;margin:16px 0 22px;max-width:38ch}
+.shadepicker{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px}
+.shadepicker .lbl{display:flex;justify-content:space-between;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:#c9a3b7;margin-bottom:10px}
+.shades{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:16px}
+.shades span{aspect-ratio:1;border-radius:50%;cursor:pointer;transition:.2s;border:1px solid rgba(255,255,255,.2)}
+.shades span:hover{transform:scale(1.14)}
+.shades span.on{box-shadow:0 0 0 2px var(--lime)}
+.picked{display:flex;align-items:center;gap:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.picked .chip{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.3);flex:0 0 auto}
+.picked b{display:block;font-family:'Syne',sans-serif;font-size:1rem}
+.picked small{font-size:.68rem;color:#c9a3b7}
+.finder .shot{border-radius:16px;overflow:hidden;aspect-ratio:1/1}
+.finder .shot img{width:100%;height:100%;object-fit:cover}
+/* palette builder */
+.palette{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.palette h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-bottom:14px}
+.palette p{color:var(--dim);font-size:.9rem;max-width:38ch;margin-bottom:20px;font-weight:500}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.slot{aspect-ratio:1;border-radius:12px;border:1.5px dashed #e3cbd7;display:grid;place-items:center;font-size:.58rem;color:var(--dim);cursor:pointer;transition:.2s;text-align:center;padding:6px}
+.slot.filled{border-style:solid;border-color:var(--ink);color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.pal-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pal-actions .btn{padding:13px 22px}
+.pal-note{font-size:.72rem;color:var(--dim);margin-top:10px}
+.pal-vis{border-radius:20px;overflow:hidden;background:var(--blush);aspect-ratio:4/3.4}
+.pal-vis img{width:100%;height:100%;object-fit:cover}
+/* why */
+.whys{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why{border-top:2px solid var(--ink);padding-top:16px}
+.why .n{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:var(--hot);line-height:1}
+.why h3{font-size:1.1rem;margin:10px 0 7px;font-weight:700}
+.why p{font-size:.84rem;color:var(--dim);font-weight:500}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px}
+.rev .st{color:var(--hot);letter-spacing:2px;font-size:.82rem}
+.rev p{font-size:.85rem;color:#4d3b46;margin:8px 0 12px}
+.rev .who{display:flex;align-items:center;gap:9px}
+.rev .av{width:28px;height:28px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:.6rem;font-weight:700}
+.rev b{font-size:.66rem;font-weight:700}
+/* cta */
+.final{background:var(--hot);color:#fff;text-align:center}
+.final h2{font-size:clamp(2.1rem,5.4vw,4rem);max-width:20ch;margin:0 auto 14px;color:#fff}
+.final p{color:#ffe0ec;max-width:44ch;margin:0 auto 24px;font-size:.9rem}
+.final .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+.final .btn:hover{background:#fff;color:var(--ink)}
+.form{display:flex;max-width:430px;margin:16px auto 0;background:#fff;border-radius:99px;padding:5px}
+.form input{flex:1;border:0;background:none;padding:11px 16px;font-family:'Manrope',sans-serif;font-size:.84rem;outline:none;color:var(--ink)}
+.form button{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:0 20px;font-family:'Manrope',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.msg{font-size:.68rem;color:#ffe0ec;margin-top:10px}
+footer{padding:clamp(34px,5vw,56px) 0 22px}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+footer p{font-size:.76rem;color:var(--dim);margin-top:10px;max-width:28ch;font-weight:500}
+footer h4{font-family:'Syne',sans-serif;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);margin-bottom:10px;font-weight:700}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.78rem;color:#4d3b46}
+footer a:hover{color:var(--hot)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.62rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--cream);z-index:70;transform:translateX(100%);transition:transform .42s cubic-bezier(.7,0,.2,1);padding:96px 24px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:700;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.5rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:var(--cream);border-radius:99px;padding:12px 20px;font-size:.62rem;font-weight:600;letter-spacing:.1em;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(20px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1020px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .hero .vis{max-width:440px;margin:0 auto}
+  .grid{grid-template-columns:1fr 1fr}
+  .finder .in,.palette{grid-template-columns:1fr}
+  .whys{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:3rem}
+  .shades{grid-template-columns:repeat(5,1fr)}
+  .slots{grid-template-columns:repeat(2,1fr)}
+  footer .cols{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><i></i>FLUX</a>
+    <nav class="links"><a href="#shop">Shop</a><a href="#finder">Shade finder</a><a href="#palette">Palette studio</a><a href="#reviews">Reviews</a></nav>
+    <div class="navr"><a href="#" class="hide" style="font-size:.72rem;font-weight:600">New in</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Shop</a><a href="#finder">Shade finder</a><a href="#palette">Palette studio</a><a href="#reviews">Reviews</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in" style="color:var(--hot)">Drop 07 · Studio pigments</div>
+      <h1 class="rev-in" style="margin-top:16px">Colour that<br>does not<br><em>quit at 4pm.</em></h1>
+      <p class="rev-in">High-pigment lip, cheek and eye in 24 shades, plus 40 shades of foundation that actually match. All vegan, all tested on people, not animals.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Shop the drop →</a><a href="#finder" class="btn o">Find your shade</a></div>
+    </div>
+    <div class="vis rev-in">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80" alt="Model wearing Flux lip colour" width="900" height="990">
+      <div class="swatch-float" id="heroSwatch"><span style="background:#d81b4a"></span><span style="background:#e8607a"></span><span style="background:#a83f5c"></span><span style="background:#f2856d"></span><span style="background:#7a2b3f"></span></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="t">
+    <span>40 foundation shades</span><span>Vegan &amp; cruelty free</span><span>16-hour wear</span><span>Refillable compacts</span>
+    <span>40 foundation shades</span><span>Vegan &amp; cruelty free</span><span>16-hour wear</span><span>Refillable compacts</span>
+  </div></div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag" style="color:var(--hot)">Best sellers</div><h2 style="margin-top:10px">The colour edit.</h2></div><p>Four products that do the work of twelve. Pick a shade and we will match a lip to it.</p></div>
+    <div class="grid">
+      <article class="prod rev-in"><div class="ph"><span class="flag">Cult</span><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80" alt="Flux long wear lipstick" loading="lazy"></div><div class="b"><h3>Lip Lock</h3><div class="kind">Satin lipstick · 3.5 g</div><div class="dots"><span class="on" style="background:#d81b4a"></span><span style="background:#e8607a"></span><span style="background:#a83f5c"></span><span style="background:#7a2b3f"></span></div><div class="foot"><span class="pr">€26</span><button class="add" data-n="Lip Lock">Add</button></div></div></article>
+      <article class="prod rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80" alt="Flux cheek tint" loading="lazy"></div><div class="b"><h3>Blush Drop</h3><div class="kind">Liquid cheek tint · 20 ml</div><div class="dots"><span class="on" style="background:#ef8a80"></span><span style="background:#d4566a"></span><span style="background:#b8476b"></span></div><div class="foot"><span class="pr">€24</span><button class="add" data-n="Blush Drop">Add</button></div></div></article>
+      <article class="prod rev-in"><div class="ph"><span class="flag">New</span><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80" alt="Flux eyeshadow palette" loading="lazy"></div><div class="b"><h3>Studio Quad</h3><div class="kind">Four-pan palette · refillable</div><div class="dots"><span class="on" style="background:#c9a06a"></span><span style="background:#9c5a4a"></span><span style="background:#5c3a4a"></span><span style="background:#e0c7a8"></span></div><div class="foot"><span class="pr">€38</span><button class="add" data-n="Studio Quad">Add</button></div></div></article>
+      <article class="prod rev-in"><div class="ph"><img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=600&q=80" alt="Flux skin tint foundation" loading="lazy"></div><div class="b"><h3>Skin Tint</h3><div class="kind">Foundation · 40 shades</div><div class="dots"><span class="on" style="background:#e8c5a8"></span><span style="background:#c99a72"></span><span style="background:#8d5f42"></span><span style="background:#5c3a28"></span></div><div class="foot"><span class="pr">€34</span><button class="add" data-n="Skin Tint">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="finder" id="finder">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:var(--lime)">Shade finder</div>
+      <h2 style="margin-top:10px">Forty shades.<br><em>One of them<br>is yours.</em></h2>
+      <p>Our undertone system runs cool to warm across ten depths. Tap the closest match and we will show you the name and finish.</p>
+      <div class="shadepicker">
+        <div class="lbl"><span>Depth &amp; undertone</span><span id="shadeCode">F20 · Neutral</span></div>
+        <div class="shades" id="shades"></div>
+        <div class="picked"><div class="chip" id="chip" style="background:#d9a98a"></div><div><b id="shadeName">Sand 20</b><small id="shadeDesc">Medium · neutral undertone · natural finish</small></div></div>
+      </div>
+    </div>
+    <div class="shot rev-in"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80" alt="Foundation shades on skin" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="palette">
+  <div class="wrap palette">
+    <div class="rev-in">
+      <div class="tag" style="color:var(--hot)">Palette studio</div>
+      <h2 style="margin-top:10px">Build a quad.<br>Refill forever.</h2>
+      <p>Pick four pans, get the compact free. Refills are €9 each and arrive in paper, not plastic.</p>
+      <div class="slots" id="slots">
+        <div class="slot" data-i="0">+ pan</div><div class="slot" data-i="1">+ pan</div><div class="slot" data-i="2">+ pan</div><div class="slot" data-i="3">+ pan</div>
+      </div>
+      <div class="pal-actions"><button class="btn" id="fillBtn">Fill a warm quad</button><button class="btn o" id="clearBtn">Clear</button></div>
+      <div class="pal-note" id="palNote">0 of 4 pans chosen · €38 including compact</div>
+    </div>
+    <div class="pal-vis rev-in"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80" alt="Eyeshadow palette close up" loading="lazy"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag" style="color:var(--hot)">Why it lasts</div><h2 style="margin-top:10px">Formulated<br>to stay put.</h2></div></div>
+    <div class="whys">
+      <div class="why rev-in"><div class="n">01</div><h3>Pigment, not filler</h3><p>Higher pigment load means one swipe, which means less product, less creasing.</p></div>
+      <div class="why rev-in"><div class="n">02</div><h3>Tested in heat</h3><p>Every formula is worn for 16 hours at 32 °C before we call it long-wear.</p></div>
+      <div class="why rev-in"><div class="n">03</div><h3>Refillable by default</h3><p>Compacts are metal and built to be kept. Pans pop out with a pin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag" style="color:var(--hot)">1,820 reviews</div><h2 style="margin-top:10px">Wear tests.</h2></div></div>
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Lip Lock survived a wedding, three courses and a taxi home. Still on at midnight.”</p><div class="who"><div class="av">SR</div><b>Sofia R.</b></div></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“First foundation in years that did not oxidise on me. Shade 32 is a real match.”</p><div class="who"><div class="av">AK</div><b>Amina K.</b></div></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“The quad is gorgeous but the pans are small. I hit pan on the shimmer in a month.”</p><div class="who"><div class="av">JT</div><b>Jess T.</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag" style="color:#ffd0e2">Drop alerts only</div>
+    <h2 style="margin-top:10px">Get the drop<br>before it sells out.</h2>
+    <p>Six drops a year, usually gone in a week. Subscribers get 24 hours and a shade-match note.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Join</button></form>
+    <div class="msg" id="msg">No spam. Just colour.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand"><i></i>FLUX</div><p>Studio colour from Berlin. Vegan, refillable, and matched to real skin.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Lips</a></li><li><a href="#shop">Cheeks</a></li><li><a href="#shop">Eyes</a></li><li><a href="#shop">Base</a></li></ul></div>
+      <div><h4>Tools</h4><ul><li><a href="#finder">Shade finder</a></li><li><a href="#palette">Palette studio</a></li><li><a href="#">Refills</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#">Ingredients</a></li><li><a href="#">Vegan policy</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Flux Beauty GmbH</span><span>Berlin · Colour that keeps up</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag');
+  let n = 0, t;
+  function flash(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600); }
+  document.querySelectorAll('.prod .add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')'; flash(b.dataset.n + ' added');
+  }));
+  document.querySelectorAll('.prod .dots span').forEach(d => d.addEventListener('click', e => {
+    e.stopPropagation();
+    d.parentNode.querySelectorAll('span').forEach(x => x.classList.remove('on'));
+    d.classList.add('on');
+  }));
+  document.querySelectorAll('#heroSwatch span').forEach(sp => sp.addEventListener('click', () => flash('Shade saved to your match list')));
+
+  // shade finder: 10 depths x 4 undertones
+  const undertones = ['Cool','Neutral','Warm','Olive'];
+  const bases = ['#f4dbca','#eec7b0','#e2b296','#d5a07f','#c48a68','#aa7355','#8d5b40','#6f452f','#523222','#39231a'];
+  const names = ['Porcelain','Ivory','Sand','Honey','Amber','Caramel','Chestnut','Cocoa','Espresso','Ebony'];
+  const wrapShades = document.getElementById('shades');
+  let sel = {d:2, u:1};
+  function buildShades(){
+    wrapShades.innerHTML = '';
+    bases.forEach((b, d) => {
+      undertones.forEach((u, ui) => {
+        const el = document.createElement('span');
+        el.style.background = b;
+        el.style.filter = ui === 0 ? 'saturate(.85) hue-rotate(-6deg)' : ui === 2 ? 'saturate(1.1) hue-rotate(4deg)' : ui === 3 ? 'saturate(.9) hue-rotate(-16deg)' : 'none';
+        el.title = names[d] + ' ' + (d * 4 + ui + 1);
+        el.dataset.d = d; el.dataset.u = ui;
+        if (d === sel.d && ui === sel.u) el.classList.add('on');
+        el.addEventListener('click', () => select(d, ui, b, el));
+        wrapShades.appendChild(el);
+      });
+    });
+  }
+  function select(d, u, color, el){
+    sel = {d, u};
+    document.querySelectorAll('#shades span').forEach(x => x.classList.remove('on'));
+    if (el) el.classList.add('on');
+    const code = 'F' + (d * 4 + u + 1);
+    document.getElementById('shadeCode').textContent = code + ' · ' + undertones[u];
+    document.getElementById('shadeName').textContent = names[d] + ' ' + (d * 4 + u + 1);
+    document.getElementById('shadeDesc').textContent = ['Light','Light','Medium','Medium','Medium-deep','Deep','Deep','Deep','Rich','Rich'][d] + ' · ' + undertones[u].toLowerCase() + ' undertone · natural finish';
+    document.getElementById('chip').style.background = color || bases[d];
+  }
+  buildShades();
+
+  // palette builder
+  const slots = [...document.querySelectorAll('.slot')];
+  const panColors = ['#c9a06a','#9c5a4a','#5c3a4a','#e0c7a8','#b8865e','#7d4256'];
+  const panNames = ['Honey','Sienna','Plum','Oat','Bronze','Mauve'];
+  function palNote(){
+    const filled = slots.filter(s2 => s2.classList.contains('filled')).length;
+    document.getElementById('palNote').textContent = filled + ' of 4 pans chosen · €' + (38 + Math.max(0, filled - 4) * 9) + ' including compact';
+  }
+  slots.forEach(sl => sl.addEventListener('click', () => {
+    const i = Number(sl.dataset.i);
+    sl.classList.add('filled');
+    sl.style.background = panColors[(i + 1) % panColors.length];
+    sl.textContent = panNames[(i + 1) % panNames.length];
+    palNote();
+  }));
+  document.getElementById('fillBtn').addEventListener('click', () => {
+    slots.forEach((sl, i) => {
+      sl.classList.add('filled');
+      sl.style.background = panColors[i % panColors.length];
+      sl.textContent = panNames[i % panNames.length];
+    });
+    palNote(); flash('Warm quad filled');
+  });
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    slots.forEach(sl => { sl.classList.remove('filled'); sl.style.background = ''; sl.textContent = '+ pan'; });
+    palNote();
+  });
+  palNote();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'You are on the list for Drop 08.' : 'That email looks wrong.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

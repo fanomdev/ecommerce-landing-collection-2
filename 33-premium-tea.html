@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOHAKU — Single Garden Japanese Tea</title>
+<meta name="description" content="Kohaku imports single-garden Japanese tea: sencha, gyokuro, matcha and hojicha. Harvest-dated, shipped from Kyoto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--washi:#f5f2ea;--paper:#fbf9f3;--ink:#1f2a24;--ink2:#3a4a40;--matcha:#5d7a5f;--matcha-lt:#a9bfa4;--clay:#b07d52;--dim:#7f8b83;--line:#e2e2d5}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--washi);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-weight:300;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Noto Serif JP',serif;font-weight:400;line-height:1.22;letter-spacing:.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,42px)}
+.tag{font-size:.54rem;letter-spacing:.32em;text-transform:uppercase;color:var(--matcha)}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(251,249,243,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand{font-family:'Noto Serif JP',serif;font-size:1.1rem;letter-spacing:.42em}
+.links{display:flex;gap:30px}
+.links a{font-size:.7rem;letter-spacing:.1em;color:#5a6a5f;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:1px;background:var(--matcha);transition:.35s;transform:translateX(-50%)}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:14px;align-items:center;font-size:.64rem;letter-spacing:.1em}
+.navr .bag{border:1px solid #c6cdc2;padding:9px 15px;transition:.25s}
+.navr .bag:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero — vertical composition */
+.hero{padding:clamp(100px,12vw,140px) 0 clamp(30px,5vw,50px);position:relative}
+.hero::after{content:"高山園";position:absolute;top:96px;right:clamp(-10px,3vw,40px);font-family:'Noto Serif JP',serif;font-size:clamp(3rem,9vw,7rem);color:rgba(93,122,95,.09);writing-mode:vertical-rl;letter-spacing:.2em;pointer-events:none;line-height:1}
+.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4.2rem);margin-top:16px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--matcha);display:block;font-size:.44em;letter-spacing:.18em;margin-top:14px;font-family:'Noto Sans JP',sans-serif;font-weight:300}
+.hero p{max-width:40ch;color:#4a5a50;margin:22px 0 26px;font-size:.92rem;line-height:1.9}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--paper);padding:14px 24px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;transition:.3s;border:1px solid var(--ink);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--matcha);border-color:var(--matcha)}
+.btn.o{background:none;color:var(--ink);border-color:#c9d0c5}
+.btn.o:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vis{position:relative;padding:14px;border:1px solid var(--line);background:var(--paper)}
+.vis .ph{aspect-ratio:4/5;overflow:hidden;background:#e8ebdf}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.2s;filter:saturate(.92)}
+.vis:hover .ph img{transform:scale(1.03)}
+.vis .cap{display:flex;justify-content:space-between;margin-top:10px;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+/* strip */
+.strip{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper)}
+.strip div{padding:16px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Noto Serif JP',serif;font-size:.98rem;display:block}
+.strip small{font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(50px,7.5vw,92px) 0}
+.head{max-width:540px;margin:0 auto clamp(28px,4vw,44px);text-align:center}
+.head h2{font-size:clamp(1.7rem,3.8vw,2.6rem);margin:12px 0}
+.head p{color:#5a6a5f;font-size:.88rem;line-height:1.9}
+/* tea list */
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:70px 1.2fr 1.4fr auto;gap:clamp(12px,3vw,30px);align-items:center;padding:20px 0;border-bottom:1px solid var(--line);transition:.3s;position:relative}
+.row:hover{background:rgba(255,255,255,.5)}
+.row .img{width:70px;height:70px;overflow:hidden;background:#e7ecdf}
+.row .img img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.row:hover .img img{transform:scale(1.08)}
+.row h3{font-size:1.12rem;margin-bottom:3px}
+.row .jp{font-size:.6rem;letter-spacing:.18em;color:var(--dim)}
+.row .notes{font-size:.78rem;color:#556458;line-height:1.7}
+.row .notes b{color:var(--matcha);font-weight:400;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:2px}
+.row .right{text-align:right}
+.row .pr{font-family:'Noto Serif JP',serif;font-size:.95rem;display:block;margin-bottom:6px}
+.row .add{background:none;border:1px solid #c9d0c5;padding:6px 12px;font-family:'Noto Sans JP',sans-serif;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--ink);transition:.2s}
+.row .add:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* brewing */
+.brew{background:var(--ink);color:#eef1e7}
+.brew .in{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(22px,5vw,56px);align-items:center}
+.brew h2{color:#f4f6ee;font-size:clamp(1.7rem,4vw,2.7rem);margin-bottom:12px}
+.brew p{color:#b6c1b4;font-size:.88rem;max-width:36ch;line-height:1.9}
+.brew .pic{aspect-ratio:1/1;overflow:hidden;margin-top:20px}
+.brew .pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.tabs{display:flex;gap:0;border-bottom:1px solid rgba(238,241,231,.24);margin-bottom:18px;flex-wrap:wrap}
+.tabs button{background:none;border:0;color:#9aa89b;font-family:'Noto Sans JP',sans-serif;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;transition:.2s}
+.tabs button.on{color:#f4f6ee;border-bottom-color:var(--matcha-lt)}
+.panel{display:none}
+.panel.on{display:block;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(238,241,231,.16)}
+.specs div{background:var(--ink);padding:15px}
+.specs .k{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:#8fa091;margin-bottom:4px}
+.specs .v{font-family:'Noto Serif JP',serif;font-size:1.15rem;color:#f4f6ee}
+.tip{font-size:.74rem;color:#a8b6a7;margin-top:14px;line-height:1.8}
+/* ceremony */
+.cer{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.cer h2{font-size:clamp(1.8rem,4vw,2.7rem);margin-bottom:12px}
+.cer p{color:#4a5a50;font-size:.88rem;max-width:38ch;margin-bottom:16px;line-height:1.9}
+.cersteps{counter-reset:c;border-top:1px solid var(--line)}
+.cersteps div{counter-increment:c;display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cersteps div::before{content:counter(c,decimal-leading-zero);font-family:'Noto Serif JP',serif;font-size:.85rem;color:var(--matcha)}
+.cersteps b{display:block;font-size:.86rem;font-weight:500;margin-bottom:2px}
+.cersteps span{font-size:.76rem;color:var(--dim);line-height:1.7}
+.cer .pic{aspect-ratio:4/4.4;overflow:hidden}
+.cer .pic img{width:100%;height:100%;object-fit:cover}
+/* story */
+.story{background:var(--paper);border-block:1px solid var(--line);text-align:center}
+.story blockquote{font-family:'Noto Serif JP',serif;font-size:clamp(1.1rem,2.6vw,1.7rem);line-height:1.7;max-width:32ch;margin:0 auto;color:var(--ink2)}
+.story cite{display:block;margin-top:16px;font-size:.54rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-style:normal}
+.story p.sub{max-width:50ch;margin:22px auto 0;font-size:.84rem;color:var(--dim);line-height:1.9}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:1px solid var(--matcha-lt);padding-top:14px}
+.rev .st{color:var(--matcha);letter-spacing:2px;font-size:.75rem}
+.rev p{font-size:.82rem;color:#4a5a50;margin:8px 0 10px;line-height:1.8}
+.rev b{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center}
+.final h2{font-size:clamp(1.8rem,4.4vw,2.9rem);max-width:20ch;margin:0 auto 12px}
+.final p{color:#5a6a5f;max-width:44ch;margin:0 auto 20px;font-size:.88rem;line-height:1.9}
+.form{display:flex;max-width:400px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.form input{flex:1;background:none;border:0;padding:11px 2px;font-family:'Noto Sans JP',sans-serif;font-size:.84rem;outline:none}
+.form button{background:none;border:0;font-family:'Noto Sans JP',sans-serif;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:11px 2px;color:var(--matcha)}
+.msg{font-size:.64rem;color:var(--dim);margin-top:10px}
+footer{padding:36px 0 20px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:24px;padding-bottom:24px}
+footer p{font-size:.73rem;color:var(--dim);margin-top:10px;max-width:28ch;line-height:1.8}
+footer h4{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--matcha);margin-bottom:10px;font-weight:500}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.75rem;color:#4a5a50}
+footer a:hover{color:var(--matcha)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:.54rem;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .55s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Noto Serif JP',serif;font-size:1.4rem;padding:15px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:var(--paper);padding:12px 20px;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.95s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:420px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .brew .in,.cer{grid-template-columns:1fr}
+  .row{grid-template-columns:64px 1fr auto;gap:14px}
+  .row .notes{display:none}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .hero::after{display:none}
+}
+@media(max-width:560px){
+  .hero h1{font-size:2.1rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+  .specs{grid-template-columns:1fr}
+  .row .right{display:flex;flex-direction:column;align-items:flex-end}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">琥珀</a>
+    <nav class="links"><a href="#teas">Teas</a><a href="#brew">Brewing</a><a href="#ceremony">Ceremony</a><a href="#story">Garden</a></nav>
+    <div class="navr"><a href="#" class="hide">Wholesale</a><a href="#teas" class="bag" id="bag">Cart (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#teas">Teas</a><a href="#brew">Brewing</a><a href="#ceremony">Ceremony</a><a href="#story">Garden</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Single garden · Uji, Kyoto</div>
+      <h1 class="rev-in" style="margin-top:14px">Tea from one<br>garden, one<br>harvest.
+        <em>一園一会 · Ichien ichie</em>
+      </h1>
+      <p class="rev-in">Kohaku works with a single family garden in Uji. Every tin is harvest-dated and shipped within the month, so you are drinking this spring, not last year's blend.</p>
+      <div class="cta rev-in"><a href="#teas" class="btn">Shop the harvest →</a><a href="#brew" class="btn o">How to brew</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80" alt="Japanese tea being poured" width="800" height="1000"></div>
+      <div class="cap"><span>Spring harvest</span><span>Uji · 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="strip rev-in">
+    <div><b>One garden</b><small>No blending</small></div>
+    <div><b>Harvest dated</b><small>On every tin</small></div>
+    <div><b>Air freight</b><small>Shipped monthly</small></div>
+    <div><b>Stone milled</b><small>Matcha, 30 g/h</small></div>
+  </div>
+</div>
+
+<section id="teas">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">The harvest</div><h2>Four teas,<br>one family.</h2><p>Sencha for every day, gyokuro for a quiet hour, matcha for the ceremony, hojicha for the evening.</p></div>
+    <div class="list">
+      <div class="row rev-in">
+        <div class="img"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=200&q=80" alt="Sencha leaves" loading="lazy"></div>
+        <div><h3>Sencha</h3><div class="jp">煎茶 · First flush</div></div>
+        <div class="notes"><b>Tasting note</b>Steamed greens, citrus peel, a sweet finish that stays.</div>
+        <div class="right"><span class="pr">€22 / 80 g</span><button class="add" data-n="Sencha">Add</button></div>
+      </div>
+      <div class="row rev-in">
+        <div class="img"><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=200&q=80" alt="Gyokuro leaves" loading="lazy"></div>
+        <div><h3>Gyokuro</h3><div class="jp">玉露 · Shaded 21 days</div></div>
+        <div class="notes"><b>Tasting note</b>Seaweed, sweet corn, thick umami. Brew cool and slow.</div>
+        <div class="right"><span class="pr">€38 / 60 g</span><button class="add" data-n="Gyokuro">Add</button></div>
+      </div>
+      <div class="row rev-in">
+        <div class="img"><img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=200&q=80" alt="Matcha powder" loading="lazy"></div>
+        <div><h3>Matcha</h3><div class="jp">抹茶 · Stone milled</div></div>
+        <div class="notes"><b>Tasting note</b>Fresh cream, spinach, no bitterness when whisked at 70 °C.</div>
+        <div class="right"><span class="pr">€42 / 30 g</span><button class="add" data-n="Matcha">Add</button></div>
+      </div>
+      <div class="row rev-in">
+        <div class="img"><img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=200&q=80" alt="Hojicha leaves" loading="lazy"></div>
+        <div><h3>Hojicha</h3><div class="jp">ほうじ茶 · Roasted stems</div></div>
+        <div class="notes"><b>Tasting note</b>Toasted rice, cocoa nib, almost no caffeine. Good at 9pm.</div>
+        <div class="right"><span class="pr">€18 / 100 g</span><button class="add" data-n="Hojicha">Add</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brew" id="brew">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:var(--matcha-lt)">Brewing</div>
+      <h2 style="margin-top:8px">Temperature<br>matters more<br>than time.</h2>
+      <p>Japanese green tea is not bitter because it is green tea. It is bitter because it was brewed at 95 °C. Choose a tea and read the numbers.</p>
+      <div class="pic"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80" alt="Tea brewing equipment" loading="lazy"></div>
+    </div>
+    <div class="rev-in">
+      <div class="tabs" id="tabs">
+        <button class="on" data-t="sencha">Sencha</button>
+        <button data-t="gyokuro">Gyokuro</button>
+        <button data-t="matcha">Matcha</button>
+        <button data-t="hojicha">Hojicha</button>
+      </div>
+      <div id="panels"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ceremony">
+  <div class="wrap cer">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80" alt="Tea ceremony setting" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Everyday ceremony</div>
+      <h2 style="margin-top:8px">Four minutes,<br>no phone.</h2>
+      <p>You do not need a tea room. You need a kettle, a cup that holds heat, and four minutes where nothing else is happening.</p>
+      <div class="cersteps">
+        <div><div><b>Warm the cup</b><span>Pour hot water in, then out. A cold cup drops the temperature too fast.</span></div></div>
+        <div><div><b>Weigh the leaves</b><span>Five grams. A heaped teaspoon is roughly right, but a scale is better.</span></div></div>
+        <div><div><b>Pour, wait, pour</b><span>Sixty seconds for sencha. All of it, every drop, so the second steep is not bitter.</span></div></div>
+        <div><div><b>Drink it warm</b><span>Not hot. The aromatics live between 55 and 65 °C.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap rev-in">
+    <div class="tag">The garden</div>
+    <blockquote style="margin-top:14px">“We pick on the same three days every spring. If it rains, we wait. The tea decides, not the calendar.”</blockquote>
+    <cite>— Hiroshi Tanaka, fourth generation</cite>
+    <p class="sub">The Tanaka garden is 1.4 hectares on a south-facing slope in Uji. Shading for gyokuro is done by hand with straw screens, which is slower and more expensive than netting and produces a rounder tea. We buy the whole harvest and pay before picking.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“The gyokuro at 50 °C is unlike any tea I have made at home. It tastes like sweet corn broth.”</p><b>— Willem, Leiden</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Harvest date on the tin, and it was three weeks old. That is a different product to supermarket matcha.”</p><b>— Sofia, Malmö</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“Expensive, and worth it once a week rather than daily. The hojicha is the value pick.”</p><b>— Rob, Manchester</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">Harvest letters</div>
+    <h2 style="margin-top:12px">Four letters<br>a year.</h2>
+    <p>When the harvest is picked, milled and shipped. Nothing else, and never a discount code.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Join</button></form>
+    <div class="msg" id="msg">One letter per season.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem">琥珀 KOHAKU</div><p>Single-garden Japanese tea, imported directly from Uji, Kyoto.</p></div>
+      <div><h4>Tea</h4><ul><li><a href="#teas">Sencha</a></li><li><a href="#teas">Gyokuro</a></li><li><a href="#teas">Matcha</a></li><li><a href="#teas">Hojicha</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#brew">Brewing</a></li><li><a href="#ceremony">Ceremony</a></li><li><a href="#story">The garden</a></li></ul></div>
+      <div><h4>Trade</h4><ul><li><a href="#">Wholesale</a></li><li><a href="#">Cafés</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Kohaku Tea</span><span>Uji · Kyoto · 一園一会</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added to cart</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Cart (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1700);
+  }));
+
+  const data = {
+    sencha: {v:[['Leaves','5 g'],['Water','70 °C · 150 ml'],['Steep','60 sec'],['Re-steeps','3']], tip:'Second steep: 20 seconds at 80 °C. The third is sweeter than the first — most people stop too early.'},
+    gyokuro: {v:[['Leaves','6 g'],['Water','50 °C · 100 ml'],['Steep','120 sec'],['Re-steeps','4']], tip:'Brew cool. At 50 °C the umami comes forward and the astringency stays behind. This is the tea to slow down for.'},
+    matcha: {v:[['Matcha','2 g · 1 chashaku'],['Water','70 °C · 70 ml'],['Whisk','15 sec, W motion'],['Drink','Immediately']], tip:'Sift the powder first. Lumps do not whisk out, they just float. Use a chawan wide enough for the whisk.'},
+    hojicha: {v:[['Leaves','5 g'],['Water','95 °C · 200 ml'],['Steep','30 sec'],['Re-steeps','2']], tip:'Hojicha is roasted, so it tolerates boiling water. Almost no caffeine — it is the after-dinner tea.'}
+  };
+  const panels = document.getElementById('panels');
+  function render(k){
+    const d = data[k];
+    panels.innerHTML = '<div class="panel on"><div class="specs">' + d.v.map(x => '<div><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div></div>').join('') + '</div><p class="tip">' + d.tip + '</p></div>';
+  }
+  document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); render(b.dataset.t);
+  }));
+  render('sencha');
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Welcome. The next letter is in spring.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

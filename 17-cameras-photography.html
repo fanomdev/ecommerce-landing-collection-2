@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APERTURE — Cameras for the Long Walk</title>
+<meta name="description" content="APERTURE makes compact full-frame cameras and prime lenses. Buy, rent or service — with a two-year sensor guarantee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@300;400;500;600&family=Carlito:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--film:#1a1815;--film2:#221f1b;--paper:#f2efe7;--amber:#e0a94a;--red:#c8503c;--dim:#9a948a;--line:#332f29;--cream:#f7f4ec}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--film);color:var(--paper);font-family:'Carlito',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Bitter',serif;font-weight:400;line-height:1.06;letter-spacing:-.02em}
+.mono{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(26,24,21,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:'Bitter',serif;font-size:1.2rem;letter-spacing:.24em;display:flex;align-items:center;gap:10px}
+.brand svg{width:22px;height:22px;stroke:var(--amber);fill:none;stroke-width:1.4}
+.links{display:flex;gap:28px}
+.links a{font-size:.7rem;letter-spacing:.1em;color:#cfc9be;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--amber);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:14px;align-items:center;font-size:.68rem}
+.navr .cta{background:var(--amber);color:#1a1815;padding:10px 18px;font-weight:700;letter-spacing:.06em}
+.navr .cta:hover{background:var(--cream)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--paper);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero as viewfinder */
+.hero{padding:clamp(84px,10vw,120px) 0 clamp(30px,4vw,50px)}
+.viewfinder{position:relative;border:1px solid var(--line);background:var(--film2);padding:clamp(10px,2vw,18px)}
+.vf-top{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;padding-bottom:10px}
+.vf-top .rec{color:var(--red);display:flex;align-items:center;gap:6px}
+.vf-top .rec i{width:6px;height:6px;background:var(--red);border-radius:50%;animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.15}}
+.vf-inner{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:0;border:1px solid #2b2721}
+.vf-txt{padding:clamp(22px,4vw,50px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(140deg,#221f1b,#1d1a17)}
+.vf-txt h1{font-size:clamp(2.4rem,5.6vw,4.4rem)}
+.vf-txt h1 em{font-style:italic;color:var(--amber)}
+.vf-txt p{color:#b9b3a8;font-size:.92rem;margin:18px 0 24px;max-width:34ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--paper);color:var(--film);padding:14px 24px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:.25s;border:1px solid var(--paper);display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.btn:hover{background:var(--amber);border-color:var(--amber)}
+.btn.o{background:none;color:var(--paper);border-color:#4a443c}
+.btn.o:hover{border-color:var(--amber);color:var(--amber);background:none}
+.vf-img{position:relative;overflow:hidden;min-height:340px}
+.vf-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(.9)}
+.vf-img::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(0,0,0,.55)}
+/* focus brackets */
+.brk{position:absolute;width:34px;height:34px;border:2px solid var(--amber);z-index:2;opacity:.9}
+.b1{top:24px;left:24px;border-right:0;border-bottom:0}
+.b2{top:24px;right:24px;border-left:0;border-bottom:0}
+.b3{bottom:24px;left:24px;border-right:0;border-top:0}
+.b4{bottom:24px;right:24px;border-left:0;border-top:0}
+.vf-img .af{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(20,18,15,.7);border:1px solid var(--amber);color:var(--amber);padding:4px 10px;font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.14em;z-index:3}
+.vf-bot{display:flex;justify-content:space-between;gap:14px;color:var(--dim);font-family:'Space Mono',monospace;font-size:.56rem;letter-spacing:.1em;padding-top:10px;flex-wrap:wrap}
+/* exposure bar */
+.expo{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-top:0;background:var(--film2)}
+.expo div{padding:12px 14px;border-right:1px solid var(--line);text-align:center}
+.expo div:last-child{border-right:0}
+.expo b{font-family:'Space Mono',monospace;font-size:.84rem;display:block;color:var(--paper)}
+.expo small{font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+/* sections */
+section{padding:clamp(52px,7vw,92px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:34px}
+.head h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}
+.head p{max-width:32ch;color:var(--dim);font-size:.86rem}
+/* products with film frame */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cam{background:var(--film2);border:1px solid var(--line);transition:.3s;position:relative;overflow:hidden}
+.cam:hover{border-color:#5a5147;transform:translateY(-4px)}
+.cam .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.cam .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) contrast(1.04);transition:.8s}
+.cam:hover .ph img{filter:none;transform:scale(1.04)}
+.cam .no{position:absolute;top:8px;left:8px;background:rgba(26,24,21,.85);border:1px solid var(--line);padding:2px 7px;font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.1em;color:var(--amber)}
+.cam .b{padding:16px}
+.cam h3{font-size:1.15rem}
+.cam .kind{font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:4px 0 12px}
+.cam .dials{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:12px}
+.cam .dials div{background:#262320;padding:7px 8px}
+.cam .dials span{display:block;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.cam .dials b{font-family:'Space Mono',monospace;font-size:.7rem;font-weight:400}
+.cam .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px}
+.cam .pr{font-family:'Space Mono',monospace;font-size:.9rem;color:var(--amber)}
+.cam .add{background:none;border:1px solid var(--line);color:var(--paper);padding:6px 12px;font-family:'Carlito',sans-serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.cam .add:hover{background:var(--amber);color:var(--film);border-color:var(--amber)}
+/* gallery strip */
+.gallery{padding:clamp(30px,5vw,60px) 0;border-block:1px solid var(--line);background:var(--film2);overflow:hidden}
+.gallery .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.gallery h2{font-size:clamp(1.4rem,3vw,2rem)}
+.gallery .row{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.shot{flex:0 0 clamp(230px,26vw,320px);scroll-snap-align:start}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:contrast(1.05) saturate(.95)}
+.shot .exif{margin-top:7px;font-family:'Space Mono',monospace;font-size:.52rem;color:var(--dim);display:flex;justify-content:space-between;letter-spacing:.06em}
+/* lenses */
+.lens-sec .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.lens-sec h2{font-size:clamp(1.9rem,4.2vw,3rem);margin-bottom:16px}
+.lens-sec p{color:#b9b3a8;font-size:.92rem;margin-bottom:16px;max-width:40ch}
+.lenslist{border-top:1px solid var(--line)}
+.lensrow{display:grid;grid-template-columns:1.6fr .8fr .7fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center;font-size:.82rem}
+.lensrow .nm{font-family:'Bitter',serif}
+.lensrow .sp{font-family:'Space Mono',monospace;font-size:.6rem;color:var(--dim)}
+.lensrow .pr{text-align:right;color:var(--amber);font-family:'Space Mono',monospace;font-size:.76rem}
+.lensrow:hover .nm{color:var(--amber)}
+.lens-pic{position:relative}
+.lens-pic img{width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.05)}
+.lens-pic .tag2{position:absolute;top:14px;left:14px;background:var(--amber);color:var(--film);font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.14em;padding:4px 8px}
+/* service */
+.service{border-block:1px solid var(--line);background:linear-gradient(160deg,rgba(224,169,74,.09),transparent 60%)}
+.service .in{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.srv b{display:block;font-family:'Bitter',serif;font-size:2rem;color:var(--amber);line-height:1}
+.srv h3{font-size:1.05rem;margin:10px 0 7px}
+.srv p{font-size:.82rem;color:var(--dim)}
+/* cta */
+.final{text-align:center}
+.final h2{font-size:clamp(2rem,5vw,3.5rem);max-width:18ch;margin:0 auto 14px}
+.final p{color:var(--dim);max-width:44ch;margin:0 auto 24px;font-size:.9rem}
+.form{display:flex;max-width:430px;margin:0 auto;border:1px solid var(--line);background:var(--film2)}
+.form input{flex:1;background:none;border:0;padding:13px 14px;font-family:'Space Mono',monospace;font-size:.7rem;color:var(--paper);outline:none}
+.form button{background:var(--amber);color:var(--film);border:0;padding:0 20px;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.1em;cursor:pointer;text-transform:uppercase;font-weight:700}
+.msg{font-size:.66rem;color:var(--dim);margin-top:10px;font-family:'Space Mono',monospace}
+footer{border-top:1px solid var(--line);padding:38px 0 22px}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:26px;padding-bottom:26px}
+footer p{color:var(--dim);font-size:.76rem;margin-top:10px;max-width:28ch}
+footer h4{font-family:'Space Mono',monospace;font-size:.54rem;letter-spacing:.14em;color:var(--amber);margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.78rem;color:#b9b3a8}
+footer a:hover{color:var(--paper)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-family:'Space Mono',monospace;font-size:.54rem;color:#6f6a61;letter-spacing:.08em}
+.sheet{position:fixed;inset:0;background:var(--film);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Bitter',serif;font-size:1.9rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:22px;right:24px;background:none;border:0;color:var(--paper);font-size:1.5rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--amber);color:var(--film);padding:12px 20px;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.1em;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev{opacity:0;transform:translateY(20px);transition:.85s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .vf-inner{grid-template-columns:1fr}
+  .vf-img{min-height:280px;order:-1}
+  .expo{grid-template-columns:repeat(3,1fr)}
+  .expo div:nth-child(3n){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .lens-sec .in{grid-template-columns:1fr}
+  .service .in{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .vf-txt h1{font-size:2.2rem}
+  footer .cols{grid-template-columns:1fr}
+  .expo{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>APERTURE</a>
+    <nav class="links"><a href="#bodies">Bodies</a><a href="#lenses">Lenses</a><a href="#gallery">Gallery</a><a href="#service">Service</a></nav>
+    <div class="navr"><a href="#" class="hide mono">Rentals</a><a href="#bodies" class="cta">Shop</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#bodies">Bodies</a><a href="#lenses">Lenses</a><a href="#gallery">Gallery</a><a href="#service">Service</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="viewfinder rev">
+      <div class="vf-top"><span>APERTURE M-2 / LIVE VIEW</span><span class="rec"><i></i>REC</span><span>RAW · 14 BIT</span></div>
+      <div class="vf-inner">
+        <div class="vf-txt">
+          <h1>Take the<br>long way<br><em>home.</em></h1>
+          <p>A 24 MP full-frame compact with one dial, one card slot and a battery that lasts a week of walking.</p>
+          <div class="btns"><a href="#bodies" class="btn">Shop cameras →</a><a href="#gallery" class="btn o">See sample frames</a></div>
+        </div>
+        <div class="vf-img">
+          <span class="brk b1"></span><span class="brk b2"></span><span class="brk b3"></span><span class="brk b4"></span>
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1000&q=80" alt="Aperture M-2 camera" width="1000" height="750">
+          <span class="af">AF-S · 1/250 · f/2.8 · ISO 200</span>
+        </div>
+      </div>
+      <div class="vf-bot"><span>35 mm ƒ/2</span><span>EV −0.3</span><span>RAW + JPEG</span><span>1,240 FRAMES LEFT</span></div>
+    </div>
+    <div class="expo rev">
+      <div><small>Sensor</small><b>24 MP FF</b></div>
+      <div><small>Weight</small><b>486 g</b></div>
+      <div><small>Battery</small><b>720 shots</b></div>
+      <div><small>Mount</small><b>A-mount</b></div>
+      <div><small>Weather</small><b>IP53</b></div>
+      <div><small>Warranty</small><b>2 years</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="bodies">
+  <div class="wrap">
+    <div class="head rev"><div><div class="mono" style="color:var(--amber)">Bodies / in stock</div><h2 style="margin-top:10px">Three cameras,<br>one philosophy.</h2></div><p>Fewer menus, fewer modes, more photographs. Everything is on the outside of the camera.</p></div>
+    <div class="grid">
+      <article class="cam rev"><div class="ph"><span class="no">M-2</span><img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=80" alt="Aperture M-2 camera" loading="lazy"></div><div class="b"><h3>M-2 Compact</h3><div class="kind">Full-frame · 24 MP</div><div class="dials"><div><span>ISO</span><b>100–51200</b></div><div><span>Burst</span><b>8 fps</b></div><div><span>Video</span><b>4K/30</b></div></div><div class="foot"><span class="pr">€1,890</span><button class="add" data-n="M-2 Compact">Add to bag</button></div></div></article>
+      <article class="cam rev"><div class="ph"><span class="no">M-2R</span><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="Aperture M-2R camera" loading="lazy"></div><div class="b"><h3>M-2R Resolution</h3><div class="kind">Full-frame · 45 MP</div><div class="dials"><div><span>ISO</span><b>64–25600</b></div><div><span>Burst</span><b>6 fps</b></div><div><span>Video</span><b>8K/30</b></div></div><div class="foot"><span class="pr">€2,450</span><button class="add" data-n="M-2R Resolution">Add to bag</button></div></div></article>
+      <article class="cam rev"><div class="ph"><span class="no">T-1</span><img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80" alt="Aperture T-1 travel camera" loading="lazy"></div><div class="b"><h3>T-1 Traveler</h3><div class="kind">APS-C · 26 MP</div><div class="dials"><div><span>ISO</span><b>160–12800</b></div><div><span>Burst</span><b>11 fps</b></div><div><span>Video</span><b>4K/60</b></div></div><div class="foot"><span class="pr">€1,150</span><button class="add" data-n="T-1 Traveler">Add to bag</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<div class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="top"><h2 class="rev">Frames from the M-2</h2><span class="mono" style="color:var(--dim)">No crop · no presets</span></div>
+    <div class="row">
+      <div class="shot rev"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=700&q=80" alt="Mountain landscape sample" loading="lazy"><div class="exif"><span>35mm · f/5.6</span><span>1/500 · ISO 100</span></div></div>
+      <div class="shot rev"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=80" alt="Foggy forest sample" loading="lazy"><div class="exif"><span>35mm · f/2.8</span><span>1/125 · ISO 400</span></div></div>
+      <div class="shot rev"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=80" alt="Forest light sample" loading="lazy"><div class="exif"><span>50mm · f/4</span><span>1/250 · ISO 200</span></div></div>
+      <div class="shot rev"><img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=700&q=80" alt="Travel sample" loading="lazy"><div class="exif"><span>28mm · f/8</span><span>1/1000 · ISO 100</span></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="lens-sec" id="lenses">
+  <div class="wrap in">
+    <div class="rev">
+      <div class="mono" style="color:var(--amber)">Lenses / primes only</div>
+      <h2 style="margin-top:10px">Four primes.<br>That is the system.</h2>
+      <p>We make four focal lengths because four is enough. Each is weather-sealed, metal-barrelled, and corrected optically rather than in software.</p>
+      <div class="lenslist">
+        <div class="lensrow"><span class="nm">A 28mm ƒ/2.8</span><span class="sp">168 g</span><span class="pr">€540</span></div>
+        <div class="lensrow"><span class="nm">A 35mm ƒ/2</span><span class="sp">184 g</span><span class="pr">€620</span></div>
+        <div class="lensrow"><span class="nm">A 50mm ƒ/1.8</span><span class="sp">212 g</span><span class="pr">€480</span></div>
+        <div class="lensrow"><span class="nm">A 85mm ƒ/2</span><span class="sp">298 g</span><span class="pr">€780</span></div>
+      </div>
+    </div>
+    <div class="lens-pic rev"><span class="tag2">A 35mm ƒ/2</span><img src="https://images.unsplash.com/photo-1495707902641-75cac588d2e9?auto=format&fit=crop&w=800&q=80" alt="Prime lens" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="service" id="service">
+  <div class="wrap">
+    <div class="head rev"><div><div class="mono" style="color:var(--amber)">After the sale</div><h2 style="margin-top:10px">We service what we sell.</h2></div></div>
+    <div class="in">
+      <div class="srv rev"><b>2 yr</b><h3>Sensor guarantee</h3><p>Any sensor fault in two years is repaired or replaced, including shutter wear above 150,000 actuations.</p></div>
+      <div class="srv rev"><b>10 d</b><h3>Repair turnaround</h3><p>Sent to our workshop in Utrecht. Ten working days, tracked, with a loan body if you need one.</p></div>
+      <div class="srv rev"><b>Free</b><h3>Sensor cleaning</h3><p>Once a year for the life of the camera, walk-in or posted. Bring the lens, we will check the mount too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev">
+    <div class="mono" style="color:var(--amber)">Field notes / monthly</div>
+    <h2 style="margin-top:10px">One email,<br>one photographer.</h2>
+    <p>A short letter about a body of work we admire, plus whatever came into the shop that month. No discount codes.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="you@email.com" aria-label="Email" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">Unsubscribe in one click.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:1rem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>APERTURE</div><p>Cameras and lenses from Utrecht. Serviced in-house since 2011.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#bodies">Bodies</a></li><li><a href="#lenses">Lenses</a></li><li><a href="#">Used</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#gallery">Gallery</a></li><li><a href="#">Field notes</a></li><li><a href="#">Rentals</a></li></ul></div>
+      <div><h4>Service</h4><ul><li><a href="#service">Repairs</a></li><li><a href="#">Sensor cleaning</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 Aperture Camera B.V.</span><span>UTRECHT · 35MM IS ENOUGH</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 24);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'); let t;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    toast.textContent = b.dataset.n + ' added to bag';
+    toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1800);
+  }));
+
+  // subtle live exif cycle in hero
+  const af = document.querySelector('.af');
+  const combos = ['AF-S · 1/250 · f/2.8 · ISO 200','AF-C · 1/500 · f/4 · ISO 100','MF · 1/60 · f/1.8 · ISO 800','AF-S · 1/1250 · f/8 · ISO 100'];
+  let ci = 0;
+  if (af) setInterval(() => { ci = (ci + 1) % combos.length; af.textContent = combos[ci]; }, 3400);
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Subscribed. See you at the end of the month.' : 'Check the address and try again.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

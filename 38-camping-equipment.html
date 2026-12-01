@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BASE CAMP — Camping Kit That Packs Small</title>
+<meta name="description" content="Base Camp makes tents, sleep systems and stoves for weekends outside. Light, simple, repairable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#16211c;--pine2:#1e2c25;--moss:#4d6b4a;--moss-lt:#a3bd8f;--canvas:#efeadc;--paper:#f9f6ec;--copper:#bf6a3a;--dim:#8d907f;--line:#ddd6c2}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--pine);font-family:'Epilogue',sans-serif;font-weight:300;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Anton',sans-serif;font-weight:400;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--copper);font-weight:500}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(249,246,236,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Anton',sans-serif;font-size:1.25rem;letter-spacing:.14em}
+.links{display:flex;gap:26px}
+.links a{font-size:.72rem;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--copper);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:12px;align-items:center}
+.navr .bag{background:var(--pine);color:var(--canvas);padding:10px 17px;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--pine);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(100px,12vw,144px) 0 clamp(26px,4vw,44px);position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(20px,4vw,46px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,8vw,6.4rem);margin-top:10px}
+.hero h1 em{font-style:normal;color:var(--copper)}
+.hero p{max-width:38ch;color:#4f5a4d;margin:18px 0 24px;font-size:.94rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--pine);color:var(--canvas);padding:14px 25px;font-family:'Epilogue',sans-serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:.25s;border:2px solid var(--pine);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--moss);border-color:var(--moss)}
+.btn.o{background:none;color:var(--pine);border-color:#c9c2ad}
+.btn.o:hover{background:var(--pine);color:var(--canvas);border-color:var(--pine)}
+.vis{position:relative}
+.vis .ph{aspect-ratio:4/4.2;overflow:hidden;background:#dcd6c3}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.1s}
+.vis:hover .ph img{transform:scale(1.04)}
+.vis .wt{position:absolute;bottom:-8px;right:-8px;background:var(--copper);color:#fff;padding:11px 15px;font-family:'Anton',sans-serif;font-size:1.05rem;letter-spacing:.06em;text-align:center;line-height:1.05}
+.vis .wt small{display:block;font-family:'Epilogue',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;font-weight:400;margin-top:2px}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--paper)}
+.strip div{padding:16px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Anton',sans-serif;font-size:1.1rem;display:block;letter-spacing:.04em}
+.strip small{font-size:.53rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(48px,7vw,86px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(2rem,5vw,3.3rem)}
+.head p{max-width:34ch;color:var(--dim);font-size:.84rem}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,20px)}
+.p{background:var(--paper);border:1px solid var(--line);transition:.3s;display:flex;flex-direction:column}
+.p:hover{transform:translateY(-4px);box-shadow:0 22px 38px -34px rgba(22,33,28,.45)}
+.p .ph{aspect-ratio:4/3.2;overflow:hidden;background:#e4decb;position:relative}
+.p .ph img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.p:hover .ph img{transform:scale(1.05)}
+.p .w{position:absolute;top:9px;right:9px;background:rgba(249,246,236,.94);padding:3px 8px;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--copper)}
+.p .b{padding:15px;flex:1;display:flex;flex-direction:column}
+.p h3{font-size:1.2rem}
+.p .sub{font-size:.63rem;color:var(--dim);margin:3px 0 11px}
+.p .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.p .pr{font-family:'Anton',sans-serif;font-size:.95rem;letter-spacing:.03em}
+.p .add{background:none;border:0;font-family:'Epilogue',sans-serif;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--copper);cursor:pointer}
+.p .add:hover{color:var(--pine)}
+/* pack list */
+.pack{background:var(--pine);color:#eef1e6}
+.pack .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,5vw,54px);align-items:center}
+.pack h2{color:#f4f6ec;font-size:clamp(1.9rem,4.6vw,3rem)}
+.pack p{color:#b4beac;font-size:.88rem;margin-top:12px;max-width:38ch}
+.contents{margin-top:18px;border-top:1px solid #33433a}
+.contents div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #33433a;font-size:.78rem;color:#cbd4c3}
+.contents b{color:var(--moss-lt);font-weight:400;font-family:'Anton',sans-serif;letter-spacing:.04em;font-size:.85rem}
+.contents .tot{border-bottom:0;padding-top:14px;color:#f4f6ec;font-family:'Anton',sans-serif;font-size:1.05rem;letter-spacing:.04em}
+.pack .pic{aspect-ratio:4/4.4;overflow:hidden;background:#243029}
+.pack .pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+/* setup */
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.setup h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-bottom:12px}
+.setup p{color:#4f5a4d;font-size:.9rem;max-width:40ch;margin-bottom:14px}
+.steps{counter-reset:s;border-top:1px solid var(--line)}
+.steps div{counter-increment:s;display:flex;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps div::before{content:counter(s,decimal-leading-zero);font-family:'Anton',sans-serif;font-size:.8rem;letter-spacing:.06em;color:var(--copper)}
+.steps b{display:block;font-family:'Epilogue',sans-serif;font-size:.84rem;font-weight:500;margin-bottom:1px}
+.steps span{font-size:.76rem;color:var(--dim)}
+.setup .pic{aspect-ratio:1/1;overflow:hidden}
+.setup .pic img{width:100%;height:100%;object-fit:cover}
+/* quiz */
+.quiz{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,3vw,28px)}
+.quiz h3{font-size:1.4rem;margin-bottom:4px}
+.quiz p.s{font-size:.74rem;color:var(--dim);margin-bottom:14px}
+.q{display:grid;gap:8px}
+.opt{border:1px solid var(--line);background:var(--canvas);padding:11px 13px;text-align:left;font-family:'Epilogue',sans-serif;font-size:.78rem;cursor:pointer;transition:.2s;color:inherit}
+.opt:hover,.opt.on{border-color:var(--copper);background:#fdf4ec}
+.res{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:.8rem;color:#4f5a4d;min-height:44px}
+.res b{display:block;font-family:'Anton',sans-serif;font-size:1.1rem;letter-spacing:.04em;color:var(--copper);margin-bottom:2px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{border-top:2px solid var(--copper);padding-top:13px}
+.rev .st{color:var(--copper);letter-spacing:2px;font-size:.76rem}
+.rev p{font-size:.83rem;color:#4f5a4d;margin:8px 0 10px}
+.rev b{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:var(--moss)}
+.final .tag{color:var(--moss-lt)}
+.final h2{color:#f2f5e9;font-size:clamp(1.9rem,5vw,3.4rem);max-width:18ch;margin:0 auto 12px}
+.final p{color:#c6d3bd;max-width:44ch;margin:0 auto 20px;font-size:.88rem}
+.form{display:flex;max-width:420px;margin:0 auto;border-bottom:1px solid var(--moss-lt)}
+.form input{flex:1;background:none;border:0;padding:11px 2px;font-family:'Epilogue',sans-serif;font-size:.84rem;outline:none;color:#f2f5e9}
+.form button{background:none;border:0;font-family:'Epilogue',sans-serif;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;cursor:pointer;padding:11px 2px;color:var(--moss-lt)}
+.msg{font-size:.66rem;color:#b6c5ad;margin-top:10px}
+footer{padding:34px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-family:'Anton',sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:9px;font-weight:400}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.74rem;color:#4f5a4d}
+footer a:hover{color:var(--copper)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.56rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:96px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Anton',sans-serif;font-size:1.7rem;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--line);letter-spacing:.04em}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--pine);color:var(--canvas);padding:12px 20px;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.85s cubic-bezier(.2,.75,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:430px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .pack .in,.setup{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.8rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">BASE CAMP</a>
+    <nav class="links"><a href="#kit">Kit</a><a href="#pack">Pack weight</a><a href="#setup">Pitch guide</a><a href="#find">Find your tent</a></nav>
+    <div class="navr"><a href="#" class="hide" style="font-size:.7rem">Journal</a><a href="#kit" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#kit">Kit</a><a href="#pack">Pack weight</a><a href="#setup">Pitch guide</a><a href="#find">Find your tent</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Weekend kit · 2–3 kg base</div>
+      <h1 class="rev-in" style="margin-top:10px">Less to carry,<br><em>more outside.</em></h1>
+      <p class="rev-in">Tents, sleep systems and stoves for two nights out rather than an expedition. Everything under three kilograms and repairable in the field.</p>
+      <div class="cta rev-in"><a href="#kit" class="btn">Shop the kit →</a><a href="#find" class="btn o">Find your tent</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" alt="Tent at dusk" width="800" height="840"></div>
+      <div class="wt">1.9 kg<small>Two-person tent</small></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(20px,3vw,30px)">
+    <div class="strip rev-in">
+      <div><b>2.8 kg</b><small>Full base weight</small></div>
+      <div><b>3 seasons</b><small>Tested to 0 °C</small></div>
+      <div><b>10 min</b><small>Pitch time</small></div>
+      <div><b>Field</b><small>Repair kit included</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="kit">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">The kit</div><h2 style="margin-top:8px">Six things,<br>one bag.</h2></div><p>Everything below fits in a 40 litre pack with room for two days of food.</p></div>
+    <div class="grid">
+      <article class="p rev-in"><div class="ph"><span class="w">1.9 kg</span><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=500&q=80" alt="Two person tent" loading="lazy"></div><div class="b"><h3>Ridge 2 Tent</h3><div class="sub">2-person · 3-season · 2 doors</div><div class="foot"><span class="pr">€340</span><button class="add" data-n="Ridge 2 Tent">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="w">620 g</span><img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=500&q=80" alt="Sleeping bag" loading="lazy"></div><div class="b"><h3>Down 0° Bag</h3><div class="sub">750 fill · comfort 0 °C</div><div class="foot"><span class="pr">€260</span><button class="add" data-n="Down 0 Bag">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="w">410 g</span><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=500&q=80" alt="Camp stove" loading="lazy"></div><div class="b"><h3>Pocket Stove</h3><div class="sub">Gas · 2.6 kW · 1 pot</div><div class="foot"><span class="pr">€72</span><button class="add" data-n="Pocket Stove">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="pack" id="pack">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:var(--moss-lt)">Pack weight</div>
+      <h2 style="margin-top:8px">What 2.8 kg<br>actually means.</h2>
+      <p>Base weight is everything except food, water and what you wear. Ours is 2.8 kg for two people — about a third of a typical starter kit.</p>
+      <div class="contents">
+        <div><span>Ridge 2 tent, split between two</span><b>0.95 kg</b></div>
+        <div><span>Down 0° bag</span><b>0.62 kg</b></div>
+        <div><span>Pocket stove and pot</span><b>0.41 kg</b></div>
+        <div><span>Sleeping pad</span><b>0.48 kg</b></div>
+        <div><span>Lights, repair kit, first aid</span><b>0.34 kg</b></div>
+        <div class="tot"><span>Base weight, per person</span><b>2.8 kg</b></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=80" alt="Camp at night" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap setup">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80" alt="Pitching a tent" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Pitch guide</div>
+      <h2 style="margin-top:8px">Ten minutes,<br>in the dark.</h2>
+      <p>Every tent ships with a laminated card. This is the same sequence, in words.</p>
+      <div class="steps">
+        <div><div><b>Lay out the inner</b><span>Door facing away from the wind. Peg the four corners loosely.</span></div></div>
+        <div><div><b>Thread the poles</b><span>Colour-coded sleeves. Do not force a bend — stop and check.</span></div></div>
+        <div><div><b>Tension the fly</b><span>Fly first, then adjust corners. A taut fly does not flap at 2am.</span></div></div>
+        <div><div><b>Guy the ends</b><span>Two lines, 45 degrees. This is the difference in a gust.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="find" style="padding-top:0">
+  <div class="wrap">
+    <div class="quiz rev-in">
+      <h3>Find your tent</h3>
+      <p class="s">Two questions. No email required.</p>
+      <div class="q" id="q">
+        <button class="opt" data-t="solo">I camp alone most of the time</button>
+        <button class="opt" data-t="duo">Two of us, occasionally three</button>
+        <button class="opt" data-t="fam">Family, four or more</button>
+      </div>
+      <div class="res" id="res">Choose one to see a recommendation.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Pitched it in the rain at 11pm in about eight minutes. Woke up dry, which is the only review that matters.”</p><b>— Tuva, Bergen</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Base weight dropped from 6 kg to under 3. My knees noticed on the second climb.”</p><b>— Alex, Sheffield</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“Ridge 2 is snug for two large adults. Fine for a couple, tight for friends.”</p><b>— Jonas, Munich</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">Trip notes</div>
+    <h2 style="margin-top:8px">Places to pitch,<br>once a month.</h2>
+    <p>One route, one campsite and one piece of kit we have been using. No affiliate links.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">One email a month, from the tent.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:1.1rem">BASE CAMP</div><p>Light camping kit from Utrecht. Built for weekends, not summits.</p></div>
+      <div><h4>Kit</h4><ul><li><a href="#kit">Tents</a></li><li><a href="#kit">Sleep</a></li><li><a href="#kit">Stoves</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#pack">Pack weight</a></li><li><a href="#setup">Pitch guide</a></li><li><a href="#find">Find your tent</a></li></ul></div>
+      <div><h4>Service</h4><ul><li><a href="#">Repairs</a></li><li><a href="#">Warranty</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Base Camp B.V.</span><span>Utrecht · Less to carry</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+
+  const map = {
+    solo: ['Solo 1 · €240', 'One-person, 1.1 kg, side door and a porch big enough for boots.'],
+    duo: ['Ridge 2 · €340', 'Two doors, two porches, 1.9 kg split between two packs.'],
+    fam: ['Ridge 4 · €520', 'Four-person, 3.4 kg, standing height at the door and a big porch.']
+  };
+  document.querySelectorAll('.opt').forEach(o => o.addEventListener('click', () => {
+    document.querySelectorAll('.opt').forEach(x => x.classList.remove('on'));
+    o.classList.add('on');
+    const m = map[o.dataset.t];
+    document.getElementById('res').innerHTML = '<b>' + m[0] + '</b>' + m[1];
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'See you outside.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAYFARER — Travel Accessories That Last</title>
+<meta name="description" content="Wayfarer makes carry-on packing cubes, wallets, pouches and travel organisers in recycled ripstop. Ten-year guarantee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#efe7d8;--paper:#fbf7ee;--ink:#20242a;--ink2:#333a42;--ocean:#1f4b5c;--ocean-lt:#7fa8b5;--sun:#d99a3c;--dim:#8b8375;--line:#e0d6c2}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--ink);font-family:'Work Sans',sans-serif;font-weight:300;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.06;letter-spacing:-.005em}
+h1 em,h2 em{font-style:italic;color:var(--ocean)}
+.wrap{max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.54rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ocean);font-weight:500}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(251,247,238,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Instrument Serif',serif;font-size:1.3rem;letter-spacing:.16em}
+.links{display:flex;gap:26px}
+.links a{font-size:.72rem;color:#4b4a44;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--sun);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:13px;align-items:center;font-size:.7rem}
+.navr .bag{background:var(--ocean);color:var(--paper);padding:9px 16px;border-radius:99px;font-weight:500}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+.hero{padding:clamp(100px,12vw,142px) 0 clamp(26px,4vw,44px)}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,5vw,54px);align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.8vw,5.2rem);margin-top:14px}
+.hero p{max-width:38ch;color:#4b4a44;margin:18px 0 24px;font-size:.95rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--ocean);color:var(--paper);padding:14px 24px;border-radius:99px;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;transition:.25s;border:1px solid var(--ocean);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn.o{background:none;color:var(--ink);border-color:#cfc3ac}
+.btn.o:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vis{position:relative}
+.vis .ph{aspect-ratio:4/4.4;overflow:hidden;border-radius:6px;background:#e3d9c5}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+.vis:hover .ph img{transform:scale(1.04)}
+.vis .stamp{position:absolute;top:-12px;left:-12px;width:92px;height:92px;border-radius:50%;border:1px dashed var(--ocean);display:grid;place-items:center;text-align:center;font-family:'Instrument Serif',serif;font-size:.72rem;line-height:1.15;background:rgba(251,247,238,.9);color:var(--ocean);transform:rotate(-9deg)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--paper)}
+.strip div{padding:16px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Instrument Serif',serif;font-size:1.05rem;display:block}
+.strip small{font-size:.53rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(46px,7vw,84px) 0}
+.head{max-width:560px;margin:0 auto clamp(26px,4vw,42px);text-align:center}
+.head h2{font-size:clamp(1.9rem,4.4vw,3rem);margin:10px 0}
+.head p{color:#4b4a44;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2.2vw,20px)}
+.p{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.p:hover{transform:translateY(-4px);box-shadow:0 22px 38px -34px rgba(32,36,42,.4)}
+.p .ph{aspect-ratio:1/1;overflow:hidden;background:#e9e0cc;position:relative}
+.p .ph img{width:100%;height:100%;object-fit:cover;transition:1s}
+.p:hover .ph img{transform:scale(1.05)}
+.p .cap{position:absolute;bottom:8px;left:8px;background:rgba(251,247,238,.94);padding:3px 8px;font-size:.46rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ocean)}
+.p .b{padding:15px;flex:1;display:flex;flex-direction:column}
+.p h3{font-size:1.15rem}
+.p .sub{font-size:.66rem;color:var(--dim);margin:2px 0 11px}
+.p .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.p .pr{font-family:'Instrument Serif',serif;font-size:1rem}
+.p .add{background:none;border:0;font-family:'Work Sans',sans-serif;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ocean);cursor:pointer}
+.p .add:hover{color:var(--sun)}
+/* pack demo */
+.pack{background:var(--ocean);color:#eef2ee}
+.pack .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.pack h2{color:#f4f7f2;font-size:clamp(1.8rem,4.2vw,2.9rem)}
+.pack p{color:#b7c8cb;font-size:.9rem;margin-top:12px;max-width:38ch}
+.layers{margin-top:20px;border-top:1px solid rgba(238,242,238,.22)}
+.layers div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(238,242,238,.22);font-size:.78rem;color:#ccd9d9}
+.layers b{color:var(--sun);font-weight:400;font-family:'Instrument Serif',serif;font-size:.95rem}
+.pack .pic{aspect-ratio:4/4.4;overflow:hidden;border-radius:6px}
+.pack .pic img{width:100%;height:100%;object-fit:cover}
+/* checklist */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,50px);align-items:center}
+.check h2{font-size:clamp(1.8rem,4.2vw,2.8rem);margin-bottom:12px}
+.check p{color:#4b4a44;font-size:.9rem;max-width:40ch;margin-bottom:14px}
+.list{display:grid;gap:7px}
+.li{display:flex;align-items:center;gap:10px;font-size:.8rem;color:#3d3f3c;cursor:pointer;border-bottom:1px solid var(--line);padding:7px 0}
+.li input{accent-color:var(--ocean);width:15px;height:15px}
+.li span{flex:1}
+.li.done span{text-decoration:line-through;color:var(--dim)}
+.check .pic{aspect-ratio:1/1.1;overflow:hidden;border-radius:6px}
+.check .pic img{width:100%;height:100%;object-fit:cover}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:1px solid var(--sun);padding-top:13px}
+.rev p{font-family:'Instrument Serif',serif;font-size:1.05rem;line-height:1.45;color:var(--ink2);margin-bottom:8px}
+.rev b{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:var(--paper);border-block:1px solid var(--line)}
+.final h2{font-size:clamp(1.9rem,4.8vw,3.1rem);max-width:18ch;margin:0 auto 12px}
+.final p{color:#4b4a44;max-width:44ch;margin:0 auto 20px;font-size:.88rem}
+.form{display:flex;max-width:420px;margin:0 auto;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--sand)}
+.form input{flex:1;background:none;border:0;padding:12px 17px;font-family:'Work Sans',sans-serif;font-size:.84rem;outline:none}
+.form button{background:var(--ocean);color:#fff;border:0;padding:0 19px;font-family:'Work Sans',sans-serif;font-size:.55rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.msg{font-size:.65rem;color:var(--dim);margin-top:10px}
+footer{padding:34px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ocean);margin-bottom:9px;font-weight:500}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.75rem;color:#4b4a44}
+footer a:hover{color:var(--ocean)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.56rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Instrument Serif',serif;font-size:1.7rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--ocean);color:#fff;border-radius:99px;padding:12px 20px;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:420px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .pack .in,.check{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.4rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">WAYFARER</a>
+    <nav class="links"><a href="#shop">Shop</a><a href="#pack">Packing</a><a href="#checklist">Checklist</a><a href="#reviews">Travellers</a></nav>
+    <div class="navr"><a href="#" class="hide">Journal</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Shop</a><a href="#pack">Packing</a><a href="#checklist">Checklist</a><a href="#reviews">Travellers</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Recycled ripstop · 10-year guarantee</div>
+      <h1 class="rev-in" style="margin-top:14px">Everything in<br>its place,<br><em>once.</em></h1>
+      <p class="rev-in">Packing cubes, pouches and wallets that survive being thrown into an overhead bin twice a month. Light, quiet, and machine washable.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Shop organisers →</a><a href="#checklist" class="btn o">The packing list</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Packed travel bag" width="800" height="880"></div>
+      <div class="stamp">Carry-on<br>only</div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(20px,3vw,30px)">
+    <div class="strip rev-in">
+      <div><b>10 years</b><small>Zip and seam guarantee</small></div>
+      <div><b>Recycled</b><small>38 bottles per bag</small></div>
+      <div><b>190 g</b><small>Full cube set</small></div>
+      <div><b>Washable</b><small>30 °C, air dry</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">The kit</div><h2>Three things that<br>change packing.</h2><p>Cubes for clothes, a pouch for cables, a wallet that fits a passport.</p></div>
+    <div class="grid">
+      <article class="p rev-in"><div class="ph"><span class="cap">Set of 3</span><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80" alt="Packing cubes" loading="lazy"></div><div class="b"><h3>Cube Set</h3><div class="sub">3 sizes · 190 g · compression zip</div><div class="foot"><span class="pr">€58</span><button class="add" data-n="Cube Set">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="cap">Cable organiser</span><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=500&q=80" alt="Travel pouch" loading="lazy"></div><div class="b"><h3>Cable Pouch</h3><div class="sub">Elastic loops · 22 × 12 cm</div><div class="foot"><span class="pr">€28</span><button class="add" data-n="Cable Pouch">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="cap">Passport size</span><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80" alt="Travel wallet" loading="lazy"></div><div class="b"><h3>Travel Wallet</h3><div class="sub">RFID · passport · 4 cards</div><div class="foot"><span class="pr">€44</span><button class="add" data-n="Travel Wallet">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="pack" id="pack">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:var(--sun)">Packing</div>
+      <h2 style="margin-top:8px">Two weeks,<br>one carry-on.</h2>
+      <p>Roll, do not fold. Cubes by category, not by outfit. One spare layer, one pair of shoes, and a laundry bag for day eight.</p>
+      <div class="layers">
+        <div><span>Tops, rolled</span><b>5</b></div>
+        <div><span>Trousers</span><b>2</b></div>
+        <div><span>Layers</span><b>2</b></div>
+        <div><span>Shoes</span><b>2 pairs</b></div>
+        <div><span>Underwear and socks</span><b>7 days</b></div>
+        <div><span>Total weight</span><b>7.2 kg</b></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Packing a bag" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="wrap check">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Travel accessories laid out" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Checklist</div>
+      <h2 style="margin-top:8px">Before you<br>leave the flat.</h2>
+      <p>Ten things. Tick them and the list stays ticked until the next trip.</p>
+      <div class="list" id="list">
+        <label class="li"><input type="checkbox"><span>Passport, valid 6 months</span></label>
+        <label class="li"><input type="checkbox"><span>Boarding pass, offline</span></label>
+        <label class="li"><input type="checkbox"><span>Cards and some cash</span></label>
+        <label class="li"><input type="checkbox"><span>Charger and adapter</span></label>
+        <label class="li"><input type="checkbox"><span>Medication</span></label>
+        <label class="li"><input type="checkbox"><span>Toothbrush</span></label>
+        <label class="li"><input type="checkbox"><span>One warm layer</span></label>
+        <label class="li"><input type="checkbox"><span>Book or e-reader</span></label>
+        <label class="li"><input type="checkbox"><span>Keys, left at home</span></label>
+        <label class="li"><input type="checkbox"><span>Windows closed</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><p>“Four years, forty flights, the compression zip still works. That is the whole review.”</p><b>— Maud, Paris</b></div>
+      <div class="rev rev-in"><p>“The cable pouch means I stop unpacking the whole bag at security. Small thing, big difference.”</p><b>— Ken, Singapore</b></div>
+      <div class="rev rev-in"><p>“The wallet fits a passport without bulging. Finally.”</p><b>— Sofia, Lisbon</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">The travel letter</div>
+    <h2 style="margin-top:10px">One route,<br>one bag, monthly.</h2>
+    <p>A short email about a place worth going and how to pack for it. No discount codes.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">Monthly. Always carry-on.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:1rem">WAYFARER</div><p>Travel organisers from Rotterdam. Recycled ripstop, ten-year guarantee.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Cubes</a></li><li><a href="#shop">Pouches</a></li><li><a href="#shop">Wallets</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#pack">Packing</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#">Materials</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Guarantee</a></li><li><a href="#">Repairs</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Wayfarer B.V.</span><span>Rotterdam · Travel light</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+  document.querySelectorAll('.li input').forEach(i => i.addEventListener('change', () => {
+    i.closest('.li').classList.toggle('done', i.checked);
+  }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Subscribed. Next route in a month.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

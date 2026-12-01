@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATELIER 9 — Prints and Objects, Numbered</title>
+<meta name="description" content="Atelier 9 publishes limited-edition prints and small sculptures in editions of 30, signed and numbered, shipped flat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#f0ebe0;--paper:#fbf8f1;--ink:#1b1916;--ink2:#3f3a33;--red:#9c3b2e;--blue:#33566b;--dim:#8f8778;--line:#ded5c4}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Bodoni Moda',serif;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--red)}
+.wrap{max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.52rem;letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(251,248,241,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Bodoni Moda',serif;font-size:1.15rem;letter-spacing:.2em}
+.links{display:flex;gap:26px}
+.links a{font-size:.7rem;color:#4a453c;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--red);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:13px;align-items:center;font-size:.68rem}
+.navr .bag{border:1px solid #cec4b1;padding:9px 16px;transition:.25s}
+.navr .bag:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(104px,12vw,144px) 0 clamp(28px,4vw,46px)}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,5vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.8vw,5.3rem);margin-top:14px}
+.hero p{max-width:40ch;color:#4a453c;margin:18px 0 24px;font-size:.94rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--paper);padding:14px 24px;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;transition:.25s;border:1px solid var(--ink);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--red);border-color:var(--red)}
+.btn.o{background:none;color:var(--ink);border-color:#cdc3b0}
+.btn.o:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vis{position:relative;padding:14px;background:var(--paper);border:1px solid var(--line);box-shadow:20px 24px 0 rgba(27,25,22,.05)}
+.vis .ph{aspect-ratio:4/4.6;overflow:hidden;background:#e7e0d1}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+.vis:hover .ph img{transform:scale(1.03)}
+.vis .plaque{display:flex;justify-content:space-between;gap:10px;margin-top:11px;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+/* band */
+.rule{border-block:1px solid var(--line);padding:13px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);background:var(--paper)}
+section{padding:clamp(48px,7vw,88px) 0}
+.head{max-width:560px;margin:0 auto clamp(28px,4vw,44px);text-align:center}
+.head h2{font-size:clamp(1.9rem,4.4vw,3rem);margin:10px 0}
+.head p{color:#4a453c;font-size:.9rem}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,24px)}
+.w{background:var(--paper);border:1px solid var(--line);padding:14px;transition:.35s;display:flex;flex-direction:column}
+.w:hover{transform:translateY(-4px);box-shadow:0 24px 40px -36px rgba(27,25,22,.4)}
+.w .ph{aspect-ratio:1/1.12;overflow:hidden;background:#e9e2d3;position:relative}
+.w .ph img{width:100%;height:100%;object-fit:cover;transition:1s}
+.w:hover .ph img{transform:scale(1.04)}
+.w .ed{position:absolute;top:8px;left:8px;background:rgba(251,248,241,.94);padding:3px 8px;font-size:.46rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.w .b{padding:12px 2px 2px;flex:1;display:flex;flex-direction:column}
+.w h3{font-size:1.15rem}
+.w .artist{font-size:.62rem;color:var(--dim);margin:2px 0 10px;font-style:italic}
+.w .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.w .pr{font-family:'Bodoni Moda',serif;font-size:.95rem}
+.w .add{background:none;border:0;font-family:'Jost',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--red)}
+.w .add:hover{color:var(--ink)}
+.w .sold{font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+/* edition */
+.edition{background:var(--ink);color:#e9e2d5}
+.edition .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,56px);align-items:center}
+.edition h2{color:#f4efe4;font-size:clamp(1.9rem,4.4vw,3rem)}
+.edition p{color:#b6ad9d;font-size:.9rem;margin-top:12px;max-width:40ch}
+.details{margin-top:20px;border-top:1px solid #3a352d}
+.details div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #3a352d;font-size:.76rem;color:#c9c0ac}
+.details b{color:#f4efe4;font-weight:400;font-family:'Bodoni Moda',serif;font-size:.86rem}
+.edition .pic{aspect-ratio:4/4.4;overflow:hidden}
+.edition .pic img{width:100%;height:100%;object-fit:cover}
+/* process */
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.proc h2{font-size:clamp(1.9rem,4.2vw,2.9rem);margin-bottom:12px}
+.proc p{color:#4a453c;font-size:.9rem;max-width:40ch;margin-bottom:14px}
+.steps{counter-reset:s;border-top:1px solid var(--line)}
+.steps div{counter-increment:s;display:flex;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps div::before{content:counter(s,decimal-leading-zero);font-family:'Bodoni Moda',serif;font-size:.8rem;color:var(--red)}
+.steps b{display:block;font-size:.82rem;font-weight:400;margin-bottom:1px}
+.steps span{font-size:.76rem;color:var(--dim)}
+.proc .pic{aspect-ratio:1/1.1;overflow:hidden}
+.proc .pic img{width:100%;height:100%;object-fit:cover}
+/* frame config */
+.frames{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,3vw,28px)}
+.frames h3{font-size:1.4rem;margin-bottom:4px}
+.frames p.s{font-size:.76rem;color:var(--dim);margin-bottom:14px}
+.fopt{display:flex;gap:8px;flex-wrap:wrap}
+.fopt button{background:none;border:1px solid var(--line);padding:8px 12px;font-family:'Jost',sans-serif;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:#4a453c}
+.fopt button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fsum{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:baseline}
+.fsum small{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.fsum b{font-family:'Bodoni Moda',serif;font-size:1.2rem}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:1px solid var(--red);padding-top:13px}
+.rev p{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1rem;line-height:1.5;color:var(--ink2);margin-bottom:8px}
+.rev b{font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:var(--paper);border-block:1px solid var(--line)}
+.final h2{font-size:clamp(1.9rem,4.8vw,3.1rem);max-width:18ch;margin:0 auto 12px}
+.final p{color:#4a453c;max-width:44ch;margin:0 auto 20px;font-size:.88rem}
+.form{display:flex;max-width:420px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.form input{flex:1;background:none;border:0;padding:11px 2px;font-family:'Jost',sans-serif;font-size:.86rem;outline:none}
+.form button{background:none;border:0;font-family:'Jost',sans-serif;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:11px 2px;color:var(--red)}
+.msg{font-size:.65rem;color:var(--dim);margin-top:10px}
+footer{padding:36px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:9px;font-weight:400}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.74rem;color:#4a453c}
+footer a:hover{color:var(--red)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.54rem;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Bodoni Moda',serif;font-size:1.7rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:var(--paper);padding:12px 20px;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.95s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:430px}
+  .grid{grid-template-columns:1fr 1fr}
+  .edition .in,.proc{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.4rem}
+  footer .cols{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">ATELIER 9</a>
+    <nav class="links"><a href="#works">Works</a><a href="#edition">Editions</a><a href="#process">Process</a><a href="#frame">Framing</a></nav>
+    <div class="navr"><a href="#" class="hide">Artists</a><a href="#works" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#works">Works</a><a href="#edition">Editions</a><a href="#process">Process</a><a href="#frame">Framing</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Editions of 30 · Signed and numbered</div>
+      <h1 class="rev-in" style="margin-top:14px">Art you can<br>actually put<br><em>on a wall.</em></h1>
+      <p class="rev-in">Pigment prints and small bronzes from nine artists, in editions of thirty. Numbered, signed, and priced so that a first piece is possible.</p>
+      <div class="cta rev-in"><a href="#works" class="btn">Browse the edition →</a><a href="#frame" class="btn o">Framing options</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1578321272176-b7bbc0679853?auto=format&fit=crop&w=800&q=80" alt="Framed artwork on a wall" width="800" height="920"></div>
+      <div class="plaque"><span>Atelier 9 · Edition 04/30</span><span>2026</span></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(20px,3vw,30px)">
+    <div class="rule rev-in">
+      <span>Nine artists</span><span>Editions of 30</span><span>Archival pigment</span><span>Signed by hand</span><span>Ships flat</span>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">This release</div><h2>Three works,<br>thirty each.</h2><p>When an edition sells out it is not reprinted. The next one is a different work.</p></div>
+    <div class="grid">
+      <article class="w rev-in"><div class="ph"><span class="ed">Ed. 30</span><img src="https://images.unsplash.com/photo-1578321272176-b7bbc0679853?auto=format&fit=crop&w=500&q=80" alt="Abstract print" loading="lazy"></div><div class="b"><h3>Still Water II</h3><div class="artist">Mira Halvorsen</div><div class="foot"><span class="pr">€180</span><button class="add" data-n="Still Water II">Add</button></div></div></article>
+      <article class="w rev-in"><div class="ph"><span class="ed">Ed. 30</span><img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=500&q=80" alt="Colour field print" loading="lazy"></div><div class="b"><h3>Field Notes</h3><div class="artist">Jules Okafor</div><div class="foot"><span class="pr">€240</span><button class="add" data-n="Field Notes">Add</button></div></div></article>
+      <article class="w rev-in"><div class="ph"><span class="ed">Bronze</span><img src="https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=500&q=80" alt="Small sculpture" loading="lazy"></div><div class="b"><h3>Held Form</h3><div class="artist">Ana Reis · bronze</div><div class="foot"><span class="pr">€620</span><span class="sold">2 of 12 left</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="edition" id="edition">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:#e8c9a8">The edition</div>
+      <h2 style="margin-top:8px">Thirty is the<br>whole point.</h2>
+      <p>An edition of thirty means the work stays affordable and the print quality stays high. Once the thirtieth is sold, the plates are retired.</p>
+      <div class="details">
+        <div><span>Paper</span><b>310 gsm cotton rag</b></div>
+        <div><span>Ink</span><b>12-colour pigment</b></div>
+        <div><span>Image size</span><b>40 × 50 cm</b></div>
+        <div><span>Edition</span><b>30 + 4 AP</b></div>
+        <div><span>Certificate</span><b>Signed, numbered</b></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1578321272176-b7bbc0679853?auto=format&fit=crop&w=800&q=80" alt="Print detail" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap proc">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=800&q=80" alt="Print studio" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Process</div>
+      <h2 style="margin-top:8px">From file to<br>flat box.</h2>
+      <p>We proof every work on the paper it will be printed on, and the artist signs off before the edition runs.</p>
+      <div class="steps">
+        <div><div><b>Proof</b><span>Two test prints, adjusted by eye, not by screen.</span></div></div>
+        <div><div><b>Print</b><span>One run of thirty. The press is cleaned between works.</span></div></div>
+        <div><div><b>Sign</b><span>The artist numbers and signs each sheet by hand.</span></div></div>
+        <div><div><b>Pack</b><span>Glassine, board, flat box. Never rolled.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="frame" style="padding-top:0">
+  <div class="wrap">
+    <div class="frames rev-in">
+      <h3>Frame it, or do not.</h3>
+      <p class="s">We can frame before shipping. Choose a finish — prices are for 40 × 50 cm.</p>
+      <div class="fopt" id="fopt">
+        <button data-p="0" data-n="Unframed">Unframed · €0</button>
+        <button class="on" data-p="85" data-n="Oak">Oak · €85</button>
+        <button data-p="85" data-n="Black ash">Black ash · €85</button>
+        <button data-p="95" data-n="Natural maple">Maple · €95</button>
+      </div>
+      <div class="fsum"><small id="fname">Oak frame, museum glass</small><b id="fprice">€85</b></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><p>“First piece of art I have bought. It arrived flat, numbered 11/30, and the frame was already on.”</p><b>— Roos, Utrecht</b></div>
+      <div class="rev rev-in"><p>“The certificate has the artist's signature and the date. It feels like a real object, not a poster.”</p><b>— Daniel, Copenhagen</b></div>
+      <div class="rev rev-in"><p>“Colours are much better than the website suggests. Less saturated, more interesting.”</p><b>— Mei, Rotterdam</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">Release notes</div>
+    <h2 style="margin-top:10px">Four releases<br>a year.</h2>
+    <p>An email when a new edition opens, with the artist's note and the edition size. Nothing in between.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">Four emails a year, at most.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem">ATELIER 9</div><p>Editions and objects from Rotterdam. Thirty of each, then done.</p></div>
+      <div><h4>Works</h4><ul><li><a href="#works">Prints</a></li><li><a href="#works">Sculpture</a></li><li><a href="#works">Archive</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#edition">Editions</a></li><li><a href="#process">Process</a></li><li><a href="#frame">Framing</a></li></ul></div>
+      <div><h4>Artists</h4><ul><li><a href="#">Open call</a></li><li><a href="#">Studio visits</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Atelier 9</span><span>Rotterdam · Editions of 30</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 22);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+  document.querySelectorAll('#fopt button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#fopt button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById('fprice').textContent = '€' + b.dataset.p;
+    document.getElementById('fname').textContent = b.dataset.n === 'Unframed' ? 'Unframed, shipped in a flat box' : b.dataset.n + ' frame, museum glass';
+  }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'You will hear about the next edition first.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

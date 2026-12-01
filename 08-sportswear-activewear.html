@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX ATHLETIC — Kit That Keeps Up</title>
+<meta name="description" content="APEX ATHLETIC makes training kit in four-way stretch with a lifetime seam guarantee. Book a class, shop the kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0b0b0c;--coal:#161718;--volt:#ccff00;--white:#f7f8f6;--grey:#9a9c9a;--line:#2a2b2d;--heat:#ff5a1f}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Archivo',sans-serif;font-weight:800;line-height:.94;letter-spacing:-.03em;text-transform:uppercase}
+.wrap{max-width:1340px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.tag{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--volt)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:.35s}
+header.solid{background:rgba(11,11,12,.92);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:-.04em;display:flex;align-items:center;gap:9px;text-transform:uppercase}
+.logo .sq{width:16px;height:16px;background:var(--volt);transform:skewX(-12deg)}
+.links{display:flex;gap:30px}
+.links a{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;position:relative;padding:5px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--volt);transition:width .3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:10px;align-items:center}
+.pillbox{border:1px solid var(--line);padding:10px 16px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:.25s;background:none;color:var(--white);cursor:pointer}
+.pillbox:hover{border-color:var(--volt);color:var(--volt)}
+.pillbox.fill{background:var(--volt);color:var(--black);border-color:var(--volt)}
+.pillbox.fill:hover{background:var(--white);border-color:var(--white);color:var(--black)}
+.burger{display:none;width:36px;height:32px;background:none;border:1px solid var(--line);position:relative;cursor:pointer}
+.burger i{position:absolute;left:9px;width:16px;height:2px;background:var(--white);transition:.3s}
+.burger i:first-child{top:12px}.burger i:last-child{top:18px}
+/* hero */
+.hero{position:relative;padding-top:76px;overflow:hidden}
+.hero::after{content:"";position:absolute;width:70vw;height:70vw;right:-28vw;top:2vw;background:radial-gradient(circle,rgba(204,255,0,.16),transparent 62%);pointer-events:none}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,50px);align-items:center;min-height:min(90vh,860px);padding-block:clamp(30px,5vw,60px)}
+.hero-txt{position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);padding:7px 12px;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:24px}
+.kicker b{width:6px;height:6px;background:var(--heat);border-radius:50%;animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(3.4rem,9.4vw,7.6rem)}
+h1 .out{-webkit-text-stroke:2px var(--white);color:transparent}
+h1 .v{color:var(--volt)}
+.hero p{max-width:40ch;color:#b6b8b6;margin:24px 0 30px;font-size:.96rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.big{background:var(--volt);color:var(--black);padding:17px 32px;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.86rem;border:2px solid var(--volt);transition:.25s;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.big:hover{background:transparent;color:var(--volt);transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--volt)}
+.big.ghost{background:none;color:var(--white);border-color:var(--white)}
+.big.ghost:hover{background:var(--white);color:var(--black);box-shadow:6px 6px 0 var(--white)}
+.hero-vis{position:relative;z-index:1}
+.hero-vis .imgbox{position:relative;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.hero-vis img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:contrast(1.08) saturate(.9)}
+.hero-vis .stat{position:absolute;right:-10px;bottom:16%;background:var(--black);border:1px solid var(--line);padding:16px 20px}
+.hero-vis .stat b{font-family:'Archivo',sans-serif;font-size:1.8rem;color:var(--volt);display:block;line-height:1}
+.hero-vis .stat span{font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+/* ticker */
+.tick{border-block:1px solid var(--line);background:var(--coal);overflow:hidden;padding:12px 0;margin-top:clamp(20px,4vw,46px)}
+.tick .t{display:flex;width:max-content;animation:mv 28s linear infinite}
+.tick span{display:flex;align-items:center;gap:26px;font-family:'Archivo',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding-right:26px;white-space:nowrap}
+.tick span::after{content:"／";color:var(--volt)}
+@keyframes mv{to{transform:translateX(-50%)}}
+/* kit */
+section{padding:clamp(56px,8vw,100px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:38px}
+.head h2{font-size:clamp(2.2rem,5.6vw,4rem)}
+.head p{color:var(--grey);font-size:.84rem;max-width:32ch}
+.kitgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.kit{background:var(--black);position:relative;transition:.3s}
+.kit:hover{background:#131415}
+.kit .ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+.kit .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35);transition:.7s}
+.kit:hover .ph img{filter:none;transform:scale(1.05)}
+.kit .cat{position:absolute;top:0;left:0;background:var(--volt);color:var(--black);font-family:'Archivo',sans-serif;font-size:.54rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px}
+.kit .b{padding:18px}
+.kit h3{font-size:1.15rem;letter-spacing:-.01em}
+.kit .material{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin:5px 0 14px}
+.kit .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.kit .price{font-family:'Archivo',sans-serif;font-weight:700;font-size:1rem}
+.kit .sizes{display:flex;gap:4px;margin-bottom:14px}
+.kit .sizes button{width:26px;height:26px;border:1px solid var(--line);background:none;color:var(--grey);font-family:'Space Grotesk',sans-serif;font-size:.6rem;cursor:pointer;transition:.2s}
+.kit .sizes button:hover,.kit .sizes button.on{background:var(--white);color:var(--black);border-color:var(--white)}
+.kit .add{background:var(--volt);color:var(--black);border:0;font-family:'Archivo',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;cursor:pointer;transition:.2s}
+.kit .add:hover{background:var(--white)}
+/* performance bars */
+.perf{background:var(--white);color:var(--black);padding:clamp(50px,7vw,90px) 0}
+.perf .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.perf h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.perf .tag{color:#4a5a00}
+.perf p{font-size:.88rem;color:#454745;margin:18px 0 26px;max-width:42ch}
+.bars{display:grid;gap:18px}
+.bar .lab{display:flex;justify-content:space-between;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:7px}
+.bar .track{height:7px;background:#dcdfd6;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--black);width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.bar .fill.v{background:#5f7a00}
+.perf .pic{position:relative}
+.perf .pic img{width:100%;aspect-ratio:1/1;object-fit:cover;filter:grayscale(1)}
+.perf .pic .chip{position:absolute;bottom:14px;left:14px;background:var(--volt);color:var(--black);font-family:'Archivo',sans-serif;font-weight:800;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px}
+/* classes */
+.classes{background:var(--coal);border-block:1px solid var(--line)}
+.classlist{border-top:1px solid var(--line)}
+.classlist .c{display:grid;grid-template-columns:90px 1.4fr 1fr 140px 130px;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);transition:.3s;position:relative;cursor:pointer}
+.classlist .c:hover{padding-left:12px;background:rgba(204,255,0,.04)}
+.classlist .time{font-family:'Archivo',sans-serif;font-weight:700;font-size:1rem;color:var(--volt)}
+.classlist h3{font-size:1.05rem}
+.classlist .loc,.classlist .dur{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.classlist .spots{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);text-align:right}
+.classlist .book{background:none;border:1px solid var(--line);color:var(--white);font-family:'Archivo',sans-serif;font-weight:700;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;padding:10px;cursor:pointer;transition:.25s}
+.classlist .c:hover .book{background:var(--volt);color:var(--black);border-color:var(--volt)}
+/* coach */
+.coach{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.coach .c{border:1px solid var(--line);padding:22px;transition:.3s}
+.coach .c:hover{border-color:rgba(204,255,0,.5);transform:translateY(-4px)}
+.coach .av{width:52px;height:52px;border-radius:50%;overflow:hidden;margin-bottom:16px;background:var(--coal)}
+.coach .av img{width:100%;height:100%;object-fit:cover}
+.coach h3{font-size:1rem}
+.coach .role{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--volt);margin:4px 0 12px}
+.coach p{font-size:.8rem;color:var(--grey)}
+/* membership */
+.memberbanner{background:var(--volt);color:var(--black);padding:clamp(44px,6vw,74px) 0}
+.memberbanner .in{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center}
+.memberbanner h2{font-size:clamp(2rem,4.8vw,3.4rem)}
+.memberbanner p{font-size:.9rem;margin-top:14px;max-width:46ch;font-weight:500}
+.memberbanner ul{list-style:none;display:grid;gap:9px;margin-bottom:22px}
+.memberbanner li{font-size:.82rem;display:flex;gap:10px;align-items:center;font-weight:500}
+.memberbanner li::before{content:"✓";font-weight:800}
+.mbtn{background:var(--black);color:var(--volt);padding:16px 30px;font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.84rem;border:2px solid var(--black);cursor:pointer;transition:.25s}
+.mbtn:hover{background:var(--white);color:var(--black);border-color:var(--black)}
+/* footer */
+footer{padding:clamp(44px,6vw,68px) 0 26px}
+footer .top{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:30px;padding-bottom:34px;border-bottom:1px solid var(--line)}
+footer p{font-size:.78rem;color:var(--grey);margin-top:12px;max-width:28ch}
+footer h4{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--volt);margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:7px;font-size:.78rem;color:#b6b8b6}
+footer a:hover{color:var(--white)}
+footer .base{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:20px;font-size:.62rem;color:#6e706e;letter-spacing:.1em;text-transform:uppercase}
+.sheet{position:fixed;inset:0;background:var(--black);z-index:70;transform:translateX(100%);transition:transform .42s cubic-bezier(.7,0,.2,1);padding:96px 24px 24px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;font-size:1.9rem;padding:14px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:24px;right:24px;border:0;background:none;color:var(--white);font-size:1.6rem;cursor:pointer}
+.toast{position:fixed;left:20px;bottom:20px;background:var(--volt);color:var(--black);font-family:'Archivo',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:14px 18px;z-index:100;transform:translateY(200%);transition:.4s}
+.toast.show{transform:none}
+.rev{opacity:0;transform:translateY(22px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .d{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr;min-height:0}
+  .hero-vis{order:-1;max-width:520px}
+  .kitgrid{grid-template-columns:1fr 1fr}
+  .perf .in{grid-template-columns:1fr}
+  .classlist .c{grid-template-columns:70px 1fr auto;row-gap:6px}
+  .classlist .loc{grid-column:2;grid-row:2}
+  .classlist .dur,.classlist .spots{display:none}
+  .coach{grid-template-columns:1fr}
+  .memberbanner .in{grid-template-columns:1fr}
+  footer .top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  h1{font-size:3.2rem}
+  .kitgrid{grid-template-columns:1fr}
+  footer .top{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="logo"><span class="sq"></span>APEX</a>
+    <nav class="links"><a href="#kit">Kit</a><a href="#perf">Fabric</a><a href="#classes">Classes</a><a href="#coaches">Coaches</a></nav>
+    <div class="navr">
+      <button class="pillbox d" id="search">Search</button>
+      <a href="#kit" class="pillbox fill" id="cart">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#kit">Kit</a><a href="#perf">Fabric</a><a href="#classes">Classes</a><a href="#coaches">Coaches</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div class="hero-txt">
+      <div class="kicker"><b></b> New drop — Heat Series 02</div>
+      <h1>Train<br><span class="out">like it</span><br><span class="v">matters.</span></h1>
+      <p>Kit cut for lifting, sprinting and everything after. Four-way stretch, flat-lock seams, and a guarantee that outlasts the fabric.</p>
+      <div class="btns"><a href="#kit" class="big">Shop the kit →</a><a href="#classes" class="big ghost">Book a class</a></div>
+    </div>
+    <div class="hero-vis">
+      <div class="imgbox"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80" alt="Athlete training in APEX kit" width="1000" height="1250"></div>
+      <div class="stat"><b>4-WAY</b><span>Stretch, tested at 40°</span></div>
+    </div>
+  </div>
+  <div class="tick"><div class="t">
+    <span>Squat-proof</span><span>Sweat-wicking</span><span>Lifetime seams</span><span>Made in Portugal</span><span>Free exchanges</span>
+    <span>Squat-proof</span><span>Sweat-wicking</span><span>Lifetime seams</span><span>Made in Portugal</span><span>Free exchanges</span>
+  </div></div>
+</section>
+
+<section id="kit">
+  <div class="wrap">
+    <div class="head"><div><div class="tag" style="margin-bottom:12px">Heat Series 02</div><h2>The kit</h2></div><p>Six pieces. Pick a size, we will handle the rest — free exchanges for 60 days.</p></div>
+    <div class="kitgrid">
+      <article class="kit rev">
+        <div class="ph"><span class="cat">Train</span><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="APEX training t-shirt" loading="lazy"></div>
+        <div class="b"><h3>Core Tee</h3><div class="material">Pima cotton · 160gsm</div>
+          <div class="sizes"><button>S</button><button class="on">M</button><button>L</button><button>XL</button></div>
+          <div class="row"><span class="price">€48</span><button class="add" data-n="Core Tee">Add</button></div></div>
+      </article>
+      <article class="kit rev">
+        <div class="ph"><span class="cat">Lift</span><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80" alt="APEX training shorts" loading="lazy"></div>
+        <div class="b"><h3>Drive Short</h3><div class="material">Recycled nylon · 5"</div>
+          <div class="sizes"><button>S</button><button class="on">M</button><button>L</button></div>
+          <div class="row"><span class="price">€62</span><button class="add" data-n="Drive Short">Add</button></div></div>
+      </article>
+      <article class="kit rev">
+        <div class="ph"><span class="cat">Run</span><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80" alt="APEX run tights" loading="lazy"></div>
+        <div class="b"><h3>Pace Tight</h3><div class="material">Compression knit · 3 pockets</div>
+          <div class="sizes"><button>S</button><button class="on">M</button><button>L</button></div>
+          <div class="row"><span class="price">€78</span><button class="add" data-n="Pace Tight">Add</button></div></div>
+      </article>
+      <article class="kit rev">
+        <div class="ph"><span class="cat">Layer</span><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80" alt="APEX hoodie" loading="lazy"></div>
+        <div class="b"><h3>Recovery Hoodie</h3><div class="material">Loopback cotton · unbrushed</div>
+          <div class="sizes"><button class="on">M</button><button>L</button><button>XL</button></div>
+          <div class="row"><span class="price">€96</span><button class="add" data-n="Recovery Hoodie">Add</button></div></div>
+      </article>
+      <article class="kit rev">
+        <div class="ph"><span class="cat">Grip</span><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80" alt="APEX training shoe" loading="lazy"></div>
+        <div class="b"><h3>Base Trainer</h3><div class="material">Flat sole · 4 mm drop</div>
+          <div class="sizes"><button>40</button><button>41</button><button class="on">42</button><button>43</button></div>
+          <div class="row"><span class="price">€120</span><button class="add" data-n="Base Trainer">Add</button></div></div>
+      </article>
+      <article class="kit rev">
+        <div class="ph"><span class="cat">Everyday</span><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80" alt="APEX gym kit bundle" loading="lazy"></div>
+        <div class="b"><h3>The Full Kit</h3><div class="material">Tee + short + bag</div>
+          <div class="sizes"><button>S</button><button>M</button><button>L</button></div>
+          <div class="row"><span class="price">€145</span><button class="add" data-n="The Full Kit">Add</button></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="perf" id="perf">
+  <div class="wrap in">
+    <div class="rev">
+      <div class="tag">The fabric</div>
+      <h2 style="margin-top:14px">Tested until<br>it failed.</h2>
+      <p>We put every fabric through 40 wash cycles, a 200-squat machine test and a full season on real athletes before it earns a place in the range.</p>
+      <div class="bars" id="bars">
+        <div class="bar"><div class="lab"><span>Stretch recovery</span><span>96%</span></div><div class="track"><div class="fill" data-w="96"></div></div></div>
+        <div class="bar"><div class="lab"><span>Sweat wicking</span><span>92%</span></div><div class="track"><div class="fill v" data-w="92"></div></div></div>
+        <div class="bar"><div class="lab"><span>Abrasion resistance</span><span>88%</span></div><div class="track"><div class="fill" data-w="88"></div></div></div>
+        <div class="bar"><div class="lab"><span>Colour retention, 40 washes</span><span>94%</span></div><div class="track"><div class="fill v" data-w="94"></div></div></div>
+      </div>
+    </div>
+    <div class="pic rev"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80" alt="Athlete stretching in APEX kit" loading="lazy"><span class="chip">Heat Series / 02</span></div>
+  </div>
+</section>
+
+<section class="classes" id="classes">
+  <div class="wrap">
+    <div class="head"><div><div class="tag" style="margin-bottom:12px">The floor · Amsterdam</div><h2>This week<br>on the floor.</h2></div><p>Twelve people per class. Every session is coached, never streamed.</p></div>
+    <div class="classlist" id="classlist">
+      <div class="c"><span class="time">06:30</span><h3>Strength — Lower</h3><span class="loc">Studio A</span><span class="dur">50 min</span><span class="spots">3 spots</span><button class="book">Book</button></div>
+      <div class="c"><span class="time">07:45</span><h3>Conditioning — Engine</h3><span class="loc">Studio B</span><span class="dur">40 min</span><span class="spots">Waitlist</span><button class="book">Join</button></div>
+      <div class="c"><span class="time">12:15</span><h3>Mobility — Reset</h3><span class="loc">Studio A</span><span class="dur">30 min</span><span class="spots">8 spots</span><button class="book">Book</button></div>
+      <div class="c"><span class="time">18:00</span><h3>Sprint — Track</h3><span class="loc">De Pijp</span><span class="dur">45 min</span><span class="spots">5 spots</span><button class="book">Book</button></div>
+      <div class="c"><span class="time">19:15</span><h3>Strength — Upper</h3><span class="loc">Studio A</span><span class="dur">50 min</span><span class="spots">2 spots</span><button class="book">Book</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="coaches">
+  <div class="wrap">
+    <div class="head"><div><div class="tag" style="margin-bottom:12px">Who coaches you</div><h2>On the floor,<br>every session.</h2></div></div>
+    <div class="coach">
+      <div class="c rev"><div class="av"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=200&q=80" alt="Coach portrait" loading="lazy"></div><h3>Mila de Vries</h3><div class="role">Head of strength</div><p>Former national weightlifter. Believes in fewer exercises, more intent, and a notebook.</p></div>
+      <div class="c rev"><div class="av"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=200&q=80" alt="Coach portrait" loading="lazy"></div><h3>Ruben Santos</h3><div class="role">Conditioning</div><p>Ex-triathlete, current engine-builder. Will make you breathe properly whether you like it or not.</p></div>
+      <div class="c rev"><div class="av"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=200&q=80" alt="Coach portrait" loading="lazy"></div><h3>Noor Haddad</h3><div class="role">Mobility</div><p>Physio by training. Keeps the whole floor's shoulders attached and their hips moving.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="memberbanner">
+  <div class="wrap in">
+    <div class="rev"><div class="tag" style="color:#3d4a00">APEX Membership</div><h2 style="margin-top:12px">Train here.<br>Shop cheaper.</h2><p>Members get 20% off all kit, priority class booking and a free repair on anything they buy.</p></div>
+    <div class="rev">
+      <ul><li>20% off every drop</li><li>Priority booking, 48h early</li><li>Free kit repairs, for life</li><li>No joining fee, cancel anytime</li></ul>
+      <button class="mbtn" id="join">Join for €39 / month</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div><div class="logo" style="font-size:1.2rem"><span class="sq"></span>APEX</div><p>Training kit and a coached floor in Amsterdam. Built for people who turn up.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#kit">Heat Series 02</a></li><li><a href="#kit">All kit</a></li><li><a href="#kit">Sizing</a></li></ul></div>
+      <div><h4>Train</h4><ul><li><a href="#classes">Class schedule</a></li><li><a href="#coaches">Coaches</a></li><li><a href="#">Membership</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#perf">Fabric</a></li><li><a href="#">Impact</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Apex Athletic B.V.</span><span>Amsterdam · Turn up</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), cart = document.getElementById('cart');
+  let n = 0, t;
+  function flash(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1900); }
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; cart.textContent = 'Bag (' + n + ')';
+    flash(b.dataset.n + ' added to bag');
+  }));
+  document.querySelectorAll('.sizes').forEach(box => box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+  })));
+
+  // book classes
+  document.querySelectorAll('.book').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const row = b.closest('.c');
+    b.textContent = 'Booked ✓';
+    b.style.background = 'var(--white)'; b.style.color = 'var(--black)'; b.style.borderColor = 'var(--white)';
+    flash(row.querySelector('h3').textContent + ' — ' + row.querySelector('.time').textContent);
+  }));
+
+  // bars
+  const bars = document.getElementById('bars');
+  const ioBars = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.fill').forEach((f, i) => setTimeout(() => { f.style.width = f.dataset.w + '%'; }, i * 140));
+      ioBars.unobserve(e.target);
+    }
+  }), {threshold:.4});
+  if (bars) ioBars.observe(bars);
+
+  document.getElementById('join').addEventListener('click', () => flash('Membership added — see you on the floor'));
+  document.getElementById('search').addEventListener('click', () => flash('Try "shorts" or "tights"'));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev').forEach(x => io.observe(x));
+})();
+</script>
+</body>
+</html>

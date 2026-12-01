@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORIZON — Curated Watch Marketplace</title>
+<meta name="description" content="Horizon is a curated marketplace for pre-owned watches. Every piece authenticated, serviced and photographed in-house.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Josefin+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0d0e10;--black2:#141619;--char:#1c1f23;--gold:#b99358;--gold-lt:#dfc08a;--white:#eef0ee;--dim:#8b9096;--line:#24282c;--green:#4d8a6a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Josefin Sans',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Cinzel',serif;font-weight:400;line-height:1.14;letter-spacing:.01em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.52rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(13,14,16,.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:82px}
+.brand{font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:.34em}
+.links{display:flex;gap:28px}
+.links a{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#b4b8bb;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:.35s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:16px;align-items:center;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase}
+.navr .bag{border:1px solid #34383d;padding:9px 16px;transition:.25s}
+.navr .bag:hover{border-color:var(--gold);color:var(--gold)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--white);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(106px,12vw,148px) 0 clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(185,147,88,.13),transparent 58%);pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(22px,5vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.8vw,4.4rem);margin-top:16px}
+.hero h1 em{font-style:normal;color:var(--gold-lt)}
+.hero p{max-width:40ch;color:#a9aeb2;margin:18px 0 24px;font-size:.92rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--gold);color:#161206;padding:14px 25px;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:.25s;border:1px solid var(--gold);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--gold-lt);border-color:var(--gold-lt)}
+.btn.o{background:none;color:var(--white);border-color:#34383d}
+.btn.o:hover{border-color:var(--gold);color:var(--gold);background:none}
+.vis{position:relative;padding:16px;border:1px solid var(--line);background:linear-gradient(160deg,#191c20,#101215)}
+.vis .ph{aspect-ratio:1/1.1;overflow:hidden}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.2s;filter:contrast(1.03)}
+.vis:hover .ph img{transform:scale(1.03)}
+.vis .info{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.vis .info b{color:var(--gold-lt);font-weight:400}
+.vis .auth{position:absolute;top:-1px;right:-1px;background:var(--green);color:#06150f;padding:6px 12px;font-size:.46rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--black2)}
+.strip div{padding:17px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Cinzel',serif;font-size:.98rem;display:block;color:var(--gold-lt)}
+.strip small{font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(48px,7vw,88px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(1.8rem,4.2vw,2.8rem)}
+.head p{max-width:34ch;color:var(--dim);font-size:.82rem}
+/* filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{background:none;border:1px solid var(--line);color:#a9aeb2;padding:6px 12px;font-family:'Josefin Sans',sans-serif;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.filters button.on{border-color:var(--gold);color:var(--gold)}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2.2vw,20px)}
+.w{background:var(--black2);border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column}
+.w:hover{transform:translateY(-4px);border-color:rgba(185,147,88,.45)}
+.w .ph{aspect-ratio:1/1.12;overflow:hidden;position:relative;background:#1a1d21}
+.w .ph img{width:100%;height:100%;object-fit:cover;transition:1s}
+.w:hover .ph img{transform:scale(1.04)}
+.w .yr{position:absolute;top:8px;left:8px;background:rgba(13,14,16,.86);border:1px solid var(--line);padding:3px 8px;font-size:.46rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.w .b{padding:15px;flex:1;display:flex;flex-direction:column}
+.w h3{font-size:1.02rem;letter-spacing:.04em}
+.w .ref{font-size:.58rem;color:var(--dim);margin:2px 0 10px;letter-spacing:.1em}
+.w .facts{display:grid;gap:3px;font-size:.62rem;color:#a9aeb2;border-top:1px solid var(--line);padding-top:9px;margin-bottom:11px}
+.w .facts span{display:flex;justify-content:space-between}
+.w .facts i{color:var(--dim);font-style:normal}
+.w .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.w .pr{font-family:'Cinzel',serif;font-size:.95rem;color:var(--gold-lt)}
+.w .add{background:none;border:0;color:var(--white);font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid var(--gold);padding-bottom:2px}
+.w .add:hover{color:var(--gold)}
+/* auth */
+.auth-sec{background:var(--black2);border-block:1px solid var(--line)}
+.auth-sec .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,56px);align-items:center}
+.auth-sec h2{font-size:clamp(1.8rem,4.2vw,2.8rem)}
+.auth-sec p{color:#a9aeb2;font-size:.9rem;margin-top:12px;max-width:40ch}
+.checks{margin-top:20px;border-top:1px solid var(--line)}
+.checks div{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.78rem;color:#c3c7ca;align-items:baseline}
+.checks b{color:var(--gold);font-size:.62rem;letter-spacing:.1em;min-width:22px}
+.auth-sec .pic{aspect-ratio:4/4.2;overflow:hidden}
+.auth-sec .pic img{width:100%;height:100%;object-fit:cover}
+/* trade */
+.trade{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.trade h2{font-size:clamp(1.8rem,4.2vw,2.8rem);margin-bottom:12px}
+.trade p{color:#a9aeb2;font-size:.9rem;max-width:40ch;margin-bottom:16px}
+.calc{border:1px solid var(--line);background:var(--black2);padding:18px}
+.calc .row{display:flex;justify-content:space-between;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+input[type=range]{width:100%;appearance:none;height:4px;border-radius:99px;background:linear-gradient(90deg,#3a3f45,var(--gold));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold-lt);border:2px solid var(--black);cursor:pointer}
+.calc .out{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.calc .out b{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--gold-lt);display:block}
+.calc small{font-size:.6rem;color:var(--dim)}
+.trade .pic{aspect-ratio:1/1;overflow:hidden}
+.trade .pic img{width:100%;height:100%;object-fit:cover}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:1px solid var(--gold);padding-top:13px}
+.rev p{font-size:.82rem;color:#b4b8bb;margin-bottom:8px}
+.rev b{font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 100%,rgba(185,147,88,.1),transparent 64%)}
+.final h2{font-size:clamp(1.9rem,4.6vw,3.1rem);max-width:20ch;margin:0 auto 12px}
+.final p{color:#a9aeb2;max-width:44ch;margin:0 auto 20px;font-size:.86rem}
+.form{display:flex;max-width:420px;margin:0 auto;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.form input{flex:1;background:none;border:0;padding:12px 14px;font-family:'Josefin Sans',sans-serif;font-size:.82rem;outline:none;color:var(--white)}
+.form button{background:var(--gold);border:0;color:#161206;padding:0 18px;font-family:'Josefin Sans',sans-serif;font-size:.52rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.msg{font-size:.62rem;color:var(--dim);margin-top:10px}
+footer{padding:36px 0 20px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:22px;padding-bottom:22px}
+footer p{font-size:.72rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;font-weight:400}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.72rem;color:#a9aeb2}
+footer a:hover{color:var(--gold)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:#61676c}
+.sheet{position:fixed;inset:0;background:var(--black);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Cinzel',serif;font-size:1.5rem;padding:13px 0;border-bottom:1px solid var(--line);letter-spacing:.1em}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;color:var(--white);font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--gold);color:#161206;padding:12px 20px;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.95s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1020px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .auth-sec .in,.trade{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.1rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">HORIZON</a>
+    <nav class="links"><a href="#stock">Watches</a><a href="#auth">Authentication</a><a href="#trade">Trade-in</a><a href="#reviews">Buyers</a></nav>
+    <div class="navr"><a href="#" class="hide">Journal</a><a href="#stock" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#stock">Watches</a><a href="#auth">Authentication</a><a href="#trade">Trade-in</a><a href="#reviews">Buyers</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Every piece authenticated · 12-month warranty</div>
+      <h1 class="rev-in" style="margin-top:16px">Pre-owned,<br>properly<br><em>checked.</em></h1>
+      <p class="rev-in">A small, curated stock of pre-owned watches. Each one is opened, checked, photographed and timed in our workshop before it is listed.</p>
+      <div class="cta rev-in"><a href="#stock" class="btn">Browse the stock →</a><a href="#auth" class="btn o">How we verify</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="auth">Verified</div>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80" alt="Luxury wristwatch" width="800" height="880"></div>
+      <div class="info"><span>Ref. 16710 · 2003</span><span><b>+2 sec/day</b></span></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(22px,3.5vw,34px)">
+    <div class="strip rev-in">
+      <div><b>Authenticated</b><small>Case, dial, movement</small></div>
+      <div><b>Serviced</b><small>Or timed, if not due</small></div>
+      <div><b>12 months</b><small>Mechanical warranty</small></div>
+      <div><b>14 days</b><small>Return, no questions</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="stock">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">Available now</div><h2 style="margin-top:8px">Four watches</h2></div><p>We list only what is in the safe. No drop-shipping, no "sold out" placeholders.</p></div>
+    <div class="filters rev-in" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="dive">Dive</button>
+      <button data-f="dress">Dress</button>
+      <button data-f="chrono">Chronograph</button>
+    </div>
+    <div class="grid" id="stockGrid">
+      <article class="w rev-in" data-cat="dive"><div class="ph"><span class="yr">2003</span><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=500&q=80" alt="Dive watch" loading="lazy"></div><div class="b"><h3>Submariner</h3><div class="ref">Ref. 16610 · steel</div><div class="facts"><span><i>Case</i>40 mm</span><span><i>Movement</i>Automatic</span><span><i>Accuracy</i>+3 s/day</span></div><div class="foot"><span class="pr">€8,900</span><button class="add" data-n="Submariner 16610">Enquire</button></div></div></article>
+      <article class="w rev-in" data-cat="dress"><div class="ph"><span class="yr">1998</span><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=500&q=80" alt="Dress watch" loading="lazy"></div><div class="b"><h3>Calatrava</h3><div class="ref">Ref. 3919 · yellow gold</div><div class="facts"><span><i>Case</i>33 mm</span><span><i>Movement</i>Manual</span><span><i>Accuracy</i>+5 s/day</span></div><div class="foot"><span class="pr">€11,400</span><button class="add" data-n="Calatrava 3919">Enquire</button></div></div></article>
+      <article class="w rev-in" data-cat="chrono"><div class="ph"><span class="yr">2019</span><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=500&q=80" alt="Chronograph watch" loading="lazy"></div><div class="b"><h3>Speedmaster</h3><div class="ref">Ref. 310.30 · steel</div><div class="facts"><span><i>Case</i>42 mm</span><span><i>Movement</i>Manual</span><span><i>Accuracy</i>+2 s/day</span></div><div class="foot"><span class="pr">€5,200</span><button class="add" data-n="Speedmaster 310.30">Enquire</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="auth-sec" id="auth">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag">Authentication</div>
+      <h2 style="margin-top:8px">Four checks,<br>every time.</h2>
+      <p>Authenticity is not a certificate that arrives in an envelope. It is a movement that matches the case, and a dial that matches the era.</p>
+      <div class="checks">
+        <div><b>01</b><span>Case and lug serials checked against the movement and the reference.</span></div>
+        <div><b>02</b><span>Dial, hands and bezel compared for period-correct details.</span></div>
+        <div><b>03</b><span>Movement inspected on a timegrapher for rate and amplitude.</span></div>
+        <div><b>04</b><span>Hands, gaskets and crown checked before pressure testing.</span></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=80" alt="Watch movement close up" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="trade">
+  <div class="wrap trade">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80" alt="Watch on wrist" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Trade-in</div>
+      <h2 style="margin-top:8px">Part exchange,<br>without the drama.</h2>
+      <p>Slide to your watch's current market value and see the credit we would offer against a purchase. Subject to inspection.</p>
+      <div class="calc">
+        <div class="row"><span>Your watch value</span><span id="cLabel">€4,000</span></div>
+        <input type="range" id="cRange" min="1000" max="15000" step="250" value="4000" aria-label="Trade-in value">
+        <div class="out"><div><b id="cCredit">€3,400</b><small>Credit against any watch</small></div><div style="text-align:right"><small>Or cash offer</small><b id="cCash" style="font-size:1rem">€3,100</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><p>“They photographed the caseback wear honestly and priced it accordingly. No surprises on arrival.”</p><b>— Willem, Utrecht</b></div>
+      <div class="rev rev-in"><p>“The watch came with the timegrapher printout. I have not seen that from a dealer before.”</p><b>— Priya, London</b></div>
+      <div class="rev rev-in"><p>“Traded a 1990s dress watch against a chronograph. The credit was better than the two offers I had elsewhere.”</p><b>— Luc, Brussels</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">New arrivals</div>
+    <h2 style="margin-top:12px">Two or three<br>watches a month.</h2>
+    <p>An email when new stock is listed, with the full condition report and photographs. No marketing in between.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Notify me</button></form>
+    <div class="msg" id="msg">Only when something arrives.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.9rem">HORIZON</div><p>Curated pre-owned watches from Utrecht. Authenticated and timed in-house.</p></div>
+      <div><h4>Watches</h4><ul><li><a href="#stock">Dive</a></li><li><a href="#stock">Dress</a></li><li><a href="#stock">Chronograph</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#auth">Authentication</a></li><li><a href="#trade">Trade-in</a></li><li><a href="#">Condition guide</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li><a href="#">Showroom</a></li><li><a href="#">Servicing</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Horizon Watches</span><span>Utrecht · Checked by hand</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Enquiry noted</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 22);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' — we will email the report'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 2000);
+  }));
+  document.querySelectorAll('#filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const f = b.dataset.f;
+    document.querySelectorAll('#stockGrid .w').forEach(c => {
+      c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+    });
+  }));
+  const cr = document.getElementById('cRange');
+  function trade(){
+    const v = Number(cr.value);
+    document.getElementById('cLabel').textContent = '€' + v.toLocaleString('en-US');
+    document.getElementById('cCredit').textContent = '€' + Math.round(v * 0.85).toLocaleString('en-US');
+    document.getElementById('cCash').textContent = '€' + Math.round(v * 0.775).toLocaleString('en-US');
+  }
+  cr.addEventListener('input', trade); trade();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'You will hear when the next watch is listed.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

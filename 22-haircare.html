@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUSTRE — Hair Care by Hair Type</title>
+<meta name="description" content="LUSTRE makes shampoo, conditioner and treatments matched to your hair type. Sulphate-free, refillable, with a strand test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf7f2;--linen:#f4ece1;--copper:#c07a4e;--copper-d:#9a5a33;--ink:#3d2a22;--ink2:#6b5347;--dim:#9a8477;--line:#e8dccd;--sage:#8b9c7d}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Raleway',sans-serif;font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Lora',serif;font-weight:400;line-height:1.1;letter-spacing:-.015em}
+h1 em,h2 em{font-style:italic;color:var(--copper-d)}
+.wrap{max-width:1250px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--copper-d)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(251,247,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Lora',serif;font-size:1.3rem;letter-spacing:.28em}
+.links{display:flex;gap:28px}
+.links a{font-size:.7rem;letter-spacing:.06em;color:#5c4436;position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--copper);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:14px;align-items:center;font-size:.7rem}
+.navr .bag{border:1px solid var(--ink);padding:9px 17px;border-radius:99px;transition:.25s}
+.navr .bag:hover{background:var(--ink);color:var(--cream)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(104px,12vw,144px) 0 clamp(30px,5vw,50px);position:relative;overflow:hidden}
+.curve{position:absolute;width:150%;height:150%;top:-30%;left:-25%;pointer-events:none;opacity:.5}
+.hero .in{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,5vw,58px);align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.6rem)}
+.hero p{max-width:38ch;color:var(--ink2);margin:22px 0 28px;font-size:.96rem}
+.cta{display:flex;gap:11px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--cream);padding:16px 28px;border-radius:99px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;transition:.3s;border:1px solid var(--ink);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--copper-d);border-color:var(--copper-d)}
+.btn.o{background:none;color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--cream)}
+.vis{position:relative}
+.vis .img{aspect-ratio:4/4.6;overflow:hidden;border-radius:300px 300px 12px 12px;background:var(--linen)}
+.vis .img img{width:100%;height:100%;object-fit:cover;transition:1.3s}
+.vis:hover .img img{transform:scale(1.05)}
+.vis .badge{position:absolute;right:-14px;bottom:34px;background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:12px 18px;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 18px 36px -30px rgba(61,42,34,.5)}
+.vis .badge b{color:var(--copper-d);display:block;font-family:'Lora',serif;font-size:1.05rem;letter-spacing:0;text-transform:none}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--linen)}
+.strip div{padding:18px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-family:'Lora',serif;font-size:1.05rem}
+.strip small{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+/* sections */
+section{padding:clamp(54px,8vw,96px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:34px}
+.head h2{font-size:clamp(1.9rem,4.4vw,3.1rem)}
+.head p{max-width:32ch;color:var(--dim);font-size:.86rem}
+/* product */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,26px)}
+.pr{background:var(--cream);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.pr:hover{transform:translateY(-5px);box-shadow:0 28px 44px -40px rgba(61,42,34,.5)}
+.pr .ph{aspect-ratio:1/1;overflow:hidden;background:var(--linen);position:relative}
+.pr .ph img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.pr:hover .ph img{transform:scale(1.05)}
+.pr .type{position:absolute;top:10px;left:10px;background:var(--cream);border-radius:99px;padding:4px 10px;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper-d)}
+.pr .b{padding:18px;flex:1;display:flex;flex-direction:column}
+.pr h3{font-size:1.25rem}
+.pr .for{font-size:.68rem;color:var(--dim);margin:4px 0 12px}
+.pr p{font-size:.82rem;color:var(--ink2);margin-bottom:16px}
+.pr .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.pr .price{font-size:.9rem}
+.pr .add{background:none;border:0;font-family:'Raleway',sans-serif;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--copper-d);cursor:pointer;border-bottom:1px solid #ddc0a8;padding-bottom:2px}
+.pr .add:hover{color:var(--ink)}
+/* type finder */
+.finder{background:var(--linen);border-block:1px solid var(--line)}
+.finder .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center}
+.finder h2{font-size:clamp(1.9rem,4.2vw,3rem);margin-bottom:14px}
+.finder p{color:var(--ink2);font-size:.9rem;max-width:38ch}
+.choices{display:grid;gap:8px;margin-top:20px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:6px;background:var(--cream);padding:12px 15px;cursor:pointer;transition:.22s;font-family:'Raleway',sans-serif;color:inherit;text-align:left;width:100%}
+.ch:hover{border-color:var(--copper)}
+.ch.on{border-color:var(--copper-d);background:#f9efe4}
+.ch .t b{display:block;font-size:.84rem;font-weight:600}
+.ch .t small{font-size:.66rem;color:var(--dim)}
+.ch .dot{width:8px;height:8px;border-radius:50%;border:1px solid var(--copper);flex:0 0 auto}
+.ch.on .dot{background:var(--copper-d);border-color:var(--copper-d)}
+.result{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.result .rec{font-family:'Lora',serif;font-size:1.1rem}
+.result small{display:block;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.finder .pic{border-radius:8px;overflow:hidden;aspect-ratio:1/1}
+.finder .pic img{width:100%;height:100%;object-fit:cover}
+/* ingredients */
+.ings{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ing{border-left:2px solid var(--copper);padding:4px 0 4px 18px}
+.ing .nm{font-family:'Lora',serif;font-size:1.12rem}
+.ing .pc{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper-d);margin:3px 0 6px}
+.ing p{font-size:.8rem;color:var(--ink2)}
+/* results */
+.res{background:var(--ink);color:var(--cream);border-radius:0}
+.res .in{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.res b{font-family:'Lora',serif;font-size:clamp(2rem,4vw,2.8rem);color:#e4b894;display:block;line-height:1}
+.res small{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#b8a396;display:block;margin-top:10px}
+.res h2{color:var(--cream);font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:8px;grid-column:1/-1}
+.res p{color:#c9b5a7;font-size:.86rem;grid-column:1/-1;max-width:44ch;margin:0 auto 16px}
+/* testimonials */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:1px solid var(--copper);padding-top:16px}
+.rev .st{color:var(--copper);letter-spacing:2px;font-size:.8rem}
+.rev p{font-family:'Lora',serif;font-style:italic;font-size:.92rem;color:var(--ink);margin:8px 0 10px}
+.rev b{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:400}
+/* cta */
+.final{text-align:center;background:var(--linen);border-block:1px solid var(--line)}
+.final h2{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch;margin:0 auto 14px}
+.final p{color:var(--ink2);max-width:44ch;margin:0 auto 24px;font-size:.9rem}
+.form{display:flex;max-width:430px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.form input{flex:1;background:none;border:0;padding:13px 2px;font-family:'Raleway',sans-serif;font-size:.86rem;outline:none}
+.form button{background:none;border:0;font-family:'Raleway',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:13px 2px;color:var(--copper-d)}
+.msg{font-size:.68rem;color:var(--dim);margin-top:10px}
+footer{padding:38px 0 22px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+footer p{font-size:.76rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.54rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper-d);margin-bottom:10px;font-weight:500}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.78rem;color:var(--ink2)}
+footer a:hover{color:var(--copper-d)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-size:.6rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--cream);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Lora',serif;font-size:1.9rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:22px;right:24px;background:none;border:0;font-size:1.5rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:var(--cream);border-radius:99px;padding:12px 20px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(20px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:420px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .finder .in{grid-template-columns:1fr}
+  .ings{grid-template-columns:1fr}
+  .res .in{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.7rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">LUSTRE</a>
+    <nav class="links"><a href="#shop">Shop</a><a href="#finder">Hair type</a><a href="#ingredients">Ingredients</a><a href="#results">Results</a></nav>
+    <div class="navr"><a href="#" class="hide">Refills</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Shop</a><a href="#finder">Hair type</a><a href="#ingredients">Ingredients</a><a href="#results">Results</a>
+</nav>
+
+<section class="hero">
+  <svg class="curve" viewBox="0 0 1200 800" aria-hidden="true" preserveAspectRatio="none">
+    <path d="M-100 620 C 200 380, 380 760, 640 520 S 980 200, 1300 420" fill="none" stroke="#e3cbb4" stroke-width="1.4"/>
+    <path d="M-100 680 C 240 440, 420 800, 680 560 S 1000 260, 1300 470" fill="none" stroke="#e8d9c7" stroke-width="1"/>
+    <path d="M-100 560 C 180 320, 400 700, 620 470 S 960 160, 1300 360" fill="none" stroke="#eedfd0" stroke-width="1"/>
+  </svg>
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Sulphate free · Refillable</div>
+      <h1 class="rev-in" style="margin-top:16px">Hair care that<br>knows your<br><em>hair type.</em></h1>
+      <p class="rev-in">Four shampoos, four conditioners, one treatment. Matched by porosity and density rather than a label that says "for all hair types" and means nothing.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Find your formula →</a><a href="#finder" class="btn o">Take the 30-second test</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="img"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="Hair with natural texture and shine" width="900" height="1035"></div>
+      <div class="badge"><b>0% sulphates</b>Colour safe, always</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="strip rev-in">
+      <div><b>pH 4.5</b><small>Cuticle friendly</small></div>
+      <div><b>4 formulas</b><small>By porosity</small></div>
+      <div><b>Refill pouches</b><small>83% less plastic</small></div>
+      <div><b>Colour safe</b><small>No stripping</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">The range</div><h2 style="margin-top:10px">Nine products.<br>No ten-step ritual.</h2></div><p>Wash, condition, treat once a week. That is the whole system.</p></div>
+    <div class="grid">
+      <article class="pr rev-in"><div class="ph"><span class="type">Fine hair</span><img src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=600&q=80" alt="Volume shampoo" loading="lazy"></div><div class="b"><h3>Weightless Wash</h3><div class="for">Shampoo · fine &amp; oily · 300 ml</div><p>Cleans without flattening. No silicone, so roots stay up for a second day.</p><div class="foot"><span class="price">€24</span><button class="add" data-n="Weightless Wash">Add</button></div></div></article>
+      <article class="pr rev-in"><div class="ph"><span class="type">Curly</span><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80" alt="Curl conditioner" loading="lazy"></div><div class="b"><h3>Curl Conditioner</h3><div class="for">Conditioner · curly &amp; coily · 300 ml</div><p>Slip without weight. Detangles in the shower so you stop brushing dry curls.</p><div class="foot"><span class="price">€26</span><button class="add" data-n="Curl Conditioner">Add</button></div></div></article>
+      <article class="pr rev-in"><div class="ph"><span class="type">Dry ends</span><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80" alt="Repair mask" loading="lazy"></div><div class="b"><h3>Weekly Mask</h3><div class="for">Treatment · all types · 200 ml</div><p>Bond-building once a week. Ten minutes, then rinse — no heat cap required.</p><div class="foot"><span class="price">€32</span><button class="add" data-n="Weekly Mask">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="finder" id="finder">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag">Hair type finder</div>
+      <h2 style="margin-top:10px">What does your<br>hair do by 4pm?</h2>
+      <p>That tells us more about porosity than any quiz. Pick the closest and we will match a wash and conditioner.</p>
+      <div class="choices" id="choices">
+        <button class="ch on" data-r="Weightless Wash + Light Conditioner" data-p="44"><span class="t"><b>Goes flat</b><small>Fine, gets greasy at the roots</small></span><span class="dot"></span></button>
+        <button class="ch" data-r="Curl Conditioner + Gentle Wash" data-p="50"><span class="t"><b>Frizzes out</b><small>Curly or wavy, drinks conditioner</small></span><span class="dot"></span></button>
+        <button class="ch" data-r="Repair Wash + Weekly Mask" data-p="56"><span class="t"><b>Feels straw-like</b><small>Bleached, heat-styled or long</small></span><span class="dot"></span></button>
+        <button class="ch" data-r="Gentle Wash + Rich Conditioner" data-p="48"><span class="t"><b>Tangles easily</b><small>Coily, dense, or very dry</small></span><span class="dot"></span></button>
+      </div>
+      <div class="result"><div><small>Your match</small><span class="rec" id="rec">Weightless Wash + Light Conditioner</span></div><button class="btn" id="addMatch">Add pair — €44</button></div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80" alt="Bottles in a bathroom" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="ingredients">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">What is in it</div><h2 style="margin-top:10px">Six actives.<br>Nothing decorative.</h2></div></div>
+    <div class="ings">
+      <div class="ing rev-in"><div class="nm">Coco-glucoside</div><div class="pc">Mild surfactant</div><p>Cleans gently enough to use daily without stripping colour.</p></div>
+      <div class="ing rev-in"><div class="nm">Behentrimonium</div><div class="pc">Conditioning agent</div><p>Cationic, so it clings to damaged areas rather than coating everything.</p></div>
+      <div class="ing rev-in"><div class="nm">Hydrolysed wheat</div><div class="pc">Protein · low molecular</div><p>Fills gaps in the cuticle — use weekly, not daily, or hair stiffens.</p></div>
+      <div class="ing rev-in"><div class="nm">Panthenol</div><div class="pc">Humectant</div><p>Holds water in the shaft so ends stop looking chalky.</p></div>
+      <div class="ing rev-in"><div class="nm">Squalane</div><div class="pc">Light oil</div><p>Adds shine to fine hair without the weight of argan or coconut.</p></div>
+      <div class="ing rev-in"><div class="nm">Lactic acid</div><div class="pc">pH adjuster · 4.5</div><p>Closes the cuticle after washing, which is most of what "shine" is.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="res" id="results">
+  <div class="wrap">
+    <div class="in rev-in">
+      <h2>Twelve-week strand test</h2>
+      <p>240 people, four hair types, no other product changes. Measured by a lab in Lyon, not by us.</p>
+      <div><b>87%</b><small>Less breakage</small></div>
+      <div><b>2.4×</b><small>Shine, measured</small></div>
+      <div><b>91%</b><small>Would repurchase</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">Reviews</div><h2 style="margin-top:10px">Two years in.</h2></div></div>
+    <div class="revs">
+      <div class="rev rev-in"><span class="st">★★★★★</span><p>“First sulphate-free shampoo that actually lathers. My colour has not faded since March.”</p><b>— Ines, Porto</b></div>
+      <div class="rev rev-in"><span class="st">★★★★★</span><p>“The weekly mask fixed the bleached ends I was about to cut off. Six weeks, no trim needed.”</p><b>— Hana, Rotterdam</b></div>
+      <div class="rev rev-in"><span class="st">★★★★☆</span><p>“Refill pouches are awkward to pour. Everything else is excellent, so I put up with it.”</p><b>— Owen, Cardiff</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">One email a month</div>
+    <h2 style="margin-top:12px">Refill reminder,<br>not a sales pitch.</h2>
+    <p>A note when your wash is likely running out, plus whatever we reformulated and why.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Join</button></form>
+    <div class="msg" id="msg">No discount codes. We would rather keep the price honest.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:1.05rem">LUSTRE</div><p>Hair care by porosity, made in Portugal in refillable bottles.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Shampoo</a></li><li><a href="#shop">Conditioner</a></li><li><a href="#shop">Treatments</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#finder">Hair type</a></li><li><a href="#ingredients">Ingredients</a></li><li><a href="#results">Lab results</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Refills</a></li><li><a href="#">Shipping</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Lustre Haircare Lda</span><span>Porto · By hair type</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 22);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag');
+  let n = 0, t;
+  function flash(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1800); }
+  document.querySelectorAll('.pr .add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')'; flash(b.dataset.n + ' added');
+  }));
+
+  // finder
+  let match = {r: 'Weightless Wash + Light Conditioner', p: 44};
+  document.querySelectorAll('.ch').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.ch').forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+    match = {r: c.dataset.r, p: c.dataset.p};
+    document.getElementById('rec').textContent = match.r;
+    document.getElementById('addMatch').textContent = 'Add pair — €' + match.p;
+  }));
+  document.getElementById('addMatch').addEventListener('click', () => {
+    n += 2; bag.textContent = 'Bag (' + n + ')';
+    flash('Pair added — ' + match.r);
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Noted. We will remind you before you run out.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

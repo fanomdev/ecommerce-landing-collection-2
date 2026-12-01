@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATELIER NINE — Objects for Rooms</title>
+<meta name="description" content="Atelier Nine edits interior objects: ceramics, textiles, lighting and art prints from independent European makers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#f4f1ea;--white:#fdfcf9;--ink:#1d1c19;--cobalt:#1f3a93;--rust:#a8452a;--sage:#8d9b84;--dim:#7e7b71;--line:#ddd8cd}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:'Karla',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;line-height:1.06;letter-spacing:-.015em}
+h1 em,h2 em{font-style:italic;color:var(--cobalt)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3.4vw,40px)}
+.tag{font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rust);font-weight:600}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(253,252,249,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:'Playfair Display',serif;font-size:1.1rem;letter-spacing:.16em}
+.links{display:flex;gap:26px}
+.links a{font-size:.7rem;color:#4a4842;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--cobalt);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:14px;align-items:center;font-size:.68rem}
+.navr .bag{border:1px solid var(--ink);padding:9px 16px;transition:.25s}
+.navr .bag:hover{background:var(--ink);color:var(--white)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* magazine hero */
+.hero{padding:clamp(92px,10vw,124px) 0 0}
+.masthead{border-block:2px solid var(--ink);padding:14px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.masthead .issue{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.masthead h1{font-size:clamp(2.4rem,8vw,6.4rem);letter-spacing:-.03em;line-height:.9}
+.masthead h1 em{color:var(--ink)}
+.hero .edition{display:flex;gap:16px;align-items:center;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+/* asymmetric hero grid */
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(14px,2vw,24px);margin-top:22px}
+.lead{position:relative;overflow:hidden;aspect-ratio:16/11}
+.lead img{width:100%;height:100%;object-fit:cover}
+.lead .cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(29,28,25,.85));color:var(--white);padding:22px}
+.lead .cap small{font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:#cfc9bd}
+.lead .cap h2{font-size:clamp(1.4rem,2.6vw,2rem);margin-top:5px}
+.lead .cap p{font-size:.78rem;color:#ded9cf;margin-top:5px;max-width:44ch}
+.hero-side{display:grid;gap:clamp(12px,2vw,20px);align-content:start}
+.hero-side .intro{border-top:2px solid var(--ink);padding-top:14px}
+.hero-side .intro p{font-family:'Playfair Display',serif;font-size:clamp(1.05rem,1.9vw,1.32rem);line-height:1.4}
+.hero-side .intro .cta{margin-top:16px;display:flex;gap:9px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--white);padding:13px 22px;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:.3s;border:1px solid var(--ink)}
+.btn:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.o{background:none;color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--white)}
+.hero-side .small{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-side .small a{position:relative;overflow:hidden;aspect-ratio:1/1;display:block}
+.hero-side .small img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.hero-side .small a:hover img{transform:scale(1.06)}
+/* sections */
+section{padding:clamp(50px,7vw,88px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:26px}
+.head h2{font-size:clamp(1.7rem,3.8vw,2.6rem)}
+.head p{max-width:30ch;font-size:.8rem;color:var(--dim)}
+/* editorial masonry */
+.masonry{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.8vw,18px)}
+.mitem{position:relative;overflow:hidden;background:var(--white)}
+.mitem img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.mitem:hover img{transform:scale(1.05)}
+.mitem.tall{grid-row:span 2}
+.mitem .info{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(29,28,25,.82));color:var(--white);padding:14px;opacity:0;transform:translateY(8px);transition:.35s}
+.mitem:hover .info{opacity:1;transform:none}
+.mitem .info b{display:block;font-family:'Playfair Display',serif;font-size:1rem}
+.mitem .info small{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:#d6d0c5}
+.mitem .price{position:absolute;top:10px;right:10px;background:var(--white);padding:3px 8px;font-size:.55rem;font-weight:600}
+/* collections row */
+.collections{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.col{background:var(--white);border:1px solid var(--line);padding:22px;transition:.3s;display:flex;flex-direction:column}
+.col:hover{border-color:var(--cobalt);transform:translateY(-4px)}
+.col .num{font-size:.54rem;letter-spacing:.2em;color:var(--rust)}
+.col h3{font-size:1.3rem;margin:8px 0 8px}
+.col p{font-size:.8rem;color:var(--dim);margin-bottom:16px}
+.col .pics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.col .pics img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.col .go{margin-top:auto;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--cobalt)}
+/* maker feature */
+.maker{background:var(--cobalt);color:#eceffa}
+.maker .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,60px);align-items:center}
+.maker h2{color:#f4f6ff;font-size:clamp(1.8rem,4vw,2.9rem)}
+.maker p{color:#c2cae8;font-size:.9rem;margin-top:14px;max-width:42ch}
+.maker .quote{font-family:'Playfair Display',serif;font-size:1.15rem;line-height:1.5;border-left:1px solid rgba(236,239,250,.4);padding-left:18px;margin-top:22px;color:#e6eaf8}
+.maker .quote small{display:block;margin-top:10px;font-family:'Karla',sans-serif;font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:#a9b4dc}
+.maker .pic{aspect-ratio:4/3;overflow:hidden}
+.maker .pic img{width:100%;height:100%;object-fit:cover}
+/* journal */
+.journal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.j{border-top:1px solid var(--line);padding-top:14px}
+.j small{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+.j h3{font-size:1.1rem;margin:7px 0 6px;line-height:1.25}
+.j p{font-size:.78rem;color:var(--dim)}
+.j .read{display:inline-block;margin-top:10px;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cobalt);border-bottom:1px solid #c3cbe3;padding-bottom:2px}
+/* cta */
+.final{background:var(--white);border-block:1px solid var(--line);text-align:center}
+.final h2{font-size:clamp(1.9rem,4.8vw,3.2rem);max-width:20ch;margin:0 auto 14px}
+.final p{color:var(--dim);max-width:44ch;margin:0 auto 22px;font-size:.86rem}
+.form{display:flex;max-width:420px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.form input{flex:1;background:none;border:0;padding:12px 2px;font-family:'Karla',sans-serif;font-size:.84rem;outline:none}
+.form button{background:none;border:0;font-family:'Karla',sans-serif;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:12px 2px;color:var(--cobalt)}
+.msg{font-size:.66rem;color:var(--dim);margin-top:10px}
+footer{padding:36px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.76rem;color:#4a4842}
+footer a:hover{color:var(--cobalt)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.58rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--white);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:96px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Playfair Display',serif;font-size:1.7rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:var(--white);padding:12px 20px;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev{opacity:0;transform:translateY(18px);transition:.85s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:1040px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero-grid{grid-template-columns:1fr}
+  .masonry{grid-template-columns:1fr 1fr}
+  .mitem.tall{grid-row:auto}
+  .collections{grid-template-columns:1fr}
+  .maker .in{grid-template-columns:1fr}
+  .journal{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .masonry{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr}
+  .hero-side .small{grid-template-columns:1fr 1fr}
+  .masthead h1{font-size:2.6rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">ATELIER NINE</a>
+    <nav class="links"><a href="#edit">The edit</a><a href="#collections">Collections</a><a href="#makers">Makers</a><a href="#journal">Journal</a></nav>
+    <div class="navr"><a href="#" class="hide">Visit</a><a href="#edit" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#edit">The edit</a><a href="#collections">Collections</a><a href="#makers">Makers</a><a href="#journal">Journal</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="masthead rev">
+      <div class="edition">Issue 14 · Winter</div>
+      <h1>Objects for<br><em>rooms that get lived in.</em></h1>
+      <div class="issue">Independent makers · 22 countries</div>
+    </div>
+    <div class="hero-grid">
+      <div class="lead rev">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1100&q=80" alt="Living room with ceramics and textiles" width="1100" height="756">
+        <div class="cap"><small>The lead story</small><h2>The shelf as a self-portrait</h2><p>Nine objects, three materials, and why the empty space matters more than the things.</p></div>
+      </div>
+      <div class="hero-side rev">
+        <div class="intro">
+          <p>We edit interiors the way a magazine edits a page: fewer objects, better placed, each one earning its shelf.</p>
+          <div class="cta"><a href="#edit" class="btn">Shop the edit →</a><a href="#makers" class="btn o">Meet the makers</a></div>
+        </div>
+        <div class="small">
+          <a href="#edit"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=500&q=80" alt="Ceramic vase" loading="lazy"></a>
+          <a href="#edit"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=500&q=80" alt="Table lamp" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="edit">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">The edit</div><h2 style="margin-top:8px">This month's objects</h2></div><p>Hover for details. Everything ships within three days, packed in paper.</p></div>
+    <div class="masonry">
+      <div class="mitem tall rev"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80" alt="Stoneware vessel" loading="lazy"><span class="price">€145</span><div class="info"><b>Ash Stoneware Vessel</b><small>Portugal · hand-thrown</small></div></div>
+      <div class="mitem rev"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80" alt="Brass table lamp" loading="lazy"><span class="price">€290</span><div class="info"><b>Dune Table Lamp</b><small>Denmark · brass</small></div></div>
+      <div class="mitem rev"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80" alt="Linen throw" loading="lazy"><span class="price">€180</span><div class="info"><b>Washed Linen Throw</b><small>Lithuania · 100% flax</small></div></div>
+      <div class="mitem rev"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=80" alt="Oak stool" loading="lazy"><span class="price">€340</span><div class="info"><b>Kasa Oak Stool</b><small>Japan · solid oak</small></div></div>
+      <div class="mitem rev"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Woven wall hanging" loading="lazy"><span class="price">€220</span><div class="info"><b>Field Wall Weave</b><small>Spain · wool</small></div></div>
+      <div class="mitem tall rev"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80" alt="Ceramic table setting" loading="lazy"><span class="price">€96</span><div class="info"><b>Everyday Service for Four</b><small>France · glazed stoneware</small></div></div>
+      <div class="mitem rev"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80" alt="Sculptural candle holder" loading="lazy"><span class="price">€68</span><div class="info"><b>Halo Candle Holder</b><small>Italy · cast bronze</small></div></div>
+      <div class="mitem rev"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80" alt="Wool cushion" loading="lazy"><span class="price">€74</span><div class="info"><b>Terra Wool Cushion</b><small>Scotland · lambswool</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="collections" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">Collections</div><h2 style="margin-top:8px">Three ways in</h2></div><p>Start with a material rather than a room.</p></div>
+    <div class="collections">
+      <div class="col rev"><div class="num">01</div><h3>The Clay Room</h3><p>Stoneware, porcelain and terracotta from six European studios — all food-safe, all hand-finished.</p><div class="pics"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=300&q=80" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=300&q=80" alt="" loading="lazy"></div><span class="go">Enter collection →</span></div>
+      <div class="col rev"><div class="num">02</div><h3>The Linen Room</h3><p>Washed flax, wool and cotton for beds and sofas. Softens with every wash, never pills.</p><div class="pics"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=300&q=80" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=300&q=80" alt="" loading="lazy"></div><span class="go">Enter collection →</span></div>
+      <div class="col rev"><div class="num">03</div><h3>The Brass Room</h3><p>Unlacquered brass lighting and hardware that patinas with your hands, not against them.</p><div class="pics"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=300&q=80" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=300&q=80" alt="" loading="lazy"></div><span class="go">Enter collection →</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="maker" id="makers">
+  <div class="wrap in">
+    <div class="rev">
+      <div class="tag" style="color:#a9b4dc">Maker of the month</div>
+      <h2 style="margin-top:10px">Marta, and<br>four hundred<br>vessels a year.</h2>
+      <p>Marta works alone in a converted garage outside Porto. Her stoneware is glazed in ash from her own wood stove — which is why no two pieces are the same colour, and why we cannot promise an exact match.</p>
+      <div class="quote">“I make about eight pieces a day. When I try to make twelve, you can see it in the rim.”<small>— Marta Ferreira, ceramicist</small></div>
+    </div>
+    <div class="pic rev"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" alt="Ceramicist's studio shelf" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">Journal</div><h2 style="margin-top:8px">Notes on rooms</h2></div></div>
+    <div class="journal">
+      <div class="j rev"><small>Essay · 6 min</small><h3>The case for one empty shelf</h3><p>Why the best interiors leave a third of the surface bare, and how to edit without regret.</p><span class="read">Read →</span></div>
+      <div class="j rev"><small>Guide · 4 min</small><h3>Hanging art at the right height</h3><p>Centre at 145 cm, and other rules worth breaking once you know why they exist.</p><span class="read">Read →</span></div>
+      <div class="j rev"><small>Visit · 5 min</small><h3>Three days in Porto with Marta</h3><p>A studio visit, a kiln firing, and lunch that lasted four hours.</p><span class="read">Read →</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev">
+    <div class="tag">The Thursday edit</div>
+    <h2 style="margin-top:10px">One object,<br>every Thursday.</h2>
+    <p>No sales, no bundles. A single piece we think is worth the shelf space, with the story behind it.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">Unsubscribe whenever. We will not take it personally.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem">ATELIER NINE</div><p>Interior objects from independent European makers, edited in Amsterdam.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#edit">The edit</a></li><li><a href="#collections">Collections</a></li><li><a href="#edit">New in</a></li></ul></div>
+      <div><h4>Read</h4><ul><li><a href="#journal">Journal</a></li><li><a href="#makers">Makers</a></li><li><a href="#">Care notes</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li><a href="#">Showroom</a></li><li><a href="#">Trade</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Atelier Nine</span><span>Amsterdam · Edited, not curated</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag');
+  let n = 0, t;
+  document.querySelectorAll('.mitem').forEach(m => m.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = m.querySelector('.info b').textContent + ' added';
+    toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'You are on the list. Thursday, then.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

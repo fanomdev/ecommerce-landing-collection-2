@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINETIC — Running Shoes Built for the Long Way Home</title>
+<meta name="description" content="KINETIC makes performance running shoes with a carbon plate and a 4mm drop. Free 60-day trial runs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--off:#f3f2ee;--ink:#111214;--orange:#ff4d00;--steel:#6f7078;--line:#d9d8d2;--white:#fff;--volt:#c6ff00}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--off);color:var(--ink);font-family:'Barlow',sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.cond{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;line-height:.88;letter-spacing:-.01em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.mini{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+header.solid{background:rgba(243,242,238,.93);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-block;width:9px;height:22px;background:var(--orange);transform:skewX(-18deg)}
+.links{display:flex;gap:32px}
+.links a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:width .3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;align-items:center;gap:14px}
+.cart{display:flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.cart i{width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.62rem}
+.buy-top{background:var(--ink);color:var(--off);padding:11px 20px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:.25s}
+.buy-top:hover{background:var(--orange)}
+.burger{display:none;width:30px;height:22px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{position:relative;padding-top:76px;overflow:hidden;background:linear-gradient(180deg,#f3f2ee 0%,#eceae3 62%,#e6e4dc 100%)}
+.hero .stripes{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 68px,rgba(17,18,20,.045) 68px 69px)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:center;min-height:min(88vh,820px);padding-block:clamp(30px,5vw,60px)}
+.hero-txt{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--off);padding:7px 14px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:26px}
+.badge b{color:var(--volt)}
+h1{font-size:clamp(4rem,11.4vw,9.4rem);letter-spacing:-.03em}
+h1 .o{color:var(--orange)}
+h1 .thin{font-family:'Barlow',sans-serif;font-weight:300;text-transform:none;letter-spacing:-.04em;font-size:.42em;display:block;line-height:1.05;margin-top:10px;max-width:16ch}
+.hero p{max-width:36ch;color:#4a4b50;margin:22px 0 28px;font-size:.98rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--orange);color:#fff;padding:17px 30px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border:2px solid var(--orange);transition:.25s;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink);transform:translateX(4px)}
+.btn.o{background:none;color:var(--ink);border-color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--off)}
+.hero-shoe{position:relative;z-index:1}
+.hero-shoe .disc{position:absolute;inset:8% 2% 8% 6%;background:radial-gradient(circle at 45% 45%,#fff 0%,#f6f5f0 45%,transparent 70%);border-radius:50%;filter:blur(2px)}
+.hero-shoe img{position:relative;width:100%;aspect-ratio:1/.92;object-fit:cover;border-radius:2px;transform:rotate(-4deg);box-shadow:34px 40px 60px -34px rgba(17,18,20,.45)}
+.spec-float{position:absolute;left:-8px;bottom:6%;background:var(--white);padding:16px 18px;box-shadow:0 18px 40px -22px rgba(0,0,0,.35);z-index:3;border-left:4px solid var(--orange)}
+.spec-float b{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;display:block;line-height:1}
+.spec-float span{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
+.side-note{position:absolute;right:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--steel)}
+/* logo strip */
+.strip{border-block:1px solid var(--line);background:var(--off)}
+.strip .in{display:flex;justify-content:space-between;gap:20px;padding:18px 0;flex-wrap:wrap;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);font-weight:600}
+/* section */
+section{padding:clamp(54px,7vw,96px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.head h2{font-size:clamp(2.2rem,5.4vw,4.2rem)}
+.head p{max-width:34ch;font-size:.86rem;color:var(--steel)}
+/* rail */
+.rail-outer{position:relative}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin}
+.rail::-webkit-scrollbar{height:4px}
+.rail::-webkit-scrollbar-thumb{background:var(--ink)}
+.shoe{flex:0 0 clamp(260px,29vw,340px);scroll-snap-align:start;background:var(--white);border:1px solid var(--line);transition:.3s;position:relative}
+.shoe:hover{border-color:var(--ink);transform:translateY(-6px)}
+
+.shoe .ph{aspect-ratio:1/.86;overflow:hidden;background:#f0efe9;position:relative}
+.shoe .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.shoe:hover .ph img{transform:scale(1.07)}
+.shoe .tagline{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--off);font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;padding:5px 9px;font-weight:600}
+.shoe .tagline.hot{background:var(--orange)}
+.shoe .body{padding:16px 16px 18px}
+.shoe h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;text-transform:uppercase;letter-spacing:.02em;font-weight:700}
+.shoe .meta{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin:3px 0 12px}
+.shoe .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.shoe .p{font-weight:600;font-size:.92rem}
+.shoe .p s{color:#a5a6ab;font-weight:400;font-size:.78rem;margin-right:6px}
+.shoe .dot{width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:1rem;line-height:1;border:0;cursor:pointer;transition:.25s}
+.shoe .dot:hover{background:var(--ink);transform:rotate(90deg)}
+.controls{display:flex;gap:8px;margin-top:14px}
+.controls button{width:44px;height:44px;border:1px solid var(--ink);background:none;cursor:pointer;transition:.2s;font-size:1rem}
+.controls button:hover{background:var(--ink);color:var(--off)}
+/* tech */
+.tech{background:var(--ink);color:var(--off)}
+.tech .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.tech h2{font-size:clamp(2.4rem,6vw,4.6rem);color:var(--off)}
+.tech h2 em{font-style:normal;color:var(--volt)}
+.tech p{color:#a9aab0;margin:20px 0 30px;max-width:42ch;font-size:.94rem}
+.tabs{display:flex;gap:0;border-bottom:1px solid #2c2d31;margin-bottom:22px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:#8c8d93;padding:12px 16px;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:.94rem;cursor:pointer;white-space:nowrap;transition:.2s}
+.tab.on{color:var(--off);border-color:var(--orange)}
+.panel{display:none}
+.panel.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.panel dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2c2d31;border:1px solid #2c2d31}
+.panel dl div{background:var(--ink);padding:14px 16px}
+.panel dt{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:#7b7c82}
+.panel dd{margin:6px 0 0;font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;color:var(--off)}
+.tech-img{position:relative}
+.tech-img img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:contrast(1.05)}
+.tech-img .chip{position:absolute;top:16px;left:16px;background:var(--volt);color:var(--ink);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:7px 11px}
+/* trial */
+.trial{background:var(--orange);color:#fff;padding:clamp(40px,6vw,72px) 0}
+.trial .in{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.trial h2{font-size:clamp(2rem,4.6vw,3.4rem);color:#fff}
+.trial p{color:rgba(255,255,255,.86);font-size:.92rem;max-width:44ch;margin-top:12px}
+.trial .steps{display:grid;gap:1px;background:rgba(255,255,255,.3)}
+.trial .steps div{background:var(--orange);padding:14px 16px;display:flex;gap:14px;align-items:center}
+.trial .steps b{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem}
+.trial .steps span{font-size:.78rem;letter-spacing:.02em}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--white);border:1px solid var(--line);padding:24px;transition:.3s}
+.rev:hover{transform:translateY(-4px);box-shadow:0 20px 40px -30px rgba(0,0,0,.4)}
+.stars{color:var(--orange);letter-spacing:2px;font-size:.9rem}
+.rev p{font-size:.86rem;margin:12px 0 18px;color:#33343a}
+.rev .who{display:flex;align-items:center;gap:10px}
+.rev .av{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--off);display:grid;place-items:center;font-size:.7rem;font-weight:600}
+.rev .who b{display:block;font-size:.76rem;font-weight:600}
+.rev .who small{font-size:.66rem;color:var(--steel)}
+/* footer */
+footer{background:var(--ink);color:var(--off);padding:clamp(44px,6vw,70px) 0 26px}
+footer .top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px;padding-bottom:38px;border-bottom:1px solid #2c2d31}
+footer .logo{color:var(--off);margin-bottom:12px}
+footer p{color:#9a9ba1;font-size:.8rem;max-width:28ch}
+footer h4{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px;font-size:.8rem;color:#b9bac0}
+footer a:hover{color:var(--off)}
+footer .base{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:20px;font-size:.66rem;color:#7b7c82;letter-spacing:.08em}
+/* mobile menu */
+.sheet{position:fixed;inset:0;background:var(--off);z-index:70;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);padding:90px 24px 24px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:24px;right:24px;border:0;background:none;font-size:1.7rem;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,150%);background:var(--ink);color:var(--off);padding:14px 22px;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;z-index:100;transition:.4s;border-left:4px solid var(--orange)}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(24px);transition:.75s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .buy-top{display:none}
+  .burger{display:block}
+  .hero-in{grid-template-columns:1fr;min-height:0;gap:30px}
+  .hero-shoe{order:-1;max-width:520px}
+  .tech .grid{grid-template-columns:1fr}
+  .tech-img{order:-1;max-height:420px;overflow:hidden}
+  .tech-img img{aspect-ratio:16/10}
+  .trial .in{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  h1{font-size:3.6rem}
+  .hero p{font-size:.9rem}
+  .shoe{flex-basis:78vw}
+  .panel dl{grid-template-columns:1fr}
+  footer .top{grid-template-columns:1fr}
+  .side-note{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="logo"><b></b>KINETIC</a>
+    <nav class="links"><a href="#shoes">Shoes</a><a href="#tech">Technology</a><a href="#trial">60-Day Trial</a><a href="#reviews">Reviews</a></nav>
+    <div class="navr">
+      <a href="#" class="buy-top">Shop now</a>
+      <a href="#shoes" class="cart"><i id="cartN">0</i>Bag</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shoes">Shoes</a><a href="#tech">Technology</a><a href="#trial">60-Day Trial</a><a href="#reviews">Reviews</a>
+</nav>
+
+<section class="hero">
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <div class="badge"><b>◆</b> New — the K4 Tempo</div>
+      <h1 class="cond">Run<br>further.<br><span class="o">Feel less.</span><span class="thin">A carbon-plated daily trainer that stays honest past 20 kilometres.</span></h1>
+      <p>Supercritical foam, a full-length carbon plate and a 4 mm drop. Built for the runner who goes out for eight and comes home at eighteen.</p>
+      <div class="btns">
+        <button class="btn" data-scroll="#shoes">Shop the range <span aria-hidden="true">→</span></button>
+        <a href="#tech" class="btn o">See the tech</a>
+      </div>
+      <div class="spec-float"><b>184 g</b><span>Weight / US 9</span></div>
+    </div>
+    <div class="hero-shoe">
+      <div class="disc" aria-hidden="true"></div>
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1100&q=80" alt="Orange performance running shoe" width="1100" height="1012">
+    </div>
+    <span class="side-note">Carbon plate · Supercritical foam</span>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap in"><span>Runner's World — Editor's Choice</span><span>4.8 / 5 from 2,140 runs</span><span>Free returns, always</span><span>Carbon-neutral delivery</span></div>
+</div>
+
+<section id="shoes">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="mini" style="color:var(--orange);margin-bottom:12px">The range</div><h2 class="cond">Pick your<br>distance.</h2></div>
+      <p>Four silhouettes, one geometry. Every pair ships with a 60-day trial — run in them, and if they are wrong, we take them back.</p>
+    </div>
+    <div class="rail-outer">
+      <div class="rail" id="rail">
+        <article class="shoe reveal">
+          <div class="ph"><span class="tagline hot">Best seller</span><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="K4 Tempo running shoe" loading="lazy"></div>
+          <div class="body"><h3>K4 Tempo</h3><div class="meta">Daily trainer · 4 mm drop</div><div class="row"><span class="p"><s>€180</s>€149</span><button class="dot" data-name="K4 Tempo" aria-label="Add K4 Tempo">+</button></div></div>
+        </article>
+        <article class="shoe reveal">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=80" alt="K4 Race carbon shoe" loading="lazy"></div>
+          <div class="body"><h3>K4 Race</h3><div class="meta">Race day · 8 mm stack</div><div class="row"><span class="p">€220</span><button class="dot" data-name="K4 Race" aria-label="Add K4 Race">+</button></div></div>
+        </article>
+        <article class="shoe reveal">
+          <div class="ph"><span class="tagline">New</span><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80" alt="K4 Trail shoe" loading="lazy"></div>
+          <div class="body"><h3>K4 Trail</h3><div class="meta">Off-road · 5 mm lugs</div><div class="row"><span class="p">€165</span><button class="dot" data-name="K4 Trail" aria-label="Add K4 Trail">+</button></div></div>
+        </article>
+        <article class="shoe reveal">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=80" alt="K4 Recovery shoe" loading="lazy"></div>
+          <div class="body"><h3>K4 Recovery</h3><div class="meta">Easy days · 0 mm drop</div><div class="row"><span class="p">€130</span><button class="dot" data-name="K4 Recovery" aria-label="Add K4 Recovery">+</button></div></div>
+        </article>
+        <article class="shoe reveal">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=80" alt="K4 Street lifestyle shoe" loading="lazy"></div>
+          <div class="body"><h3>K4 Street</h3><div class="meta">Lifestyle · suede upper</div><div class="row"><span class="p">€120</span><button class="dot" data-name="K4 Street" aria-label="Add K4 Street">+</button></div></div>
+        </article>
+      </div>
+      <div class="controls"><button id="prev" aria-label="Previous shoes">&larr;</button><button id="next" aria-label="Next shoes">&rarr;</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tech" id="tech">
+  <div class="wrap grid">
+    <div class="reveal">
+      <div class="mini" style="color:var(--volt);margin-bottom:14px">Under the hood</div>
+      <h2 class="cond">Engineered<br>to <em>disappear.</em></h2>
+      <p>A shoe should stop existing at kilometre three. Four systems get you there.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="foam" role="tab">Foam</button>
+        <button class="tab" data-tab="plate" role="tab">Plate</button>
+        <button class="tab" data-tab="upper" role="tab">Upper</button>
+        <button class="tab" data-tab="outsole" role="tab">Outsole</button>
+      </div>
+      <div class="panel on" id="foam"><dl>
+        <div><dt>Midsole</dt><dd>Supercritical PEBA</dd></div>
+        <div><dt>Energy return</dt><dd>82%</dd></div>
+        <div><dt>Stack height</dt><dd>38 / 34 mm</dd></div>
+        <div><dt>Durability</dt><dd>800 km</dd></div>
+      </dl></div>
+      <div class="panel" id="plate"><dl>
+        <div><dt>Material</dt><dd>Carbon fibre</dd></div>
+        <div><dt>Geometry</dt><dd>Full-length</dd></div>
+        <div><dt>Stiffness</dt><dd>Tuned, size-specific</dd></div>
+        <div><dt>Effect</dt><dd>Roll-through</dd></div>
+      </dl></div>
+      <div class="panel" id="upper"><dl>
+        <div><dt>Knit</dt><dd>Recycled mono</dd></div>
+        <div><dt>Weight</dt><dd>62 g</dd></div>
+        <div><dt>Lock</dt><dd>3-point midfoot</dd></div>
+        <div><dt>Breathability</dt><dd>Airflow rated 9/10</dd></div>
+      </dl></div>
+      <div class="panel" id="outsole"><dl>
+        <div><dt>Rubber</dt><dd>Abrasion compound</dd></div>
+        <div><dt>Coverage</dt><dd>Full-length</dd></div>
+        <div><dt>Grip</dt><dd>Wet asphalt tested</dd></div>
+        <div><dt>Warranty</dt><dd>1,000 km</dd></div>
+      </dl></div>
+    </div>
+    <div class="tech-img reveal">
+      <span class="chip">Cutaway / K4</span>
+      <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=900&q=80" alt="Close-up of running shoe midsole" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="trial" id="trial">
+  <div class="wrap in">
+    <div><div class="mini" style="color:rgba(255,255,255,.8);margin-bottom:12px">The 60-day trial</div><h2 class="cond">Run them.<br>Properly.</h2><p>Take two months, put real kilometres on them, and decide. Worn pairs come back free — we clean and resell them rather than bin them.</p></div>
+    <div class="steps">
+      <div><b>01</b><span>Order your usual size, no fitting quiz required.</span></div>
+      <div><b>02</b><span>Run outside for up to 60 days.</span></div>
+      <div><b>03</b><span>Keep them, or send them back for a full refund.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="head"><div><div class="mini" style="color:var(--orange);margin-bottom:12px">2,140 verified runs</div><h2 class="cond">Word from<br>the road.</h2></div><p>Reviews are collected after 50 km, so nobody is judging a shoe from the living room.</p></div>
+    <div class="revs">
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>“I ran a personal best in the K4 Race and then did my easy Sunday loop in the same shoe. That never happens.”</p><div class="who"><div class="av">JM</div><div><b>Jonas M.</b><small>Marathon, 2:58</small></div></div></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>“The 60-day trial is not marketing. I sent back a half size up and had the refund in three days.”</p><div class="who"><div class="av">AS</div><div><b>Aisha S.</b><small>Trail runner, Bristol</small></div></div></div>
+      <div class="rev reveal"><div class="stars">★★★★☆</div><p>“Light enough to race, stable enough that my knees forgave me. Wish the laces were 5 cm longer.”</p><div class="who"><div class="av">TR</div><div><b>Tom R.</b><small>Half marathon, 1:24</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div><div class="logo" style="font-size:1.4rem"><b></b>KINETIC</div><p>Performance running from Amsterdam. Built with athletes, sold without the middleman.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shoes">All shoes</a></li><li><a href="#shoes">Race</a></li><li><a href="#shoes">Trail</a></li><li><a href="#shoes">Lifestyle</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#trial">60-day trial</a></li><li><a href="#">Size guide</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div>
+      <div><h4>Club</h4><ul><li><a href="#">Run club</a></li><li><a href="#">Strava</a></li><li><a href="#">Instagram</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Kinetic Athletics B.V.</span><span>Amsterdam · Made to be run in</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const setHdr = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', setHdr, {passive:true}); setHdr();
+
+  // menu
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  function toggle(open){ sheet.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; }
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  // tabs
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById(t.dataset.tab).classList.add('on');
+  }));
+
+  // rail scroll
+  const rail = document.getElementById('rail');
+  const step = () => Math.min(rail.clientWidth * .8, 380);
+  document.getElementById('next').addEventListener('click', () => rail.scrollBy({left: step(), behavior:'smooth'}));
+  document.getElementById('prev').addEventListener('click', () => rail.scrollBy({left: -step(), behavior:'smooth'}));
+
+  // cart
+  const toast = document.getElementById('toast'), cartN = document.getElementById('cartN');
+  let n = 0, t;
+  document.querySelectorAll('.dot').forEach(b => b.addEventListener('click', () => {
+    n++; cartN.textContent = n;
+    toast.textContent = b.dataset.name + ' added to bag';
+    toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1900);
+  }));
+
+  document.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {
+    document.querySelector(b.dataset.scroll).scrollIntoView({behavior:'smooth'});
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(n2 => io.observe(n2));
+})();
+</script>
+</body>
+</html>

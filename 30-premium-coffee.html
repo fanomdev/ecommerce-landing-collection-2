@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROAST UNION — Coffee Roasted This Week</title>
+<meta name="description" content="Roast Union is a small-batch coffee roaster in Rotterdam. Single-origin beans roasted to order, shipped within 48 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f3e8db;--paper:#fbf5ec;--bean:#2b1a12;--bean2:#3d281c;--roast:#b06b2c;--roast-d:#8a4f1c;--sage:#7d8b6a;--dim:#907a68;--line:#e0d0bd}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--bean);font-family:'Source Sans 3',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.display{font-family:'Bebas Neue',sans-serif;font-weight:400;line-height:.92;letter-spacing:.02em}
+h1,h2,h3{font-family:'Bebas Neue',sans-serif;font-weight:400;line-height:.95;letter-spacing:.015em}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.tag{font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:var(--roast-d);font-weight:600}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(251,245,236,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.18em;display:flex;align-items:center;gap:8px}
+.brand .b{width:14px;height:18px;background:var(--bean);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(-18deg)}
+.links{display:flex;gap:28px}
+.links a{font-size:.74rem;font-weight:500;letter-spacing:.02em;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--roast);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:12px;align-items:center}
+.navr .bag{background:var(--bean);color:var(--paper);padding:10px 18px;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.burger{display:none;width:34px;height:22px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--bean);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(98px,11vw,128px) 0 clamp(26px,4vw,44px);position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(3.4rem,10vw,7.6rem);margin-top:10px}
+.hero h1 span{color:var(--roast)}
+.hero p{max-width:38ch;color:#5f4a3a;margin:16px 0 24px;font-size:.96rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--bean);color:var(--paper);padding:15px 26px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:.25s;border:1px solid var(--bean);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--roast);border-color:var(--roast)}
+.btn.o{background:none;color:var(--bean);border-color:#c9b6a1}
+.btn.o:hover{background:var(--bean);color:var(--paper);border-color:var(--bean)}
+.vis{position:relative}
+.vis .img{aspect-ratio:4/4.3;overflow:hidden;border-radius:4px;background:#e0cdb8}
+.vis .img img{width:100%;height:100%;object-fit:cover;transition:1.1s}
+.vis:hover .img img{transform:scale(1.04)}
+.vis .stamp{position:absolute;top:-14px;right:-12px;background:var(--roast);color:#fff;width:98px;height:98px;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:.95rem;line-height:1.05;letter-spacing:.06em;transform:rotate(9deg);padding:8px}
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--paper);display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:16px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;display:block;letter-spacing:.06em}
+.strip small{font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(50px,7vw,88px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(2rem,4.8vw,3.2rem)}
+.head p{max-width:32ch;color:var(--dim);font-size:.84rem}
+/* coffee cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,22px)}
+.bag{background:var(--paper);border:1px solid var(--line);transition:.3s;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bag:hover{transform:translateY(-4px);box-shadow:0 24px 40px -36px rgba(43,26,18,.5)}
+.bag .ph{aspect-ratio:4/3.2;overflow:hidden;position:relative}
+.bag .ph img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.bag:hover .ph img{transform:scale(1.05)}
+.bag .roastbadge{position:absolute;top:10px;left:10px;background:var(--paper);padding:3px 8px;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--roast-d)}
+.bag .b{padding:16px;flex:1;display:flex;flex-direction:column}
+.bag h3{font-size:1.5rem;letter-spacing:.03em}
+.bag .origin{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:2px 0 10px}
+.notes{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.notes span{font-size:.52rem;border:1px solid var(--line);padding:3px 7px;color:#6b5545}
+.bag .meta{display:flex;justify-content:space-between;font-size:.6rem;color:var(--dim);border-top:1px solid var(--line);padding-top:9px;margin-bottom:12px}
+.bag .foot{display:flex;justify-content:space-between;align-items:center}
+.bag .pr{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.04em}
+.bag .add{background:var(--bean);color:var(--paper);border:0;padding:8px 14px;font-family:'Source Sans 3',sans-serif;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer}
+.bag .add:hover{background:var(--roast)}
+/* roast scale */
+.scale{background:var(--bean);color:#f2e7da}
+.scale .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,58px);align-items:center}
+.scale h2{color:#f8f0e6;font-size:clamp(2rem,4.4vw,3rem)}
+.scale p{color:#c4b1a0;font-size:.9rem;margin-top:14px;max-width:38ch}
+.roastctl{margin-top:22px;background:rgba(0,0,0,.24);border:1px solid rgba(242,231,218,.16);padding:18px}
+.roastctl .labels{display:flex;justify-content:space-between;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:#a89a8c;margin-bottom:9px}
+input[type=range]{width:100%;appearance:none;height:10px;border-radius:99px;background:linear-gradient(90deg,#c9a271,#9a6a41,#5d3a22,#331f14);cursor:pointer;outline:none}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:#f8f0e6;border:3px solid var(--roast);cursor:pointer}
+.roastctl .out{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px}
+.roastctl .out b{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.04em;color:#e8b887}
+.roastctl small{font-size:.6rem;color:#a89a8c}
+.scale .pic{aspect-ratio:4/3;overflow:hidden}
+.scale .pic img{width:100%;height:100%;object-fit:cover}
+/* brew */
+.brew{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.brew h2{font-size:clamp(1.9rem,4.2vw,2.9rem);margin-bottom:12px}
+.brew p{color:#5f4a3a;font-size:.9rem;max-width:38ch;margin-bottom:16px}
+.brewsteps{border-top:1px solid var(--line)}
+.brewsteps div{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.82rem;color:#5f4a3a}
+.brewsteps b{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--roast);min-width:44px;letter-spacing:.04em}
+.brew .pic{aspect-ratio:1/1;overflow:hidden}
+.brew .pic img{width:100%;height:100%;object-fit:cover}
+/* sub */
+.sub{background:var(--paper);border-block:1px solid var(--line)}
+.sub .in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,5vw,50px);align-items:center}
+.sub h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-bottom:12px}
+.sub p{color:#5f4a3a;font-size:.9rem;max-width:38ch;margin-bottom:18px}
+.subopts{display:grid;gap:8px}
+.subopt{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);background:var(--cream);padding:12px 14px;cursor:pointer;transition:.2s;font-family:'Source Sans 3',sans-serif;color:inherit;text-align:left;width:100%}
+.subopt.on{border-color:var(--bean);background:#f6ecdf}
+.subopt .l b{display:block;font-size:.82rem;font-weight:600}
+.subopt .l small{font-size:.62rem;color:var(--dim)}
+.subopt .p{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.04em}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{border-top:2px solid var(--roast);padding-top:14px}
+.rev .st{color:var(--roast);letter-spacing:2px;font-size:.8rem}
+.rev p{font-size:.84rem;color:#5f4a3a;margin:8px 0 10px}
+.rev b{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center}
+.final h2{font-size:clamp(2.2rem,5.4vw,3.8rem);max-width:18ch;margin:0 auto 12px}
+.final p{color:#5f4a3a;max-width:44ch;margin:0 auto 22px;font-size:.9rem}
+.form{display:flex;max-width:420px;margin:0 auto;border-bottom:1px solid var(--bean)}
+.form input{flex:1;background:none;border:0;padding:12px 2px;font-family:'Source Sans 3',sans-serif;font-size:.86rem;outline:none}
+.form button{background:none;border:0;font-family:'Source Sans 3',sans-serif;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;cursor:pointer;padding:12px 2px;color:var(--roast-d)}
+.msg{font-size:.66rem;color:var(--dim);margin-top:10px}
+footer{padding:34px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+footer p{font-size:.74rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.14em;color:var(--roast-d);margin-bottom:8px;font-weight:400}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.76rem;color:#5f4a3a}
+footer a:hover{color:var(--roast)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.58rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:96px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.06em;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.5rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--bean);color:var(--paper);padding:12px 20px;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .scale .in,.brew,.sub .in{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:3.2rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="b"></span>ROAST UNION</a>
+    <nav class="links"><a href="#coffee">Coffee</a><a href="#roast">Roast</a><a href="#brew">Brew guide</a><a href="#subscribe">Subscribe</a></nav>
+    <div class="navr"><a href="#" class="hide" style="font-size:.7rem;font-weight:500">Wholesale</a><a href="#coffee" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#coffee">Coffee</a><a href="#roast">Roast</a><a href="#brew">Brew guide</a><a href="#subscribe">Subscribe</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Roasted Tuesdays · Shipped Thursdays</div>
+      <h1 class="rev-in">Drink it<br><span>fresher.</span></h1>
+      <p class="rev-in">We roast in 12 kg batches and post within 48 hours, because coffee is a fresh product that has been sold like a shelf-stable one for decades.</p>
+      <div class="cta rev-in"><a href="#coffee" class="btn">Shop coffee →</a><a href="#subscribe" class="btn o">Subscribe &amp; save</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Freshly roasted coffee beans" width="900" height="968"></div>
+      <div class="stamp">Roasted<br>this<br>week</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="strip rev-in">
+      <div><b>48 hrs</b><small>Roast to post</small></div>
+      <div><b>12 kg</b><small>Batch size</small></div>
+      <div><b>6 origins</b><small>Direct trade</small></div>
+      <div><b>Free</b><small>Shipping over €30</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="coffee">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">This week's coffee</div><h2 style="margin-top:8px">Three origins</h2></div><p>Roasted to order. Choose whole bean or ground for your brewer at checkout.</p></div>
+    <div class="grid">
+      <article class="bag rev-in"><div class="ph"><span class="roastbadge">Filter</span><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Ethiopia coffee beans" loading="lazy"></div><div class="b"><h3>Konga, Ethiopia</h3><div class="origin">Washed · 1,950 m</div><div class="notes"><span>Bergamot</span><span>Peach</span><span>Jasmine</span></div><div class="meta"><span>Light roast</span><span>250 g</span></div><div class="foot"><span class="pr">€14</span><button class="add" data-n="Konga Ethiopia">Add</button></div></div></article>
+      <article class="bag rev-in"><div class="ph"><span class="roastbadge">Espresso</span><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Colombia coffee beans" loading="lazy"></div><div class="b"><h3>Huila, Colombia</h3><div class="origin">Washed · 1,700 m</div><div class="notes"><span>Caramel</span><span>Red apple</span><span>Cocoa</span></div><div class="meta"><span>Medium roast</span><span>250 g</span></div><div class="foot"><span class="pr">€13</span><button class="add" data-n="Huila Colombia">Add</button></div></div></article>
+      <article class="bag rev-in"><div class="ph"><span class="roastbadge">Omni</span><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80" alt="Brazil coffee beans" loading="lazy"></div><div class="b"><h3>Cerrado, Brazil</h3><div class="origin">Natural · 1,100 m</div><div class="notes"><span>Hazelnut</span><span>Brown sugar</span><span>Milk choc</span></div><div class="meta"><span>Medium-dark</span><span>250 g</span></div><div class="foot"><span class="pr">€12</span><button class="add" data-n="Cerrado Brazil">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="scale" id="roast">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:#e8b887">The roast scale</div>
+      <h2 style="margin-top:8px">Drag to see<br>what changes.</h2>
+      <p>Roast level is a trade-off, not a quality grade. Lighter keeps the origin's fruit and acidity; darker builds body and chocolate. Neither is better.</p>
+      <div class="roastctl">
+        <div class="labels"><span>Light</span><span>Medium</span><span>Dark</span></div>
+        <input type="range" id="roastRange" min="1" max="5" step="1" value="2" aria-label="Roast level">
+        <div class="out"><div><b id="roastName">Light–Medium</b><small id="roastNote">Bergamot, peach, jasmine</small></div><div style="text-align:right"><small>Best for</small><b id="roastBrew" style="font-size:1rem">Filter</b></div></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" alt="Coffee beans at different roast levels" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="brew">
+  <div class="wrap brew">
+    <div class="rev-in">
+      <div class="tag">Brew guide</div>
+      <h2 style="margin-top:8px">One recipe<br>that works.</h2>
+      <p>For the Konga, on a V60. Grams, minutes, temperature — no tasting-wheel poetry required.</p>
+      <div class="brewsteps">
+        <div><b>15 g</b><span>Coffee, medium-fine grind, rinsed filter.</span></div>
+        <div><b>250 g</b><span>Water at 94 °C. Bloom with 45 g for 40 seconds.</span></div>
+        <div><b>2:30</b><span>Pour in two stages, finish draining by 2:30.</span></div>
+        <div><b>1:40</b><span>Let it cool to about 60 °C before you judge it.</span></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Pour over coffee brewing" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sub" id="subscribe">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag">Subscription</div>
+      <h2 style="margin-top:8px">Fresh coffee,<br>on a schedule.</h2>
+      <p>Choose a rhythm and a roast preference. Skip, pause or cancel any time — no phone call, no retention offer.</p>
+      <div class="subopts" id="subopts">
+        <button class="subopt on" data-p="24" data-l="Every two weeks · 2 × 250 g"><span class="l"><b>Every two weeks</b><small>For two cups a day</small></span><span class="p">€24</span></button>
+        <button class="subopt" data-p="42" data-l="Every four weeks · 4 × 250 g"><span class="l"><b>Every four weeks</b><small>For one cup a day</small></span><span class="p">€42</span></button>
+        <button class="subopt" data-p="13" data-l="One bag, one-off"><span class="l"><b>Just once</b><small>Try it first</small></span><span class="p">€13</span></button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;border-top:1px solid var(--line);padding-top:14px;gap:12px;flex-wrap:wrap">
+        <div><small style="font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)">Selected</small><div id="subSel" style="font-size:.84rem;font-weight:500">Every two weeks · 2 × 250 g</div></div>
+        <button class="btn" id="subBtn">Start subscription</button>
+      </div>
+    </div>
+    <div class="rev-in"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80" alt="Coffee bag and cup" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover"></div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">Reviews</div><h2 style="margin-top:8px">From the kitchen</h2></div></div>
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“The Konga tastes like peach iced tea and I mean that as a compliment. Roast date was two days before delivery.”</p><b>— Ilse, Rotterdam</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Subscription is genuinely easy to pause. I have paused it three times with no friction.”</p><b>— Ben, Antwerp</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“Brazil is a great everyday espresso but I wish it came in a 1 kg bag.”</p><b>— Noor, The Hague</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">Thursdays, in your inbox</div>
+    <h2 style="margin-top:8px">What we roasted<br>this week.</h2>
+    <p>One short email on Thursday: the new origin, the roast date, and one brewing note.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">No discount spam. Just coffee.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:1.05rem"><span class="b"></span>ROAST UNION</div><p>Small-batch roastery in Rotterdam. Six origins, roasted to order.</p></div>
+      <div><h4>Coffee</h4><ul><li><a href="#coffee">Single origin</a></li><li><a href="#coffee">Espresso</a></li><li><a href="#subscribe">Subscription</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#roast">Roast levels</a></li><li><a href="#brew">Brew guide</a></li><li><a href="#">Origins</a></li></ul></div>
+      <div><h4>Trade</h4><ul><li><a href="#">Wholesale</a></li><li><a href="#">Cafés</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Roast Union B.V.</span><span>Rotterdam · Roasted Tuesdays</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added to bag</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag');
+  let n = 0, t;
+  function flash(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1700); }
+  document.querySelectorAll('.bag .add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')'; flash(b.dataset.n + ' added');
+  }));
+
+  const levels = {
+    1: {n:'Light', note:'Bergamot, jasmine, clean finish', brew:'Filter'},
+    2: {n:'Light–Medium', note:'Bergamot, peach, jasmine', brew:'Filter'},
+    3: {n:'Medium', note:'Caramel, red apple, cocoa', brew:'Omni'},
+    4: {n:'Medium–Dark', note:'Brown sugar, hazelnut, dark choc', brew:'Espresso'},
+    5: {n:'Dark', note:'Cocoa, molasses, low acidity', brew:'Espresso'}
+  };
+  const rr = document.getElementById('roastRange');
+  function setRoast(v){
+    const l = levels[v];
+    document.getElementById('roastName').textContent = l.n;
+    document.getElementById('roastNote').textContent = l.note;
+    document.getElementById('roastBrew').textContent = l.brew;
+  }
+  rr.addEventListener('input', () => setRoast(rr.value));
+  setRoast(rr.value);
+
+  let sub = 'Every two weeks · 2 × 250 g', subPrice = 24;
+  document.querySelectorAll('.subopt').forEach(o => o.addEventListener('click', () => {
+    document.querySelectorAll('.subopt').forEach(x => x.classList.remove('on'));
+    o.classList.add('on');
+    sub = o.dataset.l; subPrice = o.dataset.p;
+    document.getElementById('subSel').textContent = sub;
+  }));
+  document.getElementById('subBtn').addEventListener('click', () => flash('Subscription started — €' + subPrice));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'You are on the Thursday list.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Élysée — Quiet Luxury, Made to Outlive Trends</title>
+<meta name="description" content="Maison Élysée crafts limited-run couture in Italian wool and silk. Fewer pieces, made properly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#faf8f4; --ink:#1c1917; --ink-soft:#44403c; --gold:#a16207; --gold-lt:#c8a25b;
+  --line:#ded7cb; --muted:#8a8175; --white:#fff; --serif:'Cormorant',Georgia,serif; --sans:'Montserrat',sans-serif;
+  --rail:88px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+.eyebrow{font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--gold)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+/* ---------- side rail ---------- */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 0;z-index:60;background:var(--ivory)}
+.rail .mark{font-family:var(--serif);font-size:1.5rem;letter-spacing:.04em}
+.rail .vert{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+.rail .dots{display:flex;flex-direction:column;gap:10px}
+.rail .dots i{width:5px;height:5px;border-radius:50%;background:var(--line);display:block}
+.rail .dots i.on{background:var(--gold)}
+.rail .bag{position:relative;font-size:.68rem;letter-spacing:.12em;border:1px solid var(--ink);padding:9px 10px;transition:.3s}
+.rail .bag:hover{background:var(--ink);color:var(--ivory)}
+.rail .bag b{position:absolute;top:-7px;right:-7px;background:var(--gold);color:#fff;font-size:.58rem;width:16px;height:16px;display:grid;place-items:center;border-radius:50%;font-weight:600}
+/* ---------- top nav ---------- */
+.topnav{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.86);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.4s}
+.topnav.stuck{border-color:var(--line)}
+.topnav .in{display:flex;align-items:center;justify-content:space-between;height:78px;margin-left:var(--rail)}
+.menu{display:flex;gap:34px}
+.menu a{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .4s}
+.menu a:hover::after{width:100%}
+.topnav .right{display:flex;align-items:center;gap:20px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+.burger{display:none;width:34px;height:20px;position:relative;background:none;border:0;cursor:pointer}
+.burger span{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:.35s}
+.burger span:nth-child(1){top:4px}.burger span:nth-child(2){bottom:4px}
+.burger.open span:nth-child(1){top:9px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){bottom:10px;transform:rotate(-45deg)}
+/* ---------- hero ---------- */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(60px,8vw,110px);margin-left:var(--rail);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,80px);align-items:center;max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.hero h1{font-size:clamp(3.1rem,7.6vw,6.6rem);font-weight:300;line-height:.92;letter-spacing:-.03em}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .kicker{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.hero .kicker::before{content:"";width:52px;height:1px;background:var(--gold)}
+.hero p.lede{margin:30px 0 38px;max-width:37ch;color:var(--ink-soft);font-size:1.02rem}
+.cta-row{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--ivory);padding:17px 34px;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;border:1px solid var(--ink);transition:.4s;cursor:pointer}
+.btn:hover{background:transparent;color:var(--ink);gap:20px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--ivory)}
+.hero-meta{display:flex;gap:38px;margin-top:52px;padding-top:26px;border-top:1px solid var(--line);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-meta b{display:block;font-family:var(--serif);font-size:1.6rem;letter-spacing:0;color:var(--ink);font-weight:400;margin-bottom:2px}
+.hero-visual{position:relative}
+.hero-visual .frame{position:absolute;inset:26px -26px -26px 26px;border:1px solid var(--gold-lt);z-index:0}
+.hero-visual .shot{position:relative;z-index:1;overflow:hidden;aspect-ratio:4/5}
+.hero-visual img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.hero-visual:hover img{transform:scale(1.1)}
+.hero-visual .tag{position:absolute;z-index:2;bottom:-18px;left:-18px;background:var(--ivory);border:1px solid var(--line);padding:18px 24px;max-width:210px}
+.hero-visual .tag small{display:block;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.hero-visual .tag span{font-family:var(--serif);font-size:1.02rem;line-height:1.3;display:block}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;margin:70px auto 0;width:max-content;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drop 2.2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* ---------- press ---------- */
+.press{border-block:1px solid var(--line);margin-left:var(--rail);padding:26px 0;overflow:hidden}
+.press .track{display:flex;gap:80px;align-items:center;width:max-content;animation:slide 34s linear infinite}
+.press span{font-family:var(--serif);font-size:1.1rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.press span:nth-child(even){color:var(--gold);opacity:.75}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* ---------- section head ---------- */
+.sec{margin-left:var(--rail);padding:clamp(70px,9vw,130px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:52px}
+.sec-head h2{font-size:clamp(2.2rem,4.4vw,3.7rem);font-weight:300}
+.sec-head p{max-width:36ch;color:var(--ink-soft);font-size:.92rem}
+.link-u{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:5px;color:var(--gold);transition:.3s}
+.link-u:hover{letter-spacing:.3em}
+/* ---------- product grid ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px)}
+.pcard{position:relative;}
+.pcard .ph{position:relative;overflow:hidden;background:#efe9df;aspect-ratio:3/4}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.pcard:hover img{transform:scale(1.07)}
+.pcard .quick{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(250,248,244,.95);backdrop-filter:blur(6px);padding:13px;text-align:center;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;transform:translateY(120%);transition:transform .45s cubic-bezier(.2,.8,.2,1);border:0;cursor:pointer;font-family:var(--sans);color:var(--ink)}
+.pcard:hover .quick{transform:translateY(0)}
+.pcard .quick:hover{background:var(--ink);color:var(--ivory)}
+.pcard .num{position:absolute;top:12px;left:12px;font-size:.56rem;letter-spacing:.2em;color:#fff;mix-blend-mode:difference}
+.pcard .txt{display:flex;justify-content:space-between;gap:12px;padding-top:16px;align-items:baseline}
+.pcard h3{font-size:1.28rem;font-weight:400}
+.pcard .price{font-size:.78rem;letter-spacing:.06em;color:var(--gold);white-space:nowrap}
+.pcard .sub{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+/* ---------- atelier ---------- */
+.atelier{background:var(--ink);color:var(--ivory);margin-left:var(--rail)}
+.atelier .in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;max-width:1280px;margin:0 auto;padding:clamp(70px,9vw,120px) clamp(20px,4vw,56px)}
+.atelier h2{font-size:clamp(2.2rem,4.6vw,3.9rem);font-weight:300;color:var(--ivory)}
+.atelier h2 em{color:var(--gold-lt);font-style:italic}
+.atelier p{color:#c9c2b8;margin:26px 0 34px;max-width:44ch;font-size:.96rem}
+.atelier .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid #3a352f;padding-top:30px}
+.atelier .stats b{font-family:var(--serif);font-size:2.2rem;font-weight:400;color:var(--gold-lt);display:block}
+.atelier .stats small{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:#9a9186}
+.atelier .imgbox{position:relative;aspect-ratio:1/1.12;overflow:hidden}
+.atelier .imgbox img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) contrast(1.05)}
+.atelier .imgbox::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(200,162,91,.5)}
+/* ---------- journal strip ---------- */
+.journal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(16px,2vw,28px)}
+.jcard{background:var(--white);border:1px solid var(--line);padding:clamp(22px,3vw,34px);transition:.4s;display:flex;flex-direction:column;justify-content:space-between;min-height:230px}
+.jcard:hover{background:#f4efe6;transform:translateY(-4px)}
+.jcard small{font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.jcard h3{font-size:1.55rem;margin:16px 0 12px;line-height:1.15}
+.jcard p{font-size:.82rem;color:var(--ink-soft)}
+.jcard .go{margin-top:22px;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+/* ---------- newsletter ---------- */
+.news{margin-left:var(--rail);border-top:1px solid var(--line)}
+.news .in{max-width:860px;margin:0 auto;text-align:center;padding:clamp(70px,8vw,110px) 24px}
+.news h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:300}
+.news p{color:var(--ink-soft);margin:16px auto 34px;max-width:44ch;font-size:.9rem}
+.form{display:flex;max-width:470px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.form input{flex:1;background:none;border:0;padding:14px 4px;font-family:var(--sans);font-size:.84rem;outline:none}
+.form button{background:none;border:0;font-family:var(--sans);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;padding:14px 4px;transition:.3s}
+.form button:hover{color:var(--gold);letter-spacing:.3em}
+.note{font-size:.66rem;color:var(--muted);margin-top:14px}
+/* ---------- footer ---------- */
+footer{margin-left:var(--rail);border-top:1px solid var(--line);padding:56px 0 34px}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:36px;margin-bottom:44px}
+footer .brand{font-family:var(--serif);font-size:1.7rem;letter-spacing:.04em}
+footer .brand+p{color:var(--muted);font-size:.8rem;margin-top:12px;max-width:30ch}
+footer h4{font-family:var(--sans);font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:9px;font-size:.8rem;color:var(--ink-soft)}
+footer a:hover{color:var(--gold)}
+footer .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;font-size:.66rem;color:var(--muted);letter-spacing:.08em}
+/* ---------- mobile drawer ---------- */
+.drawer{position:fixed;inset:0;background:var(--ivory);z-index:100;display:flex;flex-direction:column;justify-content:center;padding:60px 32px;transform:translateY(-100%);transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.drawer.open{transform:translateY(0)}
+.drawer a{font-family:var(--serif);font-size:2.1rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.drawer .x{position:absolute;top:24px;right:26px;background:none;border:0;font-size:1.6rem;cursor:pointer}
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,140%);background:var(--ink);color:var(--ivory);padding:15px 26px;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;z-index:200;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:1024px){
+  :root{--rail:0px}
+  .rail{display:none}
+  .menu{display:none}
+  .burger{display:block}
+  .hero-grid{grid-template-columns:1fr;gap:50px}
+  .hero-visual{max-width:520px}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .atelier .in{grid-template-columns:1fr}
+  .journal{grid-template-columns:1fr 1fr}
+  .journal .jcard:first-child{grid-column:span 2}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .topnav .right span.hide{display:none}
+  .grid3{grid-template-columns:1fr}
+  .journal{grid-template-columns:1fr}
+  .journal .jcard:first-child{grid-column:auto}
+  .hero-meta{gap:22px;flex-wrap:wrap}
+  .atelier .stats{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr}
+  .press .track{gap:44px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<aside class="rail">
+  <div class="mark">É</div>
+  <div class="vert">Paris · Since 1978 · Édition Limitée</div>
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+  <a href="#collection" class="bag">Bag <b id="railCount">2</b></a>
+</aside>
+
+<header class="topnav" id="nav">
+  <div class="wrap in">
+    <nav class="menu">
+      <a href="#collection">Collection</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#journal">Journal</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="right">
+      <span class="hide">Paris · Milano · Tokyo</span>
+      <a href="#news">Enquire</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <button class="x" id="closeDrawer" aria-label="Close menu">&times;</button>
+  <a href="#collection">Collection</a><a href="#atelier">Atelier</a><a href="#journal">Journal</a><a href="#contact">Contact</a>
+</div>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="kicker rv"><span class="eyebrow">Autumn / Winter 26</span></div>
+      <h1 class="rv">Dress for the<br><em>long game.</em></h1>
+      <p class="lede rv">Twenty-four pieces a season. Double-faced Italian wool, hand-finished silk, and a promise that nothing here will look dated in ten years.</p>
+      <div class="cta-row rv">
+        <a href="#collection" class="btn">Enter the collection <span aria-hidden="true">&rarr;</span></a>
+        <a href="#atelier" class="btn ghost">Inside the atelier</a>
+      </div>
+      <div class="hero-meta rv">
+        <div><b>24</b>Pieces per season</div>
+        <div><b>1978</b>Founded in Paris</div>
+        <div><b>7</b>Ateliers in Europe</div>
+      </div>
+    </div>
+    <div class="hero-visual rv">
+      <div class="frame" aria-hidden="true"></div>
+      <div class="shot"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=80" alt="Model wearing a tailored Maison Élysée coat" width="1100" height="1375"></div>
+      <div class="tag"><small>Look 01</small><span>The Élysée coat in double-faced cashmere</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll<i></i></div>
+</section>
+
+<div class="press" aria-label="Press mentions">
+  <div class="track">
+    <span>Vogue</span><span>Financial Times</span><span>Monocle</span><span>Harper's Bazaar</span><span>Wallpaper*</span><span>Kinfolk</span>
+    <span>Vogue</span><span>Financial Times</span><span>Monocle</span><span>Harper's Bazaar</span><span>Wallpaper*</span><span>Kinfolk</span>
+  </div>
+</div>
+
+<section class="sec" id="collection">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">The edit</span><h2 style="margin-top:14px">Six pieces.<br>One wardrobe.</h2></div>
+      <p>Each garment is cut from a single mill's cloth, numbered, and made in editions small enough that the fit gets personal attention.</p>
+    </div>
+    <div class="grid3" id="grid">
+      <article class="pcard rv">
+        <div class="ph"><span class="num">01</span><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80" alt="Ivory tailored wool coat" loading="lazy"><button class="quick" data-add="The Élysée Coat">Add to bag — €1,480</button></div>
+        <div class="txt"><div><h3>The Élysée Coat</h3><div class="sub">Double-faced cashmere</div></div><span class="price">€1,480</span></div>
+      </article>
+      <article class="pcard rv">
+        <div class="ph"><span class="num">02</span><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80" alt="Silk column dress in warm stone" loading="lazy"><button class="quick" data-add="Silk Column Dress">Add to bag — €920</button></div>
+        <div class="txt"><div><h3>Silk Column Dress</h3><div class="sub">Bias-cut sandwashed silk</div></div><span class="price">€920</span></div>
+      </article>
+      <article class="pcard rv">
+        <div class="ph"><span class="num">03</span><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Fine gauge knit in chalk" loading="lazy"><button class="quick" data-add="The Chalk Knit">Add to bag — €540</button></div>
+        <div class="txt"><div><h3>The Chalk Knit</h3><div class="sub">12-gauge Merino · hand-linked</div></div><span class="price">€540</span></div>
+      </article>
+      <article class="pcard rv">
+        <div class="ph"><span class="num">04</span><img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=700&q=80" alt="Wardrobe rail of neutral tailoring" loading="lazy"><button class="quick" data-add="Tailored Trouser">Add to bag — €610</button></div>
+        <div class="txt"><div><h3>Tailored Trouser</h3><div class="sub">High-twist virgin wool</div></div><span class="price">€610</span></div>
+      </article>
+      <article class="pcard rv">
+        <div class="ph"><span class="num">05</span><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Model in layered neutral look" loading="lazy"><button class="quick" data-add="The Layering Shirt">Add to bag — €390</button></div>
+        <div class="txt"><div><h3>The Layering Shirt</h3><div class="sub">Sea Island cotton poplin</div></div><span class="price">€390</span></div>
+      </article>
+      <article class="pcard rv">
+        <div class="ph"><span class="num">06</span><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=700&q=80" alt="Élysée atelier boutique interior" loading="lazy"><button class="quick" data-add="Archive Belt">Add to bag — €280</button></div>
+        <div class="txt"><div><h3>Archive Belt</h3><div class="sub">Vegetable-tanned calfskin</div></div><span class="price">€280</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="atelier">
+  <div class="in">
+    <div>
+      <span class="eyebrow" style="color:var(--gold-lt)">The atelier</span>
+      <h2 style="margin-top:18px">Made by people whose names we know.</h2>
+      <p>We work with seven family-run ateliers from Florence to Porto. A single coat passes through eleven pairs of hands, and every seamstress signs the label inside the lining. It is slower. It is also the only way we know how to make a garment that earns its place.</p>
+      <div class="stats">
+        <div><b>11</b><small>Hands per coat</small></div>
+        <div><b>100%</b><small>Traceable fibre</small></div>
+        <div><b>30yr</b><small>Repair guarantee</small></div>
+      </div>
+    </div>
+    <div class="imgbox rv"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80" alt="Garments hanging in the atelier" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec" id="journal">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Journal</span><h2 style="margin-top:14px">Notes on dressing<br>more slowly.</h2></div><a href="#" class="link-u">Read all entries</a></div>
+    <div class="journal">
+      <article class="jcard rv"><div><small>Essay · 8 min</small><h3>Why a coat should cost what it costs</h3><p>A line-by-line breakdown of the cloth, the cut, and the eleven hours of hand-work inside every Élysée coat.</p></div><span class="go">Read the essay &rarr;</span></article>
+      <article class="jcard rv"><div><small>Care · 4 min</small><h3>The case against dry cleaning</h3><p>How to keep wool alive for thirty years with a brush, cold air, and very little else.</p></div><span class="go">Read the guide &rarr;</span></article>
+      <article class="jcard rv"><div><small>Travel · 6 min</small><h3>Four days in Florence, in one bag</h3><p>Our creative director packs for the mill visits with nine pieces and no compromises.</p></div><span class="go">Read the diary &rarr;</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="in">
+    <span class="eyebrow">The list</span>
+    <h2 style="margin-top:16px">First access, twice a season.</h2>
+    <p>Collection notes, atelier invitations, and the occasional archive sale. No more than six letters a year.</p>
+    <form class="form" id="newsForm" novalidate>
+      <input type="email" id="email" placeholder="Your email address" aria-label="Email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="note" id="formNote">We never share your address. Unsubscribe in one click.</div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">Maison Élysée</div>
+        <p>18 Rue de Sévigné, 75004 Paris. By appointment, Tuesday to Saturday.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#collection">Outerwear</a></li><li><a href="#collection">Tailoring</a></li><li><a href="#collection">Knitwear</a></li><li><a href="#collection">Archive</a></li></ul></div>
+      <div><h4>House</h4><ul><li><a href="#atelier">The atelier</a></li><li><a href="#journal">Journal</a></li><li><a href="#">Repairs &amp; care</a></li><li><a href="#">Stockists</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:atelier@maisonelysee.fr">atelier@maisonelysee.fr</a></li><li><a href="tel:+33142000000">+33 1 42 00 00 00</a></li><li><a href="#">Private appointments</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Maison Élysée. All rights reserved.</span><span>Paris · Milano · Tokyo</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to your bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('stuck', window.scrollY > 24);
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // mobile drawer
+  const burger = document.getElementById('burger');
+  const drawer = document.getElementById('drawer');
+  const setMenu = (open) => {
+    drawer.classList.toggle('open', open);
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => setMenu(!drawer.classList.contains('open')));
+  document.getElementById('closeDrawer').addEventListener('click', () => setMenu(false));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // scroll reveal
+  const rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en, i) => {
+        if (en.isIntersecting) {
+          en.target.style.transitionDelay = (i * 70) + 'ms';
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:.14, rootMargin:'0px 0px -60px 0px'});
+    rv.forEach(el => io.observe(el));
+  } else { rv.forEach(el => el.classList.add('in')); }
+
+  // bag
+  const count = document.getElementById('railCount');
+  const toast = document.getElementById('toast');
+  let bag = 2, timer;
+  const showToast = (msg) => {
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('show'), 2200);
+  };
+  document.querySelectorAll('[data-add]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      bag++; count.textContent = bag;
+      showToast(btn.dataset.add + ' added');
+    });
+  });
+
+  // newsletter
+  const form = document.getElementById('newsForm');
+  const note = document.getElementById('formNote');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const val = document.getElementById('email').value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    note.textContent = ok ? 'Thank you — your first letter arrives in September.' : 'Please enter a valid email address.';
+    note.style.color = ok ? '#a16207' : '#b3261e';
+    if (ok) form.reset();
+  });
+})();
+</script>
+</body>
+</html>

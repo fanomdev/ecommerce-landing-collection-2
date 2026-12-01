@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARBOUR — Furniture for the Next Thirty Years</title>
+<meta name="description" content="ARBOUR makes solid oak and ash furniture, joined without screws, finished with hardwax oil. Delivered assembled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--oat:#f2ece2;--paper:#faf6ef;--oak:#a8763e;--walnut:#3a2e24;--ink:#2b241d;--ink2:#5f5346;--dim:#8f8274;--line:#e0d5c5}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--oat);color:var(--ink);font-family:'Archivo',sans-serif;font-weight:300;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Marcellus',serif;font-weight:400;line-height:1.06;letter-spacing:.005em}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.56rem;letter-spacing:.32em;text-transform:uppercase;color:var(--oak)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(250,246,239,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand{font-family:'Marcellus',serif;font-size:1.25rem;letter-spacing:.34em}
+.links{display:flex;gap:28px}
+.links a{font-size:.68rem;letter-spacing:.1em;color:#5b5044;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--oak);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:16px;align-items:center;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase}
+.navr .bag{border:1px solid var(--ink);padding:9px 16px;transition:.25s}
+.navr .bag:hover{background:var(--ink);color:var(--paper)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero: full-bleed editorial */
+.hero{position:relative;padding:clamp(96px,11vw,132px) 0 0}
+.hero .frame{position:relative;height:clamp(420px,62vh,660px);overflow:hidden}
+.hero .frame img{width:100%;height:100%;object-fit:cover}
+.hero .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,36,29,.28),rgba(43,36,29,.05) 40%,rgba(242,236,226,.9))}
+.hero .over{position:absolute;left:clamp(18px,4vw,44px);right:clamp(18px,4vw,44px);bottom:clamp(22px,4vw,46px);z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end;max-width:1300px;margin:0 auto}
+.hero h1{font-size:clamp(2.4rem,5.8vw,4.6rem);color:var(--ink)}
+.hero .side{border-left:1px solid rgba(43,36,29,.25);padding-left:22px}
+.hero .side p{font-size:.86rem;color:#4a4036;max-width:32ch}
+.hero .side .cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--walnut);color:var(--paper);padding:14px 24px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;transition:.3s;border:1px solid var(--walnut);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--oak);border-color:var(--oak)}
+.btn.o{background:none;color:var(--ink);border-color:rgba(43,36,29,.3)}
+.btn.o:hover{background:var(--ink);color:var(--paper)}
+/* dimension annotations */
+.dims{position:absolute;inset:0;pointer-events:none;color:#f7f1e6;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase}
+.dims .hline{position:absolute;left:8%;right:8%;top:64%;border-top:1px dashed rgba(247,241,230,.7)}
+.dims .hline span{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:rgba(43,36,29,.7);padding:2px 8px}
+/* stat bar */
+.bar{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--paper);margin-top:28px}
+.bar div{padding:18px;border-right:1px solid var(--line)}
+.bar div:last-child{border-right:0}
+.bar b{font-family:'Marcellus',serif;font-size:1.1rem;display:block}
+.bar small{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+/* sections */
+section{padding:clamp(54px,8vw,96px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:34px}
+.head h2{font-size:clamp(1.9rem,4.4vw,3.1rem)}
+.head p{max-width:32ch;color:var(--ink2);font-size:.86rem}
+/* pieces */
+.grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(12px,2vw,22px)}
+.pc{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column}
+.pc:hover{box-shadow:0 26px 44px -40px rgba(43,36,29,.6)}
+.pc .ph{aspect-ratio:4/5;overflow:hidden}
+.pc:first-child .ph{aspect-ratio:4/5.6}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.pc:hover .ph img{transform:scale(1.04)}
+.pc .b{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.pc h3{font-size:1.2rem}
+.pc .wood{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:4px 0 12px}
+.pc .dimsrow{display:flex;gap:10px;font-size:.6rem;color:var(--ink2);margin-bottom:14px;flex-wrap:wrap}
+.pc .dimsrow span{border-top:1px solid var(--line);padding-top:5px}
+.pc .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.pc .pr{font-family:'Marcellus',serif;font-size:1rem}
+.pc .add{background:none;border:0;font-family:'Archivo',sans-serif;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oak);cursor:pointer;border-bottom:1px solid #d9c2a5;padding-bottom:2px}
+.pc .add:hover{color:var(--ink)}
+/* joinery */
+.join{background:var(--walnut);color:#efe7dc}
+.join .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,62px);align-items:center}
+.join h2{color:#f5eee4;font-size:clamp(1.9rem,4.2vw,3rem)}
+.join p{color:#c3b5a4;font-size:.9rem;margin-top:16px;max-width:40ch}
+.join dl{margin-top:24px;border-top:1px solid rgba(239,231,220,.2)}
+.join dl div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(239,231,220,.2);font-size:.78rem;color:#cbbdad}
+.join dt{letter-spacing:.1em;text-transform:uppercase;font-size:.58rem;color:#a99884}
+.join dd{margin:0;color:#f0e8dd}
+.join .pic{border:1px solid rgba(239,231,220,.2);overflow:hidden;aspect-ratio:1/1}
+.join .pic img{width:100%;height:100%;object-fit:cover}
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.room{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.room img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.room:hover img{transform:scale(1.05)}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(43,36,29,.75))}
+.room .l{position:absolute;bottom:18px;left:18px;z-index:1;color:#f7f1e6}
+.room .l small{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+.room .l h3{font-size:1.3rem;margin-top:4px}
+/* quote */
+.quote{text-align:center;padding:clamp(44px,6vw,76px) 0}
+.quote blockquote{font-family:'Marcellus',serif;font-size:clamp(1.3rem,3.2vw,2.1rem);line-height:1.45;max-width:24ch;margin:0 auto}
+.quote cite{display:block;margin-top:18px;font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-style:normal}
+/* cta */
+.final{background:var(--paper);border-block:1px solid var(--line);text-align:center}
+.final h2{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch;margin:0 auto 14px}
+.final p{color:var(--ink2);max-width:44ch;margin:0 auto 24px;font-size:.9rem}
+.form{display:flex;max-width:430px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.form input{flex:1;background:none;border:0;padding:13px 2px;font-family:'Archivo',sans-serif;font-size:.86rem;outline:none;font-weight:300}
+.form button{background:none;border:0;font-family:'Archivo',sans-serif;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:13px 2px;color:var(--oak)}
+.msg{font-size:.66rem;color:var(--dim);margin-top:10px}
+footer{padding:38px 0 22px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+footer p{font-size:.76rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.54rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oak);margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.78rem;color:var(--ink2)}
+footer a:hover{color:var(--oak)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;font-size:.6rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Marcellus',serif;font-size:1.8rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:22px;right:24px;background:none;border:0;font-size:1.5rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--walnut);color:var(--paper);padding:12px 20px;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev{opacity:0;transform:translateY(20px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:1000px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .over{grid-template-columns:1fr;bottom:20px}
+  .hero .side{border-left:0;border-top:1px solid rgba(43,36,29,.25);padding:14px 0 0}
+  .bar{grid-template-columns:1fr 1fr}
+  .bar div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .grid .pc:first-child{grid-column:span 2}
+  .join .in{grid-template-columns:1fr}
+  .rooms{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .grid .pc:first-child{grid-column:auto}
+  .hero h1{font-size:2.2rem}
+  footer .cols{grid-template-columns:1fr}
+  .dims{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">ARBOUR</a>
+    <nav class="links"><a href="#pieces">Furniture</a><a href="#joinery">Joinery</a><a href="#rooms">Rooms</a><a href="#care">Care</a></nav>
+    <div class="navr"><a href="#" class="hide">Showroom</a><a href="#pieces" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#pieces">Furniture</a><a href="#joinery">Joinery</a><a href="#rooms">Rooms</a><a href="#care">Care</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="frame rev">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1600&q=80" alt="Oak sofa in a sunlit room" width="1600" height="900">
+      <div class="dims" aria-hidden="true"><div class="hline"><span>214 cm</span></div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="over" style="position:static;max-width:none;margin-top:26px">
+      <div class="rev">
+        <div class="tag">Solid oak · Made in Denmark</div>
+        <h1 style="margin-top:12px">Built to be<br>sat on for<br>thirty years.</h1>
+      </div>
+      <div class="side rev">
+        <p>Solid oak frames, mortise-and-tenon joints, and a hardwax finish you can repair with a cloth instead of a workshop.</p>
+        <div class="cta"><a href="#pieces" class="btn">Shop furniture →</a><a href="#joinery" class="btn o">How it is joined</a></div>
+      </div>
+    </div>
+    <div class="bar rev">
+      <div><b>30-year</b><small>Structural warranty</small></div>
+      <div><b>0 screws</b><small>In any frame</small></div>
+      <div><b>FSC oak</b><small>European forests</small></div>
+      <div><b>Assembled</b><small>Delivered, set up</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="pieces">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">The collection</div><h2 style="margin-top:10px">Six pieces.<br>A house, eventually.</h2></div><p>We add a piece when we can make it better than what already exists at the price. That is roughly every two years.</p></div>
+    <div class="grid">
+      <article class="pc rev"><div class="ph"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80" alt="Halden sofa" loading="lazy"></div><div class="b"><h3>Halden Sofa</h3><div class="wood">Solid oak · wool bouclé</div><div class="dimsrow"><span>W 214</span><span>D 88</span><span>H 72</span></div><div class="foot"><span class="pr">€2,940</span><button class="add" data-n="Halden Sofa">Add to bag</button></div></div></article>
+      <article class="pc rev"><div class="ph"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=700&q=80" alt="Fjord lounge chair" loading="lazy"></div><div class="b"><h3>Fjord Chair</h3><div class="wood">Oak · saddle leather</div><div class="dimsrow"><span>W 68</span><span>H 74</span></div><div class="foot"><span class="pr">€980</span><button class="add" data-n="Fjord Chair">Add to bag</button></div></div></article>
+      <article class="pc rev"><div class="ph"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80" alt="Skagen dining table" loading="lazy"></div><div class="b"><h3>Skagen Table</h3><div class="wood">European ash</div><div class="dimsrow"><span>L 240</span><span>W 95</span></div><div class="foot"><span class="pr">€2,180</span><button class="add" data-n="Skagen Table">Add to bag</button></div></div></article>
+      <article class="pc rev"><div class="ph"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80" alt="Vester shelf" loading="lazy"></div><div class="b"><h3>Vester Shelf</h3><div class="wood">Oak · blackened steel</div><div class="dimsrow"><span>L 180</span><span>D 28</span></div><div class="foot"><span class="pr">€640</span><button class="add" data-n="Vester Shelf">Add to bag</button></div></div></article>
+      <article class="pc rev"><div class="ph"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80" alt="Lund bed frame" loading="lazy"></div><div class="b"><h3>Lund Bed</h3><div class="wood">Solid oak frame</div><div class="dimsrow"><span>W 180</span><span>L 210</span></div><div class="foot"><span class="pr">€1,760</span><button class="add" data-n="Lund Bed">Add to bag</button></div></div></article>
+      <article class="pc rev"><div class="ph"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80" alt="Birk side table" loading="lazy"></div><div class="b"><h3>Birk Table</h3><div class="wood">Turned oak</div><div class="dimsrow"><span>Ø 42</span><span>H 52</span></div><div class="foot"><span class="pr">€380</span><button class="add" data-n="Birk Table">Add to bag</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="joinery">
+  <div class="wrap in">
+    <div class="rev">
+      <div class="tag" style="color:#c9a87c">Joinery</div>
+      <h2 style="margin-top:12px">No screws.<br>No particleboard.<br>No landfill.</h2>
+      <p>Every frame is mortise-and-tenon, draw-bored with oak pegs. It takes longer and cannot be flat-packed — which is precisely why it can be repaired in thirty years instead of replaced in five.</p>
+      <dl>
+        <div><dt>Frame</dt><dd>Solid European oak</dd></div>
+        <div><dt>Joint</dt><dd>Mortise &amp; tenon, pegged</dd></div>
+        <div><dt>Finish</dt><dd>Hardwax oil, repairable</dd></div>
+        <div><dt>Upholstery</dt><dd>Wool, replaceable covers</dd></div>
+        <div><dt>Warranty</dt><dd>30 years, structural</dd></div>
+      </dl>
+    </div>
+    <div class="pic rev"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80" alt="Joinery detail on oak furniture" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">Rooms</div><h2 style="margin-top:10px">Seen in place.</h2></div><p>Real homes, not sets. Photographed over two winters in Denmark and the Netherlands.</p></div>
+    <div class="rooms">
+      <div class="room rev"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=700&q=80" alt="Living room with Arbour furniture" loading="lazy"><div class="l"><small>Living · Copenhagen</small><h3>The long room</h3></div></div>
+      <div class="room rev"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80" alt="Dining room with ash table" loading="lazy"><div class="l"><small>Dining · Utrecht</small><h3>Sunday table</h3></div></div>
+      <div class="room rev"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80" alt="Bedroom with oak bed" loading="lazy"><div class="l"><small>Bedroom · Aarhus</small><h3>Quiet corner</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="care" style="padding-top:0">
+  <div class="wrap">
+    <div class="quote rev"><blockquote>“The sofa arrived assembled, the delivery team took the packaging away, and it has not moved since.”</blockquote><cite>— Freya, Copenhagen</cite></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev">
+    <div class="tag">Showroom &amp; workshop</div>
+    <h2 style="margin-top:12px">Come and sit<br>on it first.</h2>
+    <p>Our workshop in Aarhus is open on Saturdays. Bring measurements, we will bring coffee and a tape measure.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Book a visit</button></form>
+    <div class="msg" id="msg">We reply within two working days.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:1rem">ARBOUR</div><p>Solid oak furniture from Aarhus. Joined by hand, delivered assembled.</p></div>
+      <div><h4>Furniture</h4><ul><li><a href="#pieces">Sofas</a></li><li><a href="#pieces">Chairs</a></li><li><a href="#pieces">Tables</a></li><li><a href="#pieces">Storage</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#joinery">Joinery</a></li><li><a href="#rooms">Rooms</a></li><li><a href="#">Care guide</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li><a href="#">Showroom</a></li><li><a href="#">Delivery</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Arbour Møbler ApS</span><span>Aarhus · Since 1994</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 24);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag');
+  let n = 0, t;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added to bag';
+    toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1800);
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Booked in — we will confirm a time by email.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

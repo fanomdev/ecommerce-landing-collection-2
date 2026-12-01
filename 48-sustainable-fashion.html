@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SECOND THREAD — Clothes With a Past and a Future</title>
+<meta name="description" content="Second Thread makes undyed and naturally dyed clothing from deadstock and recycled fibre, with free repairs for life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Spline+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--oat:#eee8dc;--paper:#faf6ed;--ink:#22251f;--olive:#4c5b3c;--olive-lt:#9aab84;--rust:#b4552f;--dim:#867f6d;--line:#ded6c3}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--oat);color:var(--ink);font-family:'Spline Sans',sans-serif;font-weight:300;line-height:1.74;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.035em}
+h1 em,h2 em{font-style:normal;color:var(--rust)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-family:'Bricolage Grotesque',sans-serif;font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);font-weight:700}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(250,246,237,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1rem;letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.brand span{display:block;font-size:.5rem;letter-spacing:.24em;font-weight:400;color:var(--rust);margin-top:3px}
+.links{display:flex;gap:25px}
+.links a{font-size:.73rem;color:#4a4d43;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--rust);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:12px;align-items:center;font-size:.7rem}
+.navr .bag{background:var(--olive);color:var(--paper);padding:9px 16px;border-radius:4px;font-weight:500}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+.hero{padding:clamp(100px,12vw,142px) 0 clamp(26px,4vw,44px);position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(2.5rem,6.6vw,5.1rem);margin-top:10px}
+.hero p{max-width:40ch;color:#4a4d43;margin:18px 0 22px;font-size:.95rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--olive);color:var(--paper);padding:14px 24px;border-radius:4px;font-family:'Bricolage Grotesque',sans-serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;transition:.25s;border:1px solid var(--olive);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--rust);border-color:var(--rust)}
+.btn.o{background:none;color:var(--ink);border-color:#c9c0ab}
+.btn.o:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vis{position:relative}
+.vis .ph{aspect-ratio:4/4.5;overflow:hidden;background:#e2dbc9}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+.vis:hover .ph img{transform:scale(1.04)}
+.vis .patch{position:absolute;right:-10px;bottom:24px;width:104px;background:var(--rust);color:#fff;padding:10px;text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-size:.6rem;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;transform:rotate(4deg);border-radius:2px}
+.vis .patch small{display:block;font-family:'Spline Sans',sans-serif;font-size:.44rem;letter-spacing:.12em;margin-top:3px;opacity:.85}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--paper)}
+.strip div{padding:16px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Bricolage Grotesque',sans-serif;font-size:.9rem;font-weight:600;display:block}
+.strip small{font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(46px,7vw,84px) 0}
+.head{max-width:600px;margin-bottom:26px}
+.head h2{font-size:clamp(1.9rem,4.6vw,3.1rem);margin:10px 0}
+.head p{color:#4a4d43;font-size:.9rem;max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2.2vw,22px)}
+.p{display:flex;flex-direction:column}
+.p .ph{aspect-ratio:3/4;overflow:hidden;background:#e4ddcc;position:relative}
+.p .ph img{width:100%;height:100%;object-fit:cover;transition:1s}
+.p:hover .ph img{transform:scale(1.04)}
+.p .dye{position:absolute;top:8px;left:8px;background:rgba(250,246,237,.94);padding:3px 8px;font-family:'Bricolage Grotesque',sans-serif;font-size:.46rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--olive)}
+.p .b{padding-top:10px;flex:1;display:flex;flex-direction:column}
+.p h3{font-size:1rem;letter-spacing:-.02em}
+.p .fabric{font-size:.62rem;color:var(--dim);margin:2px 0 8px}
+.p .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.p .pr{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:.88rem}
+.p .add{background:none;border:0;font-family:'Spline Sans',sans-serif;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--rust);cursor:pointer}
+.p .add:hover{color:var(--ink)}
+.repair{background:var(--olive);color:#eef0e5}
+.repair .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,56px);align-items:center}
+.repair h2{color:#f6f7ee;font-size:clamp(1.8rem,4.4vw,3rem)}
+.repair p{color:#c6ceb8;font-size:.9rem;margin-top:12px;max-width:38ch}
+.rtable{margin-top:20px;border-top:1px solid rgba(238,240,229,.22)}
+.rtable div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(238,240,229,.22);font-size:.76rem;color:#d2d9c6}
+.rtable b{color:#f6f7ee;font-weight:400;font-family:'Bricolage Grotesque',sans-serif;font-size:.82rem}
+.repair .pic{aspect-ratio:4/4.3;overflow:hidden}
+.repair .pic img{width:100%;height:100%;object-fit:cover}
+.mat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.mat h2{font-size:clamp(1.8rem,4.2vw,2.9rem);margin-bottom:12px}
+.mat p{color:#4a4d43;font-size:.9rem;max-width:40ch;margin-bottom:14px}
+.mlist{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.mrow{background:var(--paper);padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.mrow b{font-family:'Bricolage Grotesque',sans-serif;font-size:.8rem;font-weight:600;display:block}
+.mrow small{font-size:.6rem;color:var(--dim)}
+.pct{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:.95rem;color:var(--olive)}
+.mat .pic{aspect-ratio:1/1.1;overflow:hidden}
+.mat .pic img{width:100%;height:100%;object-fit:cover}
+.impact{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,3vw,28px)}
+.impact h3{font-size:1.3rem;margin-bottom:4px}
+.impact p.s{font-size:.72rem;color:var(--dim);margin-bottom:14px}
+.impact .row{display:flex;justify-content:space-between;font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--olive-lt),var(--olive));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--paper);border:3px solid var(--rust);cursor:pointer}
+.impact .out{display:flex;gap:20px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+.impact .out b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.35rem;display:block;line-height:1.1}
+.impact small{font-size:.56rem;color:var(--dim);letter-spacing:.06em}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:var(--paper);border:1px solid var(--line);padding:16px}
+.rev .st{color:var(--olive-lt);letter-spacing:2px;font-size:.74rem}
+.rev p{font-size:.82rem;color:#4a4d43;margin:7px 0 9px}
+.rev b{font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:var(--rust);color:#fff}
+.final h2{font-size:clamp(1.9rem,4.8vw,3.2rem);max-width:20ch;margin:0 auto 12px;color:#fff}
+.final p{color:#f7d9c9;max-width:44ch;margin:0 auto 20px;font-size:.88rem}
+.form{display:flex;max-width:420px;margin:0 auto;border-bottom:2px solid #fff}
+.form input{flex:1;background:none;border:0;padding:11px 2px;font-family:'Spline Sans',sans-serif;font-size:.84rem;outline:none;color:#fff}
+.form input::placeholder{color:#f2c4ad}
+.form button{background:none;border:0;font-family:'Bricolage Grotesque',sans-serif;font-size:.56rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:11px 2px;color:#fff}
+.msg{font-size:.64rem;color:#f7d9c9;margin-top:10px}
+footer{padding:34px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+footer p{font-size:.73rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-family:'Bricolage Grotesque',sans-serif;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);margin-bottom:9px;font-weight:700}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.74rem;color:#4a4d43}
+footer a:hover{color:var(--rust)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.54rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Bricolage Grotesque',sans-serif;font-size:1.5rem;font-weight:600;padding:13px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--olive);color:#fff;padding:12px 18px;border-radius:4px;font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.85s cubic-bezier(.2,.75,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1020px){
+  .links{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:430px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .repair .in,.mat{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.3rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">SECOND THREAD<span>Repair · Reuse · Natural dye</span></a>
+    <nav class="links"><a href="#shop">Shop</a><a href="#repair">Repairs</a><a href="#materials">Materials</a><a href="#impact">Impact</a></nav>
+    <div class="navr"><a href="#" class="hide" style="font-size:.7rem">Journal</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Shop</a><a href="#repair">Repairs</a><a href="#materials">Materials</a><a href="#impact">Impact</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Deadstock · Natural dye · Free repairs</div>
+      <h1 class="rev-in" style="margin-top:12px">Clothes with<br>a past, and<br><em>a future.</em></h1>
+      <p class="rev-in">Made from deadstock and recycled fibre, dyed with madder, indigo and onion skin. Nothing is landfill by design, and every repair is free, for as long as you own it.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Shop the collection →</a><a href="#repair" class="btn o">How repairs work</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Naturally dyed clothing" width="800" height="900"></div>
+      <div class="patch">Repair<br>included<small>Forever</small></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(20px,3vw,30px)">
+    <div class="strip rev-in">
+      <div><b>Free repairs</b><small>For life, any fault</small></div>
+      <div><b>Deadstock</b><small>84% of our fabric</small></div>
+      <div><b>Plant dyes</b><small>No azo, no chrome</small></div>
+      <div><b>Traceable</b><small>Mill listed per style</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag">Autumn release</div><h2>Four pieces,<br>undyed and dyed.</h2><p>Cut in Portugal from deadstock cotton and recycled wool. The colours come from plants, so they will shift with washing.</p></div>
+    <div class="grid">
+      <article class="p rev-in"><div class="ph"><span class="dye">Madder root</span><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=500&q=80" alt="Rust overshirt" loading="lazy"></div><div class="b"><h3>The Work Shirt</h3><div class="fabric">Deadstock cotton twill · rust</div><div class="foot"><span class="pr">€128</span><button class="add" data-n="The Work Shirt">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="dye">Indigo</span><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=500&q=80" alt="Indigo jacket" loading="lazy"></div><div class="b"><h3>The Chore Coat</h3><div class="fabric">Recycled wool blend · indigo</div><div class="foot"><span class="pr">€218</span><button class="add" data-n="The Chore Coat">Add</button></div></div></article>
+      <article class="p rev-in"><div class="ph"><span class="dye">Undyed</span><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=500&q=80" alt="Undyed knit" loading="lazy"></div><div class="b"><h3>The Plain Knit</h3><div class="fabric">Recycled lambswool · oatmeal</div><div class="foot"><span class="pr">€148</span><button class="add" data-n="The Plain Knit">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="repair" id="repair">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:#c9d3b8">Repairs</div>
+      <h2 style="margin-top:8px">Send it back,<br>we make it<br>wearable again.</h2>
+      <p>Not a patch-and-hope service. We re-knit, re-stitch, replace buttons and re-darn holes, then send it back with a note about what was done.</p>
+      <div class="rtable">
+        <div><span>Hole or tear</span><b>Free</b></div>
+        <div><span>Zip replacement</span><b>Free</b></div>
+        <div><span>Button / hardware</span><b>Free</b></div>
+        <div><span>Re-dye (new colour)</span><b>€18</b></div>
+        <div><span>Resize waist</span><b>€34</b></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=800&q=80" alt="Visible mending" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="materials">
+  <div class="wrap mat">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Fabric swatches" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Materials</div>
+      <h2 style="margin-top:8px">Where it<br>comes from.</h2>
+      <p>Every style lists its mill, its fibre content and its dye. If we cannot trace it, we do not use it.</p>
+      <div class="mlist">
+        <div class="mrow"><div><b>Deadstock cotton</b><small>Guimarães, Portugal</small></div><span class="pct">54%</span></div>
+        <div class="mrow"><div><b>Recycled wool</b><small>Prato, Italy</small></div><span class="pct">30%</span></div>
+        <div class="mrow"><div><b>Organic linen</b><small>Normandy, France</small></div><span class="pct">12%</span></div>
+        <div class="mrow"><div><b>Recycled polyester</b><small>Thread from bottles</small></div><span class="pct">4%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact" style="padding-top:0">
+  <div class="wrap">
+    <div class="impact rev-in">
+      <h3>What one piece saves</h3>
+      <p class="s">Compared with a new conventionally made shirt. Slide to see the difference across a wardrobe.</p>
+      <div class="row"><span>Pieces</span><span id="pLabel">1 piece</span></div>
+      <input type="range" id="pieces" min="1" max="20" step="1" value="1" aria-label="Number of pieces">
+      <div class="out">
+        <div><b id="water">2,400 L</b><small>Water saved</small></div>
+        <div><b id="co2">6.1 kg</b><small>CO₂ avoided</small></div>
+        <div><b id="waste">0.4 kg</b><small>Textile diverted</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Sent a jumper back with a hole in the elbow and got it returned darned in a colour that looks intentional. Free.”</p><b>— Sara, Utrecht</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“The indigo has faded beautifully over two years. It looks better now than when it arrived.”</p><b>— Michiel, Ghent</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“Sizing is generous, so size down if you are between. The fabric is worth it.”</p><b>— Alba, Barcelona</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag" style="color:#f7d9c9">The mending letter</div>
+    <h2 style="margin-top:10px">One repair,<br>one story, monthly.</h2>
+    <p>What came back to the workshop, how we fixed it, and what is new. No urgency, no sales countdown.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">Monthly. Written by the workshop.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.9rem">SECOND THREAD<span>Repair · Reuse · Natural dye</span></div><p>Clothing from deadstock, cut in Portugal. Repaired free, for life.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Shirts</a></li><li><a href="#shop">Outerwear</a></li><li><a href="#shop">Knitwear</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#repair">Repairs</a></li><li><a href="#materials">Materials</a></li><li><a href="#impact">Impact</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Repair form</a></li><li><a href="#">Sizing</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Second Thread</span><span>Utrecht · Wear it longer</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+  const pr = document.getElementById('pieces');
+  function impact(){
+    const n = Number(pr.value);
+    document.getElementById('pLabel').textContent = n + (n === 1 ? ' piece' : ' pieces');
+    document.getElementById('water').textContent = (n * 2400).toLocaleString('en-US') + ' L';
+    document.getElementById('co2').textContent = (n * 6.1).toFixed(1) + ' kg';
+    document.getElementById('waste').textContent = (n * 0.4).toFixed(1) + ' kg';
+  }
+  pr.addEventListener('input', impact); impact();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Welcome. Next letter at the end of the month.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

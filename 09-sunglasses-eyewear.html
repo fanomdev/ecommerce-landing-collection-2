@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLSTICE — Sunglasses for Long Afternoons</title>
+<meta name="description" content="SOLSTICE makes acetate sunglasses with polarised lenses, hand-polished in Italy. Two-year lens guarantee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#2b1725;--plum2:#3a1f31;--coral:#ff7a45;--sand:#ffd9a0;--cream:#fff4e6;--rose:#e8607a;--line:rgba(255,217,160,.25)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--plum);font-family:'Karla',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Abril Fatface',serif;font-weight:400;line-height:1.02;letter-spacing:.005em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.35s}
+header.solid{background:rgba(255,244,230,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(43,23,37,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Abril Fatface',serif;font-size:1.4rem;letter-spacing:.06em}
+.links{display:flex;gap:30px}
+.links a{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--coral);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;align-items:center;gap:16px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.navr .bag{background:var(--plum);color:var(--cream);padding:10px 16px}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--plum);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{position:relative;padding:110px 0 0;overflow:hidden;background:linear-gradient(160deg,#ffe6c2 0%,#ffc79a 38%,#ff9d74 68%,#ff7a45 100%)}
+.hero::before{content:"";position:absolute;width:70vw;height:70vw;border-radius:50%;background:rgba(255,255,255,.22);top:-30vw;left:-10vw}
+.hero .in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(10px,3vw,40px);align-items:center;min-height:min(84vh,780px)}
+.hero .tag{color:var(--plum);opacity:.75}
+.hero h1{font-size:clamp(3.4rem,10vw,8.2rem);color:var(--plum);line-height:.88;margin-top:16px}
+.hero h1 .it{font-style:italic;color:#8f2f3f}
+.hero p{max-width:34ch;margin:22px 0 30px;font-size:.96rem;color:#4a2a26;font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pill{background:var(--plum);color:var(--cream);padding:16px 30px;border-radius:99px;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;border:2px solid var(--plum);transition:.3s;display:inline-flex;gap:9px;align-items:center}
+.pill:hover{background:transparent;color:var(--plum)}
+.pill.o{background:transparent;color:var(--plum)}
+.pill.o:hover{background:var(--plum);color:var(--cream)}
+.hero-vis{position:relative;display:grid;place-items:center;min-height:380px}
+.sun{position:absolute;width:min(430px,80%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffe9b0 0%,#ffc46b 42%,#ff8a5c 72%,transparent 74%);top:6%}
+.hero-vis img{position:relative;width:min(430px,92%);aspect-ratio:1/1;object-fit:cover;border-radius:50%;mix-blend-mode:multiply;filter:contrast(1.08)}
+.hero-vis .tag2{position:absolute;bottom:12%;right:2%;background:var(--cream);border-radius:99px;padding:10px 18px;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;transform:rotate(-6deg);box-shadow:0 14px 26px -18px rgba(43,23,37,.7)}
+/* poster band */
+.pband{background:var(--plum);color:var(--sand);padding:14px 0;overflow:hidden}
+.pband .t{display:flex;width:max-content;animation:mv 30s linear infinite;gap:0}
+.pband span{font-family:'Abril Fatface',serif;font-size:1rem;padding:0 24px;white-space:nowrap;letter-spacing:.06em;display:flex;align-items:center;gap:24px}
+.pband span::after{content:"✳";color:var(--coral);font-size:.9rem}
+@keyframes mv{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(56px,8vw,100px) 0}
+.head{text-align:center;max-width:600px;margin:0 auto clamp(32px,5vw,54px)}
+.head h2{font-size:clamp(2.2rem,5.2vw,3.8rem);margin:14px 0 12px}
+.head p{font-size:.9rem;color:#6b4a42}
+/* filters */
+.filters{display:flex;justify-content:center;gap:8px;margin-bottom:34px;flex-wrap:wrap}
+.f{background:none;border:1.5px solid rgba(43,23,37,.25);border-radius:99px;padding:9px 18px;font-family:'Karla',sans-serif;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:.25s}
+.f:hover,.f.on{background:var(--plum);color:var(--cream);border-color:var(--plum)}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,30px)}
+.card{background:#fffaf2;border:1px solid rgba(43,23,37,.12);border-radius:6px;overflow:hidden;transition:.35s;position:relative}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -34px rgba(43,23,37,.55)}
+.card .ph{position:relative;aspect-ratio:4/3.2;overflow:hidden;background:var(--sand)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.card:hover .ph img{transform:scale(1.06)}
+.card .shape{position:absolute;top:10px;left:10px;background:var(--cream);border-radius:99px;padding:5px 11px;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.card .b{padding:18px}
+.card h3{font-size:1.28rem}
+.card .desc{font-size:.76rem;color:#75584f;margin:5px 0 14px}
+.lenses{display:flex;gap:6px;margin-bottom:14px}
+.lens{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(43,23,37,.18);cursor:pointer;transition:.2s}
+.lens:hover,.lens.on{box-shadow:0 0 0 2px var(--plum);transform:scale(1.1)}
+.card .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(43,23,37,.1);padding-top:13px}
+.card .pr{font-weight:700;font-size:.92rem}
+.card .add{background:var(--coral);color:var(--plum);border:0;border-radius:99px;padding:9px 16px;font-family:'Karla',sans-serif;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:.25s}
+.card .add:hover{background:var(--plum);color:var(--cream)}
+/* film strip */
+.strip{background:var(--plum2);color:var(--cream);padding:clamp(50px,7vw,86px) 0;overflow:hidden}
+.strip .row{display:flex;gap:16px;overflow-x:auto;padding:6px 0 20px;scroll-snap-type:x mandatory}
+.strip .frame{flex:0 0 clamp(200px,26vw,300px);scroll-snap-align:start;position:relative}
+.strip .frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;filter:saturate(1.1)}
+.strip .frame span{display:block;margin-top:9px;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sand)}
+.strip h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:24px;color:var(--cream)}
+.strip h2 em{font-style:italic;color:var(--coral)}
+/* quiz */
+.find{background:linear-gradient(180deg,#ffe6c2,#ffd0a8);border-block:1px solid rgba(43,23,37,.12)}
+.find .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,70px);align-items:center}
+.find h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.find p{font-size:.9rem;color:#6b4a42;margin:16px 0 24px;max-width:40ch}
+.qbox{background:#fffaf2;border-radius:10px;padding:clamp(20px,3vw,32px);box-shadow:0 26px 50px -40px rgba(43,23,37,.6)}
+.qbox .step{font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--coral)}
+.qbox h3{font-size:1.35rem;margin:8px 0 16px;font-family:'Karla',sans-serif;font-weight:700;letter-spacing:-.01em}
+.opts{display:grid;gap:9px;margin-bottom:16px}
+.opt{border:1.5px solid rgba(43,23,37,.18);background:none;border-radius:8px;padding:12px 14px;text-align:left;font-family:'Karla',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:.2s;color:var(--plum)}
+.opt:hover{border-color:var(--plum);background:#ffeeda}
+.opt.sel{background:var(--plum);color:var(--cream);border-color:var(--plum)}
+.result{font-size:.82rem;font-weight:600;min-height:22px;color:#8f2f3f}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:2px solid var(--plum);padding-top:18px}
+.rev .st{color:var(--coral);letter-spacing:3px;font-size:.9rem}
+.rev p{font-size:.86rem;margin:10px 0 12px;color:#4a2a26}
+.rev b{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}
+/* news */
+.news{background:var(--plum);color:var(--cream);padding:clamp(50px,7vw,84px) 0;text-align:center}
+.news h2{font-size:clamp(2rem,4.6vw,3.4rem);color:var(--cream);margin-bottom:12px}
+.news p{color:var(--sand);font-size:.88rem;margin-bottom:26px}
+.form{display:flex;max-width:430px;margin:0 auto;background:var(--cream);border-radius:99px;overflow:hidden;padding:5px}
+.form input{flex:1;border:0;background:none;padding:12px 16px;font-family:'Karla',sans-serif;font-size:.84rem;outline:none;color:var(--plum)}
+.form button{background:var(--coral);color:var(--plum);border:0;border-radius:99px;padding:0 22px;font-family:'Karla',sans-serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;cursor:pointer}
+.msg{font-size:.66rem;color:var(--sand);margin-top:12px}
+footer{padding:clamp(40px,6vw,64px) 0 24px}
+footer .cols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:28px;padding-bottom:32px;border-bottom:1px solid rgba(43,23,37,.14)}
+footer .b{font-family:'Abril Fatface',serif;font-size:1.15rem}
+footer p{font-size:.76rem;color:#77574e;margin-top:10px;max-width:28ch}
+footer h4{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:7px;font-size:.78rem;color:#5b3d37}
+footer a:hover{color:var(--coral)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;font-size:.62rem;color:#8a6a60;letter-spacing:.08em}
+.sheet{position:fixed;inset:0;background:var(--cream);z-index:70;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1);padding:90px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Abril Fatface',serif;font-size:1.9rem;padding:13px 0;border-bottom:1px solid rgba(43,23,37,.14)}
+.sheet .x{position:absolute;top:22px;right:24px;border:0;background:none;font-size:1.5rem;cursor:pointer;color:var(--plum)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--plum);color:var(--cream);border-radius:99px;padding:13px 22px;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(22px);transition:.85s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .hero-vis{order:-1;min-height:320px}
+  .grid{grid-template-columns:1fr 1fr}
+  .find .in{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:3.2rem}
+  footer .cols{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">SOLSTICE</a>
+    <nav class="links"><a href="#shop">Shop</a><a href="#look">Lookbook</a><a href="#find">Find your frame</a><a href="#reviews">Reviews</a></nav>
+    <div class="navr"><a href="#" class="hide">Stores</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Shop</a><a href="#look">Lookbook</a><a href="#find">Find your frame</a><a href="#reviews">Reviews</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Summer, extended</div>
+      <h1 class="rev-in">Long<br>afternoons<br><span class="it">need big lenses.</span></h1>
+      <p class="rev-in">Hand-polished Italian acetate, polarised glass, and a hinge that survives being thrown in a bag. Built for the kind of day that ends in a garden.</p>
+      <div class="cta rev-in"><a href="#shop" class="pill">Shop sunglasses →</a><a href="#find" class="pill o">Find your frame</a></div>
+    </div>
+    <div class="hero-vis rev-in">
+      <div class="sun" aria-hidden="true"></div>
+      <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80" alt="Model wearing tortoise sunglasses" width="800" height="800">
+      <div class="tag2">The Noon, tortoise</div>
+    </div>
+  </div>
+</section>
+
+<div class="pband" aria-hidden="true"><div class="t">
+  <span>Polarised glass</span><span>Italian acetate</span><span>2-year lens guarantee</span><span>Free adjustments</span><span>Sun, longer</span>
+  <span>Polarised glass</span><span>Italian acetate</span><span>2-year lens guarantee</span><span>Free adjustments</span><span>Sun, longer</span>
+</div></div>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag" style="color:#8f2f3f">The collection</div><h2>Six frames.<br>One long summer.</h2><p>Every pair comes with a hard case, a cloth, and free annual adjustments for the life of the frame.</p></div>
+    <div class="filters" id="filters"><button class="f on" data-f="all">All frames</button><button class="f" data-f="round">Round</button><button class="f" data-f="square">Square</button><button class="f" data-f="cat">Cat-eye</button></div>
+    <div class="grid" id="grid">
+      <article class="card rev-in" data-cat="square"><div class="ph"><span class="shape">Square</span><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80" alt="Noon square sunglasses" loading="lazy"></div><div class="b"><h3>The Noon</h3><div class="desc">Tortoise · polarised brown</div><div class="lenses"><span class="lens on" style="background:#7a4b23"></span><span class="lens" style="background:#2b1725"></span><span class="lens" style="background:#7f8f6a"></span></div><div class="row"><span class="pr">€185</span><button class="add" data-n="The Noon">Add to bag</button></div></div></article>
+      <article class="card rev-in" data-cat="round"><div class="ph"><span class="shape">Round</span><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=80" alt="Marlowe round sunglasses" loading="lazy"></div><div class="b"><h3>The Marlowe</h3><div class="desc">Gold wire · green G15</div><div class="lenses"><span class="lens on" style="background:#3f5443"></span><span class="lens" style="background:#6b5a4b"></span><span class="lens" style="background:#2b1725"></span></div><div class="row"><span class="pr">€165</span><button class="add" data-n="The Marlowe">Add to bag</button></div></div></article>
+      <article class="card rev-in" data-cat="cat"><div class="ph"><span class="shape">Cat-eye</span><img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=700&q=80" alt="Vesper cat-eye sunglasses" loading="lazy"></div><div class="b"><h3>The Vesper</h3><div class="desc">Honey acetate · rose lens</div><div class="lenses"><span class="lens on" style="background:#c46a72"></span><span class="lens" style="background:#7a4b23"></span><span class="lens" style="background:#2b1725"></span></div><div class="row"><span class="pr">€195</span><button class="add" data-n="The Vesper">Add to bag</button></div></div></article>
+      <article class="card rev-in" data-cat="round"><div class="ph"><span class="shape">Round</span><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=80" alt="Dune round sunglasses" loading="lazy"></div><div class="b"><h3>The Dune</h3><div class="desc">Sand acetate · amber</div><div class="lenses"><span class="lens on" style="background:#b5732f"></span><span class="lens" style="background:#3f5443"></span><span class="lens" style="background:#6b5a4b"></span></div><div class="row"><span class="pr">€175</span><button class="add" data-n="The Dune">Add to bag</button></div></div></article>
+      <article class="card rev-in" data-cat="square"><div class="ph"><span class="shape">Square</span><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80" alt="Riviera square sunglasses" loading="lazy"></div><div class="b"><h3>The Riviera</h3><div class="desc">Black acetate · grey polar</div><div class="lenses"><span class="lens on" style="background:#2b1725"></span><span class="lens" style="background:#7a4b23"></span></div><div class="row"><span class="pr">€185</span><button class="add" data-n="The Riviera">Add to bag</button></div></div></article>
+      <article class="card rev-in" data-cat="cat"><div class="ph"><span class="shape">Cat-eye</span><img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=700&q=80" alt="Fable cat-eye sunglasses" loading="lazy"></div><div class="b"><h3>The Fable</h3><div class="desc">Milk acetate · blue mirror</div><div class="lenses"><span class="lens on" style="background:#5b7a93"></span><span class="lens" style="background:#c46a72"></span></div><div class="row"><span class="pr">€205</span><button class="add" data-n="The Fable">Add to bag</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="strip" id="look">
+  <div class="wrap">
+    <h2 class="rev-in">Shot on <em>35mm</em> in Marseille.</h2>
+    <div class="row">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80" alt="Lookbook frame one" loading="lazy"><span>01 / The Noon</span></div>
+      <div class="frame"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80" alt="Lookbook frame two" loading="lazy"><span>02 / The Marlowe</span></div>
+      <div class="frame"><img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=600&q=80" alt="Lookbook frame three" loading="lazy"><span>03 / The Vesper</span></div>
+      <div class="frame"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80" alt="Lookbook frame four" loading="lazy"><span>04 / The Riviera</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="find" id="find">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:#8f2f3f">Fit finder</div>
+      <h2 style="margin-top:12px">Two questions.<br>One frame.</h2>
+      <p>Face shape is mostly marketing — we care about how wide you need the bridge and how much lens you want. Answer two things and we will tell you which way to look.</p>
+      <p style="font-weight:600;color:var(--plum)">Not sure? Our shop will adjust any pair free, forever.</p>
+    </div>
+    <div class="qbox rev-in">
+      <div class="step">Question 01 / 02</div>
+      <h3>How much coverage do you want?</h3>
+      <div class="opts" id="q1">
+        <button class="opt" data-v="big">Big — I want to disappear behind them</button>
+        <button class="opt" data-v="mid">Medium — visible, but shaded</button>
+        <button class="opt" data-v="small">Small — barely there</button>
+      </div>
+      <div class="step">Question 02 / 02</div>
+      <h3 style="margin-top:10px">Which sounds more like you?</h3>
+      <div class="opts" id="q2">
+        <button class="opt" data-v="classic">Classic, tidy, timeless</button>
+        <button class="opt" data-v="bold">A little odd, on purpose</button>
+      </div>
+      <div class="result" id="res"></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="head rev-in"><div class="tag" style="color:#8f2f3f">1,480 reviews</div><h2>Four years,<br>one pair.</h2></div>
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“I have sat on these twice. The hinge is still perfect and the lenses have one scratch, which was my fault.”</p><b>— Clara, Lisbon</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“First pair of sunglasses where the lenses are actually dark enough for a real summer. The polarising is obvious on water.”</p><b>— Idris, Brighton</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“The Vesper is a bold shape and I was nervous. Two weeks later, three friends have bought them.”</p><b>— Marie, Lyon</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap rev-in">
+    <div class="tag" style="color:var(--coral)">Later, in June</div>
+    <h2 style="margin-top:12px">New frames land in June.</h2>
+    <p>Get the lookbook and first access. Two emails a season, nothing else.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Join</button></form>
+    <div class="msg" id="msg">We will only write when there is something worth wearing.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="b">SOLSTICE</div><p>Italian acetate, polarised glass, and a shop in Marseille that will adjust them for free.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">All frames</a></li><li><a href="#shop">Round</a></li><li><a href="#shop">Square</a></li><li><a href="#shop">Cat-eye</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#find">Fit finder</a></li><li><a href="#">Lens guide</a></li><li><a href="#">Returns</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#look">Lookbook</a></li><li><a href="#">Materials</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Solstice Eyewear</span><span>Marseille · Since 2018</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 24);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag');
+  let n = 0, t;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added to bag';
+    toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1800);
+  }));
+
+  document.querySelectorAll('.lens').forEach(l => l.addEventListener('click', e => {
+    e.stopPropagation();
+    l.parentNode.querySelectorAll('.lens').forEach(x => x.classList.remove('on'));
+    l.classList.add('on');
+  }));
+
+  document.querySelectorAll('.f').forEach(f => f.addEventListener('click', () => {
+    document.querySelectorAll('.f').forEach(x => x.classList.remove('on'));
+    f.classList.add('on');
+    document.querySelectorAll('.card').forEach(c => {
+      c.style.display = (f.dataset.f === 'all' || c.dataset.cat === f.dataset.f) ? '' : 'none';
+    });
+  }));
+
+  // fit finder
+  const answers = {};
+  const res = document.getElementById('res');
+  function evaluate(){
+    if (!answers.q1 || !answers.q2) return;
+    let frame = 'The Noon';
+    if (answers.q1 === 'big' && answers.q2 === 'classic') frame = 'The Riviera — big square, quiet finish';
+    else if (answers.q1 === 'big' && answers.q2 === 'bold') frame = 'The Vesper — cat-eye with a real lens';
+    else if (answers.q1 === 'mid' && answers.q2 === 'classic') frame = 'The Noon — the tortoise square';
+    else if (answers.q1 === 'mid' && answers.q2 === 'bold') frame = 'The Fable — milk acetate, blue mirror';
+    else if (answers.q1 === 'small' && answers.q2 === 'classic') frame = 'The Marlowe — gold wire, green G15';
+    else frame = 'The Dune — small round, amber lens';
+    res.textContent = 'Your frame: ' + frame;
+  }
+  document.querySelectorAll('#q1 .opt').forEach(o => o.addEventListener('click', () => {
+    document.querySelectorAll('#q1 .opt').forEach(x => x.classList.remove('sel'));
+    o.classList.add('sel'); answers.q1 = o.dataset.v; evaluate();
+  }));
+  document.querySelectorAll('#q2 .opt').forEach(o => o.addEventListener('click', () => {
+    document.querySelectorAll('#q2 .opt').forEach(x => x.classList.remove('sel'));
+    o.classList.add('sel'); answers.q2 = o.dataset.v; evaluate();
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'You are on the list. June lookbook, first.' : 'That email looks off — try again?';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

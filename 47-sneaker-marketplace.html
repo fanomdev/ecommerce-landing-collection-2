@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLE SEARCH — Sneakers, Verified and Priced Honestly</title>
+<meta name="description" content="Sole Search is a marketplace for new and worn sneakers. Every pair authenticated, every price shown with the last sale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f4f2;--white:#fdfdfc;--ink:#101014;--blue:#2b4bff;--blue-lt:#c9d2ff;--lime:#d8f24a;--dim:#85858e;--line:#e2e2de;--good:#2d8a5c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Sora',sans-serif;font-weight:600;line-height:1.06;letter-spacing:-.035em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3.6vw,40px)}
+.tag{font-family:'Sora',sans-serif;font-size:.54rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.tick{background:var(--ink);color:var(--blue-lt);overflow:hidden;white-space:nowrap;padding:7px 0;font-family:'Sora',sans-serif;font-size:.58rem;letter-spacing:.1em;position:relative;z-index:60}
+.tick .t{display:inline-block;animation:mq 40s linear infinite}
+.tick span{padding:0 16px}
+.tick b{color:var(--lime);font-weight:500}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header{position:fixed;top:27px;left:0;right:0;z-index:50;transition:.4s}
+header.solid{top:0;background:rgba(253,253,252,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:'Sora',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.03em;display:flex;align-items:center;gap:7px}
+.brand .d{width:9px;height:9px;background:var(--blue);display:inline-block;border-radius:2px;transform:rotate(45deg)}
+.links{display:flex;gap:24px}
+.links a{font-size:.72rem;color:#4a4a52;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--blue);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:10px;align-items:center}
+.navr .sell{background:var(--blue);color:#fff;padding:9px 15px;border-radius:7px;font-size:.6rem;font-weight:500;letter-spacing:.06em}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+.hero{padding:clamp(106px,12vw,154px) 0 clamp(24px,4vw,40px);position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(20px,4vw,46px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.6vw,5.2rem);margin-top:10px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{max-width:38ch;color:#4a4a52;margin:18px 0 22px;font-size:.94rem}
+.searchbar{display:flex;max-width:460px;background:var(--white);border:1.5px solid var(--ink);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.searchbar input{flex:1;border:0;background:none;padding:12px 14px;font-family:'Inter',sans-serif;font-size:.84rem;outline:none}
+.searchbar button{background:var(--ink);color:#fff;border:0;padding:0 17px;font-family:'Sora',sans-serif;font-size:.56rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.searchbar button:hover{background:var(--blue)}
+.quick{display:flex;gap:6px;flex-wrap:wrap;font-size:.6rem;align-items:center;color:var(--dim)}
+.quick a{border:1px solid var(--line);background:var(--white);padding:4px 9px;border-radius:99px;color:#4a4a52}
+.quick a:hover{border-color:var(--ink);color:var(--ink)}
+.vis{position:relative}
+.vis .ph{aspect-ratio:4/3.6;overflow:hidden;border-radius:12px;background:#e6e7e2}
+.vis .ph img{width:100%;height:100%;object-fit:cover;transition:1.1s}
+.vis:hover .ph img{transform:scale(1.04)}
+.vis .card{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(253,253,252,.96);border:1px solid var(--line);border-radius:9px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center}
+.vis .card .n{font-family:'Sora',sans-serif;font-size:.76rem;font-weight:600;display:block}
+.vis .card small{font-size:.56rem;color:var(--dim)}
+.vis .card .p{text-align:right}
+.vis .card .p b{font-family:'Sora',sans-serif;font-size:.9rem;display:block}
+.vis .card .p span{font-size:.5rem;color:var(--good);letter-spacing:.06em}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--white)}
+.strip div{padding:16px;border-right:1px solid var(--line);text-align:center}
+.strip div:last-child{border-right:0}
+.strip b{font-family:'Sora',sans-serif;font-size:.94rem;font-weight:600;display:block}
+.strip small{font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(44px,6.5vw,80px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.head h2{font-size:clamp(1.8rem,4.4vw,2.9rem)}
+.head p{max-width:32ch;color:var(--dim);font-size:.82rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.chips button{background:var(--white);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-family:'Inter',sans-serif;font-size:.6rem;color:#4a4a52;cursor:pointer;transition:.2s}
+.chips button:hover{border-color:var(--ink)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.8vw,16px)}
+.s{background:var(--white);border:1px solid var(--line);border-radius:11px;overflow:hidden;transition:.28s;display:flex;flex-direction:column}
+.s:hover{transform:translateY(-4px);box-shadow:0 20px 34px -32px rgba(16,16,20,.35);border-color:#cfd0c9}
+.s .ph{aspect-ratio:4/3.4;overflow:hidden;background:#ececeb;position:relative}
+.s .ph img{width:100%;height:100%;object-fit:cover;transition:.9s}
+.s:hover .ph img{transform:scale(1.05)}
+.s .cond{position:absolute;top:8px;left:8px;background:rgba(253,253,252,.95);border-radius:99px;padding:3px 8px;font-size:.46rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
+.s .b{padding:13px;flex:1;display:flex;flex-direction:column}
+.s h3{font-size:.9rem;letter-spacing:-.02em}
+.s .sz{font-size:.58rem;color:var(--dim);margin:2px 0 9px}
+.s .stats{display:flex;gap:10px;font-size:.54rem;color:var(--dim);border-top:1px solid var(--line);padding-top:8px;margin-bottom:9px}
+.s .stats b{color:var(--ink);font-weight:500}
+.s .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.s .pr{font-family:'Sora',sans-serif;font-weight:600;font-size:.94rem}
+.s .add{background:none;border:0;color:var(--blue);font-family:'Inter',sans-serif;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;cursor:pointer}
+.s .add:hover{color:var(--ink)}
+.how{background:var(--ink);color:#eceef0}
+.how .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,54px);align-items:center}
+.how h2{color:#f5f6f7;font-size:clamp(1.8rem,4.2vw,2.9rem)}
+.how p{color:#a9aeb6;font-size:.9rem;margin-top:12px;max-width:38ch}
+.hsteps{margin-top:18px;border-top:1px solid #2f3138}
+.hsteps div{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #2f3138;font-size:.78rem;color:#c4c8ce;align-items:baseline}
+.hsteps b{color:var(--lime);font-family:'Sora',sans-serif;font-size:.62rem;letter-spacing:.06em;min-width:20px}
+.how .pic{aspect-ratio:4/4.2;overflow:hidden;border-radius:10px}
+.how .pic img{width:100%;height:100%;object-fit:cover}
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px);align-items:center}
+.asks h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:10px}
+.asks p{color:#4a4a52;font-size:.86rem;max-width:38ch;margin-bottom:14px}
+.ask{border:1px solid var(--line);background:var(--white);border-radius:9px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ask .l b{font-family:'Sora',sans-serif;font-size:.76rem;display:block}
+.ask .l small{font-size:.56rem;color:var(--dim)}
+.ask .r{font-family:'Sora',sans-serif;font-size:.84rem;font-weight:600}
+.ask .r span{display:block;font-family:'Inter',sans-serif;font-size:.48rem;color:var(--good);text-align:right;letter-spacing:.06em}
+.asks .pic{aspect-ratio:1/1;overflow:hidden;border-radius:10px}
+.asks .pic img{width:100%;height:100%;object-fit:cover}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rev{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:16px}
+.rev .st{color:var(--blue);letter-spacing:1px;font-size:.72rem}
+.rev p{font-size:.8rem;color:#4a4a52;margin:7px 0 9px}
+.rev b{font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:var(--lime)}
+.final h2{font-size:clamp(1.8rem,4.8vw,3.2rem);max-width:20ch;margin:0 auto 12px}
+.final p{color:#2c3410;max-width:44ch;margin:0 auto 20px;font-size:.86rem}
+.form{display:flex;max-width:420px;margin:0 auto;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper)}
+.form input{flex:1;background:none;border:0;padding:11px 14px;font-family:'Inter',sans-serif;font-size:.82rem;outline:none}
+.form button{background:var(--ink);color:#fff;border:0;padding:0 18px;font-family:'Sora',sans-serif;font-size:.52rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.msg{font-size:.62rem;color:#2c3410;margin-top:10px}
+footer{padding:34px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+footer p{font-size:.72rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-family:'Sora',sans-serif;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:9px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.73rem;color:#4a4a52}
+footer a:hover{color:var(--blue)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.54rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--white);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:600;letter-spacing:-.03em;padding:13px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:#fff;border-radius:8px;padding:12px 18px;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1020px){
+  .links{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .how .in,.asks{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.3rem}
+  footer .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="tick"><div class="t" id="tk">
+  <span>AJ1 Chicago — €420 <b>▲ 4%</b></span><span>·</span><span>Dunk Low — €112 <b>▼ 2%</b></span><span>·</span><span>990v6 — €168 <b>▲ 1%</b></span><span>·</span><span>Samba OG — €96 <b>▲ 6%</b></span><span>·</span>
+  <span>AJ1 Chicago — €420 <b>▲ 4%</b></span><span>·</span><span>Dunk Low — €112 <b>▼ 2%</b></span><span>·</span><span>990v6 — €168 <b>▲ 1%</b></span><span>·</span><span>Samba OG — €96 <b>▲ 6%</b></span><span>·</span>
+</div></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="d"></span>SOLE SEARCH</a>
+    <nav class="links"><a href="#stock">Stock</a><a href="#how">How it works</a><a href="#asks">Asks</a><a href="#reviews">Buyers</a></nav>
+    <div class="navr"><a href="#asks" class="sell">Sell a pair</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#stock">Stock</a><a href="#how">How it works</a><a href="#asks">Asks</a><a href="#reviews">Buyers</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">Authenticated · Last-sale pricing</div>
+      <h1 class="rev-in" style="margin-top:10px">Know the<br>price before<br>you <em>ask.</em></h1>
+      <p class="rev-in">Every listing shows what the pair actually sold for last week, plus a real photo of the pair you would receive. No stock images, no "market price".</p>
+      <form class="searchbar rev-in" id="search"><input type="text" id="q" placeholder="Search a model, colourway or size" aria-label="Search sneakers"><button type="submit">Search</button></form>
+      <div class="quick rev-in"><span>Trending:</span><a href="#stock">AJ1</a><a href="#stock">Dunk Low</a><a href="#stock">Samba</a><a href="#stock">990v6</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80" alt="Sneakers on a shelf" width="800" height="720"></div>
+      <div class="card"><div><span class="n">Dunk Low · Panda</span><small>UK 9 · worn twice</small></div><div class="p"><b>€112</b><span>▼ 2% this week</span></div></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(20px,3vw,30px)">
+    <div class="strip rev-in">
+      <div><b>1,240</b><small>Pairs listed</small></div>
+      <div><b>48 h</b><small>Authentication</small></div>
+      <div><b>0%</b><small>Buyer fees</small></div>
+      <div><b>14 days</b><small>Returns</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="stock">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">In stock now</div><h2 style="margin-top:8px">Six pairs</h2></div><p>Prices include authentication and shipping. Sizes in UK.</p></div>
+    <div class="chips rev-in" id="chips">
+      <button class="on" data-s="all">All sizes</button>
+      <button data-s="8">UK 8</button>
+      <button data-s="9">UK 9</button>
+      <button data-s="10">UK 10</button>
+      <button data-s="11">UK 11</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="s rev-in" data-size="9"><div class="ph"><span class="cond">New</span><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80" alt="Air Jordan 1" loading="lazy"></div><div class="b"><h3>Air Jordan 1 High</h3><div class="sz">Chicago · UK 9 · with box</div><div class="stats"><span>Last sale <b>€440</b></span><span>7 days</span></div><div class="foot"><span class="pr">€420</span><button class="add" data-n="AJ1 Chicago UK9">Buy now</button></div></div></article>
+      <article class="s rev-in" data-size="10"><div class="ph"><span class="cond">Worn twice</span><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=80" alt="Nike Dunk Low" loading="lazy"></div><div class="b"><h3>Dunk Low</h3><div class="sz">Panda · UK 10 · no box</div><div class="stats"><span>Last sale <b>€118</b></span><span>3 days</span></div><div class="foot"><span class="pr">€112</span><button class="add" data-n="Dunk Low Panda UK10">Buy now</button></div></div></article>
+      <article class="s rev-in" data-size="8"><div class="ph"><span class="cond">New</span><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=500&q=80" alt="Adidas Samba" loading="lazy"></div><div class="b"><h3>Samba OG</h3><div class="sz">White / black · UK 8</div><div class="stats"><span>Last sale <b>€92</b></span><span>1 day</span></div><div class="foot"><span class="pr">€96</span><button class="add" data-n="Samba OG UK8">Buy now</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:var(--lime)">How it works</div>
+      <h2 style="margin-top:8px">Bought, checked,<br>then paid.</h2>
+      <p>Sellers send to us, not to you. We check the pair, photograph it, then ship. If it is not right, it never reaches a buyer.</p>
+      <div class="hsteps">
+        <div><b>01</b><span>Seller ships to the authentication centre within 48 hours.</span></div>
+        <div><b>02</b><span>We check stitching, sole, labels and box, and photograph everything.</span></div>
+        <div><b>03</b><span>You get the real photos before the pair leaves us.</span></div>
+        <div><b>04</b><span>14 days to return it, for any reason, for a full refund.</span></div>
+      </div>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80" alt="Sneaker authentication" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="asks">
+  <div class="wrap asks">
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=800&q=80" alt="Sneakers in a box" loading="lazy"></div>
+    <div class="rev-in">
+      <div class="tag">Sell</div>
+      <h2 style="margin-top:8px">What we are<br>asking for.</h2>
+      <p>These are live wants from buyers. If you have the pair in the size, list it and we will match it.</p>
+      <div class="ask"><div class="l"><b>AJ1 High Chicago</b><small>UK 9 · new · with box</small></div><div class="r">€440<span>▲ 4%</span></div></div>
+      <div class="ask"><div class="l"><b>New Balance 990v6</b><small>UK 10 · worn · any box</small></div><div class="r">€168<span>▲ 1%</span></div></div>
+      <div class="ask"><div class="l"><b>Samba OG</b><small>UK 8 · new</small></div><div class="r">€96<span>▲ 6%</span></div></div>
+      <div class="ask"><div class="l"><b>Dunk Low Panda</b><small>UK 11 · worn twice</small></div><div class="r">€108<span>▼ 2%</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Photos of the actual pair, including the crease on the toe. That is the whole reason I bought here.”</p><b>— Jonas, Utrecht</b></div>
+      <div class="rev rev-in"><div class="st">★★★★★</div><p>“Sold three pairs in a month. Payout landed two days after they received them.”</p><b>— Amara, Rotterdam</b></div>
+      <div class="rev rev-in"><div class="st">★★★★☆</div><p>“Wish there were more size 12s, but the pricing is the most honest I have found.”</p><b>— Finn, Dublin</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag" style="color:#2c3410">Price drops</div>
+    <h2 style="margin-top:10px">Your size, when<br>it drops.</h2>
+    <p>One email a week with the pairs in your size that fell below last sale price.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Alert me</button></form>
+    <div class="msg" id="msg">One email a week. Unsubscribe in a click.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.95rem"><span class="d"></span>SOLE SEARCH</div><p>Sneaker marketplace from Utrecht. Authenticated, photographed, priced from real sales.</p></div>
+      <div><h4>Buy</h4><ul><li><a href="#stock">New in</a></li><li><a href="#stock">Under €150</a></li><li><a href="#stock">Size guide</a></li></ul></div>
+      <div><h4>Sell</h4><ul><li><a href="#asks">Asks</a></li><li><a href="#how">How it works</a></li><li><a href="#">Fees</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Authentication</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Sole Search</span><span>Utrecht · Know the price</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 27);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'); let t;
+  function flash(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1900); }
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => flash(b.dataset.n + ' — reserved for 10 min')));
+  document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#chips button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const sz = b.dataset.s;
+    document.querySelectorAll('#grid .s').forEach(c => {
+      c.style.display = (sz === 'all' || c.dataset.size === sz) ? '' : 'none';
+    });
+  }));
+  document.getElementById('search').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('q').value.trim();
+    flash(v ? 'Searching: ' + v : 'Type a model or size');
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Alert set. First email on Thursday.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

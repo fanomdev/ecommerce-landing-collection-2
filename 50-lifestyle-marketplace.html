@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMMON GROUND — A Marketplace of Makers</title>
+<meta name="description" content="Common Ground is a curated marketplace of small European makers: ceramics, textiles, lighting and furniture. One cart, many workshops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--linen:#f8f5ef;--paper:#fdfbf6;--ink:#26251f;--ink2:#43413a;--olive:#6a7a4f;--olive-lt:#a9b88f;--ox:#7c3b30;--sand:#e9e2d4;--dim:#8b8577;--line:#e6dfd0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--linen);color:var(--ink);font-family:'Public Sans',sans-serif;font-weight:300;line-height:1.74;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Sorts Mill Goudy',serif;font-weight:400;line-height:1.1;letter-spacing:-.005em}
+h1 em,h2 em{font-style:italic;color:var(--ox)}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.53rem;letter-spacing:.3em;text-transform:uppercase;color:var(--olive)}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(253,251,246,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:14px}
+.brand{font-family:'Sorts Mill Goudy',serif;font-size:1.1rem;letter-spacing:.14em;white-space:nowrap}
+.links{display:flex;gap:24px}
+.links a{font-size:.72rem;color:#4c4a42;padding:4px 0;position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--olive);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:12px;align-items:center;font-size:.7rem}
+.navr .bag{border:1px solid #d3cab8;padding:9px 15px;transition:.25s;white-space:nowrap}
+.navr .bag:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+.hero{padding:clamp(104px,12vw,150px) 0 clamp(26px,4vw,44px)}
+.hero .in{display:grid;grid-template-columns:1.03fr .97fr;gap:clamp(22px,5vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.8vw,5.2rem);margin-top:14px}
+.hero p{max-width:42ch;color:#4c4a42;margin:18px 0 24px;font-size:.95rem}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--paper);padding:14px 24px;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:.25s;border:1px solid var(--ink);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--olive);border-color:var(--olive)}
+.btn.o{background:none;color:var(--ink);border-color:#d3cab8}
+.btn.o:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vis .a{grid-row:1/3;aspect-ratio:3/4.6;overflow:hidden;background:var(--sand)}
+.vis .b{aspect-ratio:1/1.02;overflow:hidden;background:var(--sand)}
+.vis .c{aspect-ratio:1/1.02;overflow:hidden;background:var(--sand)}
+.vis img{width:100%;height:100%;object-fit:cover;transition:1.1s}
+.vis div:hover img{transform:scale(1.05)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--paper)}
+.stats div{padding:16px;border-right:1px solid var(--line);text-align:center}
+.stats div:last-child{border-right:0}
+.stats b{font-family:'Sorts Mill Goudy',serif;font-size:1.1rem;display:block}
+.stats small{font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(46px,7vw,86px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+.head p{max-width:34ch;color:var(--dim);font-size:.83rem}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{background:none;border:1px solid var(--line);padding:6px 12px;font-family:'Public Sans',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:#4c4a42;transition:.2s}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2.4vw,26px)}
+.p{display:flex;flex-direction:column}
+.p .ph{aspect-ratio:1/1.1;overflow:hidden;background:var(--sand);position:relative}
+.p .ph img{width:100%;height:100%;object-fit:cover;transition:1s}
+.p:hover .ph img{transform:scale(1.04)}
+.p .mk{position:absolute;bottom:8px;left:8px;background:rgba(253,251,246,.94);padding:3px 8px;font-size:.46rem;letter-spacing:.1em;text-transform:uppercase;color:var(--olive)}
+.p .b{padding-top:10px;flex:1;display:flex;flex-direction:column}
+.p h3{font-size:1rem;font-family:'Public Sans',sans-serif;font-weight:500;letter-spacing:0}
+.p .desc{font-size:.66rem;color:var(--dim);margin:2px 0 8px}
+.p .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.p .pr{font-family:'Sorts Mill Goudy',serif;font-size:.95rem}
+.p .add{background:none;border:0;font-family:'Public Sans',sans-serif;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ox);cursor:pointer}
+.p .add:hover{color:var(--ink)}
+.maker{background:var(--olive);color:#f2f4ea}
+.maker .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,56px);align-items:center}
+.maker h2{color:#f7f8ee;font-size:clamp(1.8rem,4.2vw,2.9rem)}
+.maker p{color:#cfd6c0;font-size:.9rem;margin-top:12px;max-width:40ch}
+.maker blockquote{font-family:'Sorts Mill Goudy',serif;font-style:italic;font-size:1.15rem;line-height:1.5;color:#f2f4ea;margin-top:18px;border-left:2px solid var(--olive-lt);padding-left:14px}
+.maker cite{display:block;font-family:'Public Sans',sans-serif;font-style:normal;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:#bdc9a9;margin-top:8px}
+.maker .pic{aspect-ratio:4/4.4;overflow:hidden}
+.maker .pic img{width:100%;height:100%;object-fit:cover}
+.prom{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pr{border-top:1px solid var(--olive-lt);padding-top:13px}
+.pr .n{font-family:'Sorts Mill Goudy',serif;font-size:1.15rem;color:var(--olive)}
+.pr h3{font-size:.96rem;margin:5px 0 4px}
+.pr p{font-size:.78rem;color:#4c4a42}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border-top:1px solid var(--ox);padding-top:13px}
+.rev p{font-family:'Sorts Mill Goudy',serif;font-style:italic;font-size:1rem;line-height:1.5;color:var(--ink2);margin-bottom:8px}
+.rev b{font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.final{text-align:center;background:var(--paper);border-block:1px solid var(--line)}
+.final h2{font-size:clamp(1.9rem,4.8vw,3.2rem);max-width:20ch;margin:0 auto 12px}
+.final p{color:#4c4a42;max-width:44ch;margin:0 auto 20px;font-size:.88rem}
+.form{display:flex;max-width:420px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.form input{flex:1;background:none;border:0;padding:11px 2px;font-family:'Public Sans',sans-serif;font-size:.85rem;outline:none}
+.form button{background:none;border:0;font-family:'Public Sans',sans-serif;font-size:.54rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:11px 2px;color:var(--ox)}
+.msg{font-size:.64rem;color:var(--dim);margin-top:10px}
+footer{padding:36px 0 20px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+footer p{font-size:.73rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);margin-bottom:9px;font-weight:500}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.74rem;color:#4c4a42}
+footer a:hover{color:var(--ox)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;font-size:.54rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Sorts Mill Goudy',serif;font-size:1.7rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:20px;right:22px;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:var(--paper);padding:12px 20px;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev-in{opacity:0;transform:translateY(18px);transition:.95s cubic-bezier(.2,.7,.2,1)}
+.rev-in.in{opacity:1;transform:none}
+@media(max-width:1020px){
+  .links{display:none}
+  .burger{display:block}
+  .hero .in{grid-template-columns:1fr}
+  .vis{max-width:460px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2){border-right:0}
+  .grid{grid-template-columns:1fr 1fr}
+  .maker .in{grid-template-columns:1fr}
+  .prom,.revs{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.4rem}
+  footer .cols{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .stats div{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">COMMON GROUND</a>
+    <nav class="links"><a href="#shop">Shop</a><a href="#makers">Makers</a><a href="#promise">Promise</a><a href="#reviews">Buyers</a></nav>
+    <div class="navr"><a href="#" class="hide" style="font-size:.7rem">Sell with us</a><a href="#shop" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#shop">Shop</a><a href="#makers">Makers</a><a href="#promise">Promise</a><a href="#reviews">Buyers</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <div class="tag rev-in">42 workshops · One cart</div>
+      <h1 class="rev-in" style="margin-top:14px">Made by<br>people whose<br><em>names you know.</em></h1>
+      <p class="rev-in">A marketplace of small European workshops — ceramics, textiles, lighting, furniture. Every maker is vetted, every object is theirs, and one checkout covers the lot.</p>
+      <div class="cta rev-in"><a href="#shop" class="btn">Shop the market →</a><a href="#makers" class="btn o">Meet the makers</a></div>
+    </div>
+    <div class="vis rev-in">
+      <div class="a"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=80" alt="Workshop interior" loading="lazy"></div>
+      <div class="b"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=400&q=80" alt="Ceramics" loading="lazy"></div>
+      <div class="c"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=400&q=80" alt="Pendant light" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(20px,3vw,30px)">
+    <div class="stats rev-in">
+      <div><b>42</b><small>Vetted workshops</small></div>
+      <div><b>9 countries</b><small>All within Europe</small></div>
+      <div><b>One cart</b><small>Combined shipping</small></div>
+      <div><b>30 days</b><small>Returns, per maker</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">The market</div><h2 style="margin-top:8px">Objects with<br>a workshop behind them.</h2></div><p>Filter by material. Every listing names the workshop and the town.</p></div>
+    <div class="filters rev-in" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="ceramic">Ceramics</button>
+      <button data-f="textile">Textiles</button>
+      <button data-f="light">Lighting</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="p rev-in" data-cat="ceramic"><div class="ph"><span class="mk">Stoke-on-Trent</span><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=500&q=80" alt="Stoneware vase" loading="lazy"></div><div class="b"><h3>Stoneware Vase</h3><div class="desc">Ash glaze · 24 cm · Halden Pottery</div><div class="foot"><span class="pr">€68</span><button class="add" data-n="Stoneware Vase">Add</button></div></div></article>
+      <article class="p rev-in" data-cat="textile"><div class="ph"><span class="mk">Kortrijk</span><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=500&q=80" alt="Linen throw" loading="lazy"></div><div class="b"><h3>Linen Throw</h3><div class="desc">Stonewashed flax · 130 × 180 cm · Atelier Lijn</div><div class="foot"><span class="pr">€124</span><button class="add" data-n="Linen Throw">Add</button></div></div></article>
+      <article class="p rev-in" data-cat="light"><div class="ph"><span class="mk">Copenhagen</span><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=500&q=80" alt="Pendant light" loading="lazy"></div><div class="b"><h3>Dune Pendant</h3><div class="desc">Opal glass · brass · Ø 32 cm · Værk</div><div class="foot"><span class="pr">€290</span><button class="add" data-n="Dune Pendant">Add</button></div></div></article>
+      <article class="p rev-in" data-cat="ceramic"><div class="ph"><span class="mk">Porto</span><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=500&q=80" alt="Dinner plates" loading="lazy"></div><div class="b"><h3>Everyday Plates</h3><div class="desc">Set of 4 · speckled glaze · Barro</div><div class="foot"><span class="pr">€96</span><button class="add" data-n="Everyday Plates">Add</button></div></div></article>
+      <article class="p rev-in" data-cat="textile"><div class="ph"><span class="mk">Ghent</span><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=500&q=80" alt="Wool cushion" loading="lazy"></div><div class="b"><h3>Wool Cushion</h3><div class="desc">Undyed lambswool · 45 cm · Wolwerk</div><div class="foot"><span class="pr">€54</span><button class="add" data-n="Wool Cushion">Add</button></div></div></article>
+      <article class="p rev-in" data-cat="light"><div class="ph"><span class="mk">Utrecht</span><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=500&q=80" alt="Table lamp" loading="lazy"></div><div class="b"><h3>Rune Table Lamp</h3><div class="desc">Ceramic · linen shade · Studio Ram</div><div class="foot"><span class="pr">€180</span><button class="add" data-n="Rune Table Lamp">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="maker" id="makers">
+  <div class="wrap in">
+    <div class="rev-in">
+      <div class="tag" style="color:#c9d3b4">Maker of the month</div>
+      <h2 style="margin-top:8px">Halden Pottery,<br>Stoke-on-Trent.</h2>
+      <p>Two potters, one gas kiln, and a glaze recipe they have been adjusting since 2014. Their seconds sell out first, which tells you something.</p>
+      <blockquote>“We make about forty pieces a week. That is the number we can make well.”</blockquote>
+      <cite>— Ruth Halden, potter</cite>
+    </div>
+    <div class="pic rev-in"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80" alt="Potter's workshop" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="promise">
+  <div class="wrap">
+    <div class="head rev-in"><div><div class="tag">The promise</div><h2 style="margin-top:8px">Three things<br>we will not do.</h2></div><p>Marketplaces tend to drift towards the cheapest version of everything. We are trying not to.</p></div>
+    <div class="prom">
+      <div class="pr rev-in"><div class="n">01</div><h3>No white-label goods</h3><p>Everything is made by the workshop named on the listing. If we cannot visit or video-call the workshop, it is not listed.</p></div>
+      <div class="pr rev-in"><div class="n">02</div><h3>No race to the bottom</h3><p>Makers set their own prices and keep 78%. We do not ask them to discount for our campaigns.</p></div>
+      <div class="pr rev-in"><div class="n">03</div><h3>No hidden shipping</h3><p>One combined shipping fee at checkout, even when an order comes from three workshops.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="revs">
+      <div class="rev rev-in"><p>“Bought a vase and a throw from two different workshops and paid one delivery fee. Arrived in three days, both wrapped properly.”</p><b>— Willem, Leiden</b></div>
+      <div class="rev rev-in"><p>“The maker emailed me a photo of the glaze before firing. That is not normal, and it was lovely.”</p><b>— Aisha, Manchester</b></div>
+      <div class="rev rev-in"><p>“Prices are higher than a big shop and lower than a gallery. That feels about right for this.”</p><b>— Tomas, Antwerp</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev-in">
+    <div class="tag">New workshops, monthly</div>
+    <h2 style="margin-top:10px">One maker,<br>one letter.</h2>
+    <p>A short email each month about a workshop we have just visited, with what they are making. No sale banners.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Subscribe</button></form>
+    <div class="msg" id="msg">Monthly. Written after a visit.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:.92rem">COMMON GROUND</div><p>A marketplace of 42 European workshops. One cart, one shipping fee.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Ceramics</a></li><li><a href="#shop">Textiles</a></li><li><a href="#shop">Lighting</a></li></ul></div>
+      <div><h4>Makers</h4><ul><li><a href="#makers">Maker of the month</a></li><li><a href="#">Apply to sell</a></li><li><a href="#promise">Our promise</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Common Ground</span><span>Utrecht · 42 workshops</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Added</div>
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 22);
+  window.addEventListener('scroll', s, {passive:true}); s();
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag'); let t, n = 0;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added'; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }));
+  document.querySelectorAll('#filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const f = b.dataset.f;
+    document.querySelectorAll('#grid .p').forEach(c => {
+      c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+    });
+  }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev-in').forEach(x => io.observe(x));
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Welcome. Next letter at the end of the month.' : 'Please check the address.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>

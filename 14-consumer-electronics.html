@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMEN — Objects for the Everyday</title>
+<meta name="description" content="LUMEN makes a small range of considered electronics: a speaker, a lamp, a clock and a charger. Designed to last, repaired for a decade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#f4f2ec;--paper:#fbfaf6;--ink:#15150f;--forest:#1d3b2f;--sage:#7d9384;--amber:#c98a2e;--line:#e0ddd2;--dim:#6f6d61}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:300;line-height:1.04;letter-spacing:-.02em}
+h1 em,h2 em{font-style:italic;color:var(--forest)}
+.wrap{max-width:1260px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sage);font-weight:500}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
+header.solid{background:rgba(251,250,246,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{font-family:'Fraunces',serif;font-size:1.25rem;letter-spacing:.28em;font-weight:400}
+.links{display:flex;gap:32px}
+.links a{font-size:.72rem;letter-spacing:.06em;color:#3d3c33;position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--forest);transition:.3s}
+.links a:hover::after{width:100%}
+.navr{display:flex;gap:16px;align-items:center;font-size:.72rem}
+.navr .bag{border:1px solid var(--ink);border-radius:99px;padding:9px 18px;transition:.25s}
+.navr .bag:hover{background:var(--ink);color:var(--paper)}
+.burger{display:none;width:34px;height:20px;background:none;border:0;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:.3s}
+.burger i:first-child{top:5px}.burger i:last-child{bottom:5px}
+/* hero */
+.hero{padding:clamp(108px,12vw,150px) 0 0;text-align:center;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.9rem,7.6vw,6.2rem);max-width:16ch;margin:18px auto 0}
+.hero p{max-width:48ch;margin:22px auto 0;color:#55534a;font-size:.96rem}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{background:var(--forest);color:var(--paper);padding:15px 28px;border-radius:99px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;transition:.3s;border:1px solid var(--forest);display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:transparent;color:var(--forest)}
+.btn.o{background:none;color:var(--ink);border-color:var(--line)}
+.btn.o:hover{border-color:var(--ink);background:none}
+/* product plinth */
+.plinth{position:relative;margin-top:clamp(30px,5vw,60px);padding:clamp(30px,5vw,64px) 0 0;display:grid;place-items:center;min-height:min(62vh,560px)}
+.halo{position:absolute;width:min(620px,88vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0%,#f7f4ea 55%,rgba(244,242,236,0) 72%);top:0}
+.object{position:relative;width:min(330px,68vw);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 50px 80px -50px rgba(21,21,15,.55)}
+.object img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.plinth:hover .object img{transform:scale(1.06)}
+.beam{position:absolute;bottom:0;width:min(600px,84vw);height:2px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.plinth .floor{position:absolute;bottom:22px;width:min(420px,64vw);height:26px;border-radius:50%;background:radial-gradient(ellipse,rgba(21,21,15,.16),transparent 70%);filter:blur(6px)}
+/* annotation labels */
+.note{position:absolute;display:flex;align-items:center;gap:10px;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.note::after{content:"";width:clamp(30px,8vw,90px);height:1px;background:var(--line)}
+.n1{top:28%;left:2%}
+.n1::after{order:-1}
+.n2{top:46%;right:2%}
+.n3{bottom:26%;left:4%}
+.n3::after{order:-1}
+.n4{bottom:16%;right:6%}
+@media(max-width:900px){.note{display:none}}
+/* collection row */
+section{padding:clamp(56px,8vw,100px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head h2{font-size:clamp(1.9rem,4.4vw,3.1rem)}
+.head p{max-width:32ch;color:#55534a;font-size:.88rem}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,22px)}
+.obj2{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.35s;position:relative}
+.obj2:hover{transform:translateY(-6px);box-shadow:0 30px 50px -38px rgba(21,21,15,.5)}
+.obj2 .ph{aspect-ratio:1/1.12;overflow:hidden;background:#eae7dd}
+.obj2 .ph img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.obj2:hover .ph img{transform:scale(1.05)}
+.obj2 .b{padding:16px 16px 18px}
+.obj2 h3{font-size:1.12rem;font-weight:400;letter-spacing:-.01em}
+.obj2 .sub{font-size:.68rem;color:var(--dim);margin:3px 0 12px}
+.obj2 .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px}
+.obj2 .pr{font-size:.82rem;font-weight:500}
+.obj2 .add{background:none;border:0;font-family:'DM Sans',sans-serif;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);cursor:pointer;border-bottom:1px solid var(--sage);padding-bottom:2px}
+.obj2 .add:hover{color:var(--ink)}
+/* material story */
+.mat{background:var(--forest);color:#e9e6db;border-radius:0}
+.mat .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,70px);align-items:center}
+.mat h2{color:#f4f2ec;font-size:clamp(1.9rem,4.2vw,3rem)}
+.mat h2 em{color:#c9d8c9}
+.mat p{color:#b9c3b5;font-size:.92rem;margin-top:16px;max-width:44ch}
+.mat ul{list-style:none;margin-top:24px;border-top:1px solid rgba(233,230,219,.2)}
+.mat li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(233,230,219,.2);font-size:.8rem;color:#cfd6cc}
+.mat li b{color:#f4f2ec;font-weight:400}
+.mat .pic{border-radius:8px;overflow:hidden;aspect-ratio:4/5}
+.mat .pic img{width:100%;height:100%;object-fit:cover}
+/* values */
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.val .n{font-family:'Fraunces',serif;font-size:2rem;color:var(--sage);line-height:1}
+.val h3{font-size:1.15rem;margin:12px 0 8px;font-weight:400}
+.val p{font-size:.84rem;color:#55534a}
+/* press */
+.press{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--paper)}
+.press .t{display:flex;gap:60px;width:max-content;animation:mv 36s linear infinite}
+.press span{font-family:'Fraunces',serif;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:#8d8a7c;white-space:nowrap}
+@keyframes mv{to{transform:translateX(-50%)}}
+/* faq */
+.faq{display:grid;gap:0;border-top:1px solid var(--line);max-width:860px;margin:0 auto}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;background:none;border:0;font-family:'DM Sans',sans-serif;font-size:.94rem;font-weight:400;color:var(--ink);text-align:left;padding:18px 0;display:flex;justify-content:space-between;gap:16px;cursor:pointer}
+.q button em{font-style:normal;color:var(--sage)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .4s;color:#55534a;font-size:.86rem}
+.q .a p{padding-bottom:18px;max-width:66ch}
+.q.open .a{max-height:220px}
+/* cta */
+.final{text-align:center}
+.final h2{font-size:clamp(2.1rem,5vw,3.6rem);max-width:18ch;margin:0 auto 16px}
+.final p{color:#55534a;max-width:44ch;margin:0 auto 26px;font-size:.92rem}
+.form{display:flex;max-width:420px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.form input{flex:1;background:none;border:0;padding:13px 2px;font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none}
+.form button{background:none;border:0;font-family:'DM Sans',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:13px 2px;color:var(--forest)}
+.msg{font-size:.7rem;color:var(--dim);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:clamp(36px,5vw,56px) 0 24px}
+footer .cols{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:28px;padding-bottom:28px}
+footer p{font-size:.78rem;color:var(--dim);margin-top:10px;max-width:28ch}
+footer h4{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px;font-size:.78rem;color:#4a483f}
+footer a:hover{color:var(--forest)}
+footer .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:.62rem;color:var(--dim)}
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:70;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);padding:100px 26px;display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet a{font-family:'Fraunces',serif;font-size:1.9rem;padding:12px 0;border-bottom:1px solid var(--line)}
+.sheet .x{position:absolute;top:22px;right:24px;background:none;border:0;font-size:1.5rem;cursor:pointer}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:var(--paper);border-radius:99px;padding:13px 22px;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;z-index:100;transition:.4s}
+.toast.show{transform:translate(-50%,0)}
+.rev{opacity:0;transform:translateY(22px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:980px){
+  .links,.navr .hide{display:none}
+  .burger{display:block}
+  .rail{grid-template-columns:1fr 1fr}
+  .mat .in{grid-template-columns:1fr}
+  .mat .pic{order:-1;aspect-ratio:16/10}
+  .vals{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .rail{grid-template-columns:1fr}
+  .hero h1{font-size:2.8rem}
+  footer .cols{grid-template-columns:1fr}
+  .hero{padding-top:100px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">LUMEN</a>
+    <nav class="links"><a href="#collection">Objects</a><a href="#materials">Materials</a><a href="#values">Repair</a><a href="#faq">Questions</a></nav>
+    <div class="navr"><a href="#" class="hide">Stores</a><a href="#collection" class="bag" id="bag">Bag (0)</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <button class="x" id="x" aria-label="Close">&times;</button>
+  <a href="#collection">Objects</a><a href="#materials">Materials</a><a href="#values">Repair</a><a href="#faq">Questions</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="tag rev">Four objects · No product cycle</div>
+    <h1 class="rev">Objects you keep<br>because they <em>work.</em></h1>
+    <p class="rev">A speaker, a lamp, a clock, a charger. Designed in one room, made from aluminium and paper, and repaired by us for ten years rather than replaced.</p>
+    <div class="cta rev"><a href="#collection" class="btn">See the four →</a><a href="#materials" class="btn o">How they are made</a></div>
+  </div>
+  <div class="plinth">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="note n1">Anodised aluminium</div>
+    <div class="note n2">Paper cone driver</div>
+    <div class="note n3">One dial, no app</div>
+    <div class="note n4">Repairable core</div>
+    <div class="object rev"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80" alt="Lumen One speaker" width="800" height="800"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="collection">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">The collection</div><h2 style="margin-top:10px">Four things,<br>done once.</h2></div><p>Each object replaces something ugly you already own. That is the whole product strategy.</p></div>
+    <div class="rail">
+      <article class="obj2 rev"><div class="ph"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80" alt="Lumen One speaker" loading="lazy"></div><div class="b"><h3>Lumen One</h3><div class="sub">Speaker · aluminium</div><div class="row"><span class="pr">€240</span><button class="add" data-n="Lumen One">Add</button></div></div></article>
+      <article class="obj2 rev"><div class="ph"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80" alt="Lumen Arc lamp" loading="lazy"></div><div class="b"><h3>Arc Lamp</h3><div class="sub">Warm 2700K · dimmable</div><div class="row"><span class="pr">€190</span><button class="add" data-n="Arc Lamp">Add</button></div></div></article>
+      <article class="obj2 rev"><div class="ph"><img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=600&q=80" alt="Lumen Hour clock" loading="lazy"></div><div class="b"><h3>Hour Clock</h3><div class="sub">Silent sweep · oak</div><div class="row"><span class="pr">€120</span><button class="add" data-n="Hour Clock">Add</button></div></div></article>
+      <article class="obj2 rev"><div class="ph"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80" alt="Lumen Dock charger" loading="lazy"></div><div class="b"><h3>The Dock</h3><div class="sub">65 W · three ports</div><div class="row"><span class="pr">€80</span><button class="add" data-n="The Dock">Add</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="mat" id="materials">
+  <div class="wrap in">
+    <div class="rev">
+      <div class="tag" style="color:#c9d8c9">Materials</div>
+      <h2 style="margin-top:12px">Three materials.<br>No plastic shell.</h2>
+      <p>We use anodised aluminium, recycled paper for the acoustic cone, and European oak for the things you touch. Nothing is painted, so nothing can chip.</p>
+      <ul>
+        <li><span>Housing</span><b>Anodised 6063 aluminium</b></li>
+        <li><span>Cone</span><b>Recycled paper pulp</b></li>
+        <li><span>Touch surfaces</span><b>FSC oak, oiled</b></li>
+        <li><span>Fasteners</span><b>Standard Torx, no glue</b></li>
+        <li><span>Repair window</span><b>10 years</b></li>
+      </ul>
+    </div>
+    <div class="pic rev"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Lumen objects in a warm interior" loading="lazy"></div>
+  </div>
+</section>
+
+<div class="press" aria-hidden="true"><div class="t">
+  <span>Wallpaper*</span><span>Monocle</span><span>Dezeen</span><span>Kinfolk</span><span>Design Milk</span><span>Wallpaper*</span><span>Monocle</span><span>Dezeen</span><span>Kinfolk</span><span>Design Milk</span>
+</div></div>
+
+<section id="values">
+  <div class="wrap">
+    <div class="head rev"><div><div class="tag">Why it lasts</div><h2 style="margin-top:10px">Bought once,<br>fixed for a decade.</h2></div></div>
+    <div class="vals">
+      <div class="val rev"><div class="n">01</div><h3>Ten-year repair</h3><p>Send any Lumen object back and we fix it — drivers, boards, hinges, cables. Free for five years, at cost after.</p></div>
+      <div class="val rev"><div class="n">02</div><h3>No app required</h3><p>One dial, one button. Bluetooth pairing is a hold, not a QR code and an account. Firmware updates are optional.</p></div>
+      <div class="val rev"><div class="n">03</div><h3>Parts, published</h3><p>Every component has a part number and a price. If you would rather fix it yourself, the manual is on the site.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rev" style="justify-content:center;text-align:center"><div><div class="tag">Questions</div><h2 style="margin-top:10px">The things people ask.</h2></div></div>
+    <div class="faq rev" id="faq">
+      <div class="q"><button>Does the speaker need an app? <em>+</em></button><div class="a"><p>No. It pairs like a normal Bluetooth speaker and has a physical dial for volume. There is an optional app for firmware, but the object works without it forever.</p></div></div>
+      <div class="q"><button>Can I replace the battery in the lamp? <em>+</em></button><div class="a"><p>The Arc Lamp has no battery. The Dock has a standard 18650 cell behind two screws, sold as a €14 part.</p></div></div>
+      <div class="q"><button>What happens if I break something? <em>+</em></button><div class="a"><p>Email us a photo. We send the part and a Torx driver, or you send it back and we fix it. Five years free, then at cost.</p></div></div>
+      <div class="q"><button>Is it really made in Europe? <em>+</em></button><div class="a"><p>Assembled in Portugal, aluminium from Norway, oak from France. The driver is the one part we source from Japan.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rev">
+    <div class="tag">Four objects, no newsletter spam</div>
+    <h2 style="margin-top:12px">We will write when<br>there is something new.</h2>
+    <p>Which, honestly, is not often. Twice a year at most — usually a new finish, occasionally a new object.</p>
+    <form class="form" id="form"><input type="email" id="em" placeholder="Email address" aria-label="Email address" required><button type="submit">Notify me</button></form>
+    <div class="msg" id="msg">No offers, no countdown timers. Promise.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand" style="font-size:1rem">LUMEN</div><p>Considered electronics from Copenhagen. Four objects, repaired for ten years.</p></div>
+      <div><h4>Objects</h4><ul><li><a href="#collection">Lumen One</a></li><li><a href="#collection">Arc Lamp</a></li><li><a href="#collection">Hour Clock</a></li><li><a href="#collection">The Dock</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#values">Repairs</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Manuals</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="#materials">Materials</a></li><li><a href="#">Stockists</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="base"><span>&copy; 2026 Lumen Studio ApS</span><span>Copenhagen · Made to be kept</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+(function(){
+  'use strict';
+  const hdr = document.getElementById('hdr');
+  const s = () => hdr.classList.toggle('solid', window.scrollY > 22);
+  window.addEventListener('scroll', s, {passive:true}); s();
+
+  const burger = document.getElementById('burger'), sheet = document.getElementById('sheet');
+  const toggle = o => { sheet.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; };
+  burger.addEventListener('click', () => toggle(!sheet.classList.contains('open')));
+  document.getElementById('x').addEventListener('click', () => toggle(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+
+  const toast = document.getElementById('toast'), bag = document.getElementById('bag');
+  let n = 0, t;
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
+    n++; bag.textContent = 'Bag (' + n + ')';
+    toast.textContent = b.dataset.n + ' added to bag';
+    toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1800);
+  }));
+
+  document.querySelectorAll('.q button').forEach(b => b.addEventListener('click', () => {
+    const q = b.parentElement;
+    document.querySelectorAll('.q').forEach(o => { if (o !== q) o.classList.remove('open'); });
+    q.classList.toggle('open');
+    b.querySelector('em').textContent = q.classList.contains('open') ? '−' : '+';
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.rev').forEach(x => io.observe(x));
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('em').value.trim(), m = document.getElementById('msg');
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    m.textContent = ok ? 'Noted. We will only write when there is news.' : 'That email does not look right.';
+    if (ok) e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>
